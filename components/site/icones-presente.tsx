@@ -423,6 +423,7 @@ const POR_CATEGORIA: Record<CategoriaPresente, IconePresente> = {
   Eletroportáteis: "liquidificador",
   Mesa: "tacas",
   "Quarto e banho": "cama",
+  Casa: "prato",
   "Mimos e vales": "prato",
 };
 
