@@ -304,6 +304,7 @@ export const presentes: Presente[] = [
     ["tabua-de-corte", "Kit de tábuas de corte (2)", 180, "tabua-de-corte.webp"],
     ["lixeira-cozinha", "Kit de lixeiras inox com pedal (2)", 150, "lixeira-cozinha.webp"],
     ["potes-de-vidro", "Jogo de potes herméticos de vidro (7)", 100, "potes-de-vidro.webp"],
+    ["organizadores-salada", "Kit organizadores de geladeira e secador de salada (3)", 190, "organizadores-salada.webp"],
     ["wok", "Wok antiaderente com tampa", 170, "wok.webp"],
     ["jogo-de-panelas", "Jogo de panelas antiaderente (10 peças)", 280, "jogo-de-panelas.webp"],
   ]),
