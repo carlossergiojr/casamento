@@ -168,11 +168,13 @@ export function ListaCompletaPresentes({ presenteados }: { presenteados: string[
 
   const todos = comPagos(presentes, presenteados);
   const filtrados = filtro === "Todos" ? todos : todos.filter((p) => p.categoria === filtro);
-  // Já presenteados sempre no fim; o resto na ordem escolhida (sort é estável).
+  // Já presenteados sempre no fim; o resto na ordem escolhida (sort é estável). Na sugerida, por
+  // categoria e, dentro dela, do mais barato ao mais caro (para não assustar logo de cara).
+  const cat = (p: Presente) => categoriasPresente.indexOf(p.categoria);
   const visiveis = [...filtrados].sort(
     (a, b) =>
       Number(a.presenteado) - Number(b.presenteado) ||
-      (ordem === "menor" ? a.valor - b.valor : ordem === "maior" ? b.valor - a.valor : 0),
+      (ordem === "maior" ? b.valor - a.valor : ordem === "menor" ? a.valor - b.valor : cat(a) - cat(b) || a.valor - b.valor),
   );
 
   // Em "Todos" + ordem sugerida, separa por categoria com um subtítulo; senão, uma grade só.
