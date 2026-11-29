@@ -231,7 +231,7 @@ export const dressCode = {
 };
 
 /** Ordem das categorias = ordem dos filtros na lista de presentes. */
-export const categoriasPresente = ["Cozinha", "Eletroportáteis", "Mesa", "Quarto e banho"] as const;
+export const categoriasPresente = ["Cozinha", "Eletroportáteis", "Mesa", "Quarto e banho", "Brincadeira"] as const;
 export type CategoriaPresente = (typeof categoriasPresente)[number];
 
 export type Presente = {
@@ -262,6 +262,7 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
  * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos); valor =
  * preço da Magazine Luiza em 28/11/2026 arredondado para cima até a dezena, mínimo R$ 100.
  * Geladeira, sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
+ * "Brincadeira": presentes de humor (o valor vai para os noivos); fotos do Unsplash, licença livre.
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
  */
 export const presentes: Presente[] = [
@@ -294,7 +295,8 @@ export const presentes: Presente[] = [
     ["processador", "Processador de alimentos", 260, "processador.webp"],
     ["cafeteira", "Cafeteira de cápsulas", 370, "cafeteira.webp"],
     ["air-fryer", "Air fryer", 400, "air-fryer.webp"],
-    ["panela-pressao-eletrica", "Panela de pressão elétrica", 400], // estimado: falta preço real e foto
+    ["panela-pressao-eletrica", "Panela de pressão elétrica (6 L)", 430], // falta a foto
+    ["alexa", "Alexa com tela (Echo Show 5)", 500], // falta a foto
   ]),
   ...categoria("Mesa", [
     ["copos", "Jogo de copos (12)", 100, "copos.webp"],
@@ -304,12 +306,25 @@ export const presentes: Presente[] = [
     ["aparelho-de-jantar", "Aparelho de jantar (30 peças)", 530, "aparelho-de-jantar.webp"],
   ]),
   ...categoria("Quarto e banho", [
-    ["jogo-de-cama-200", "Jogo de cama queen 200 fios estampado", 180], // estimado: falta preço real e foto
+    ["jogo-de-cama-200", "Jogo de cama king 200 fios estampado", 430, "jogo-de-cama-200.webp"],
     ["jogo-de-cama-malha", "Jogo de cama queen de malha", 180], // estimado: falta preço real e foto
     ["toalhas-de-banho", "Jogo de toalhas de banho (5 peças)", 300, "toalhas-de-banho.webp"],
     ["jogo-de-cama-300", "Jogo de cama queen 300 fios", 290, "jogo-de-cama-300.webp"],
     ["edredom", "Edredom queen", 230, "edredom.webp"],
     ["jogo-de-cama-queen", "Jogo de cama queen 400 fios", 380, "jogo-de-cama-queen.webp"],
+  ]),
+  ...categoria("Brincadeira", [
+    ["primeiro-almoco", "Primeiro almoço da casa", 100, "primeiro-almoco.jpg"],
+    ["so-vim-pela-comida", "Só vim pela comida", 100, "so-vim-pela-comida.jpg"],
+    ["cuscuz-do-mes", "Cuscuz de todo dia por um mês", 120, "cuscuz-do-mes.jpg"],
+    ["noite-de-jogos", "Vale noite de jogos", 120, "noite-de-jogos.jpg"],
+    ["bolo-da-noiva", "Vale bolo feito pela noiva", 120, "bolo-da-noiva.jpg"],
+    ["pizza-da-mudanca", "Pizza do dia da mudança", 150, "pizza-da-mudanca.jpg"],
+    ["almoco-de-domingo", "Convite para o almoço de domingo", 150, "almoco-de-domingo.jpg"],
+    ["vale-churrasco", "Vale churrasco", 150, "vale-churrasco.jpg"],
+    ["quarto-de-visita", "Reserva de um fim de semana no quarto de visita", 200, "quarto-de-visita.jpg"],
+    ["primeiro-boleto", "Primeiro boleto a dois", 250, "primeiro-boleto.jpg"],
+    ["ceia-de-natal", "Vale ceia de Natal na casa nova", 300, "ceia-de-natal.jpg"],
   ]),
 ];
 

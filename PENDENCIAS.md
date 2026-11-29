@@ -7,14 +7,14 @@ Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes
 
 ## 1. Conteúdo (só os noivos podem dar) — tudo em `lib/conteudo.ts`
 
-- [ ] **Lista de presentes real**: 38 objetos no site, 35 com preço da Magalu (28/11) e foto.
-      Falta: **preço real e foto** da panela de pressão elétrica e dos jogos de cama de 200 fios
-      e de malha (estimados, marcados no `lib/conteudo.ts`); a **lista de brincadeira** (~20
-      itens a partir de R$ 100, ex.: "Primeiro almoço da casa" com foto de miojo); e as **cotas**
-      (feature nova: geladeira 8 × R$ 510, sofá 3 × R$ 520, mesa + 6 cadeiras 3 × R$ 520, toalhas
-      de banho × 2), com "faltam X de N" no cartão. Fotos das cotas já em `public/presentes/`.
-      Enquanto isso a lista fica fechada (`presentesAbertos = false`: etiquetas "em breve", sem
-      pagamento). Com a lista e o Mercado Pago prontos, trocar para `true`.
+- [ ] **Lista de presentes real**: no site (fechado), 40 objetos com preço real (36 com foto) e
+      11 de "Brincadeira" com foto do Unsplash. Falta: **foto** da panela de pressão elétrica e
+      da Alexa (Echo Show 5, R$ 500 de propósito, abaixo dos R$ 650 da Amazon); **preço e foto**
+      do jogo de cama de malha (estimado); trocar as fotos do cuscuz (é marroquino) e do "Só vim
+      pela comida" (prato vazio), se quiserem; e as **cotas**, em pausa até os noivos pedirem
+      (geladeira 8 × R$ 510, sofá 3 × R$ 520, mesa + 6 cadeiras 3 × R$ 520, toalhas × 2; fotos
+      já em `public/presentes/`). Enquanto isso a lista fica fechada (`presentesAbertos = false`).
+      Com a lista e o Mercado Pago prontos, trocar para `true`.
 - [ ] **Lista de convidados**: carregar em `/noivos` → "Adicionar convites" o arquivo gerado da
       planilha dos QR (47 convites; fica fora do repositório). Falta: o convite `8SS8U6` (livre),
       ver se Carine e Junior (`CUYYPM`, "talvez") vão mesmo, e preencher lado e telefone.

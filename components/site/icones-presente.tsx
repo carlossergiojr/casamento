@@ -404,6 +404,7 @@ const POR_ID: Record<string, IconePresente> = {
   cafeteira: "cafeteira",
   "air-fryer": "airfryer",
   "panela-pressao-eletrica": "panela",
+  alexa: "som",
   copos: "copos",
   xicaras: "xicara",
   "tacas-de-vinho": "tacas",
@@ -422,6 +423,7 @@ const POR_CATEGORIA: Record<CategoriaPresente, IconePresente> = {
   Eletroportáteis: "liquidificador",
   Mesa: "tacas",
   "Quarto e banho": "cama",
+  Brincadeira: "prato",
 };
 
 export function IconePresente({
