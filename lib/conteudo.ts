@@ -330,7 +330,7 @@ export const presentes: Presente[] = [
   ...categoria("Eletrodomésticos", [
     ["geladeira", "Geladeira frost free", 5000, "geladeira.webp"],
     ["fogao", "Fogão 5 bocas", 2000], // falta foto
-    ["lava-loucas", "Lava-louças", 3500], // falta foto
+    ["lava-loucas", "Lava-louças 14 serviços", 3500, "lava-loucas.webp"],
   ]),
   ...categoria("Eletroportáteis", [
     ["chaleira", "Chaleira elétrica inox", 150, "chaleira.webp"],
