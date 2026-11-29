@@ -49,7 +49,7 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 - 29/11/2026 — Lista de presentes "turbinada" (pedido da noiva): geladeira R$ 3.000, fogão R$ 2.000 e
   micro-ondas R$ 1.000 (categoria "Eletrodomésticos"); vales mais caros (fim de semana no quarto de
-  visita R$ 1.000, ceia de Natal R$ 600, bolo da noiva e churrasco R$ 500, cuscuz e
+  visita R$ 1.000, ceia de Natal R$ 600, bolo da noiva, churrasco e primeiro boleto R$ 500, almoço de domingo R$ 400, cuscuz e
   noite de jogos R$ 300, primeiro almoço e "Só vim pela comida" R$ 250, pizza da mudança R$ 200); a ordem "Sugerida" em
   /presentes começa pelos caros, põe um caro ao lado de um barato e um vale a cada dois objetos.
 - 29/11/2026 — "Enviar convite" em `/noivos` (dentro de cada convite): no celular, compartilha a
