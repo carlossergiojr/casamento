@@ -361,15 +361,17 @@ export const avisoPresentesEmBreve = "Estamos escolhendo cada presente com carin
 
 /**
  * Presentes em destaque na página inicial (ids da lista acima, nesta ordem; o ideal são 4 ou 6).
+ * Os mais em conta, do mais barato ao mais caro: a home não começa pelos presentes caros.
+ * Só presentes de verdade: os de "Mimos e vales" ficam na lista completa.
  * A lista completa fica em /presentes.
  */
 export const destaquesPresente = [
-  "air-fryer",
-  "jogo-de-cama-queen",
-  "aparelho-de-jantar",
-  "cafeteira",
+  "copos",
+  "sanduicheira",
+  "chaleira",
+  "cuscuzeira",
   "tacas-de-vinho",
-  "jogo-de-panelas",
+  "canecas",
 ];
 
 /** "R$ 450" quando é valor redondo, "R$ 49,90" quando tem centavos. */
