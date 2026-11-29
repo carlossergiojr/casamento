@@ -316,7 +316,7 @@ export const presentes: Presente[] = [
     ["micro-ondas", "Micro-ondas", 1000], // falta foto
   ]),
   ...categoria("Eletroportáteis", [
-    ["chaleira", "Chaleira elétrica inox", 110, "chaleira.webp"],
+    ["chaleira", "Chaleira elétrica inox", 150, "chaleira.webp"],
     ["torradeira", "Torradeira", 140, "torradeira.webp"],
     ["pipoqueira", "Pipoqueira elétrica", 170, "pipoqueira.webp"],
     ["sanduicheira", "Sanduicheira e grill", 150, "sanduicheira.webp"],
@@ -374,13 +374,12 @@ export const avisoPresentesEmBreve = "Estamos escolhendo cada presente com carin
 
 /**
  * Presentes em destaque na página inicial (ids da lista acima, nesta ordem; o ideal são 4 ou 6).
- * Os mais em conta, do mais barato ao mais caro: a home não começa pelos presentes caros.
- * Só presentes de verdade: os de "Mimos e vales" ficam na lista completa.
- * A lista completa fica em /presentes.
+ * Os mais em conta com um vale de brincadeira no meio (pedido dos noivos, 29/11/2026); nada caro
+ * aqui, que assusta. A lista completa fica em /presentes.
  */
 export const destaquesPresente = [
   "copos",
-  "sanduicheira",
+  "bolo-da-noiva",
   "chaleira",
   "cuscuzeira",
   "tacas-de-vinho",

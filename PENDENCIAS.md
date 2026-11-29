@@ -53,6 +53,7 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
   noite de jogos R$ 300, primeiro almoço e "Só vim pela comida" R$ 250, pizza da mudança R$ 200,
   tapete da porta R$ 150); garrafa térmica, frigideiras e sanduicheira de R$ 100 para R$ 150; a ordem "Sugerida" em
   /presentes começa pelos caros, põe um caro ao lado de um barato e um vale a cada dois objetos.
+  Home: os mais em conta com o vale bolo da noiva no meio; chaleira a R$ 150.
 - 29/11/2026 — "Enviar convite" em `/noivos` (dentro de cada convite): no celular, compartilha a
   arte do convite impresso como foto (`public/fotos/convite.jpg`) com a mensagem e o link pessoal
   na legenda (o texto também fica copiado, caso o WhatsApp do iPhone descarte a legenda); no
