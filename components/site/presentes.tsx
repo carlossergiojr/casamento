@@ -158,37 +158,53 @@ function Seta() {
 }
 
 type Filtro = "Todos" | CategoriaPresente;
+
+/**
+ * Ordem sugerida (pedido da noiva, 29/11/2026): começa pelos caros e vai descendo, com um caro ao
+ * lado de um barato e um vale de brincadeira a cada dois objetos: caro, barato, vale, caro, barato…
+ * Os vales também alternam do mais caro para o mais barato. Sobrando de um lado, segue só ele.
+ */
+function vitrine(lista: Presente[]): Presente[] {
+  const alternar = (itens: Presente[]) => {
+    const porValor = [...itens].sort((a, b) => b.valor - a.valor);
+    const saida: Presente[] = [];
+    while (porValor.length) {
+      saida.push(porValor.shift()!);
+      if (porValor.length) saida.push(porValor.pop()!);
+    }
+    return saida;
+  };
+  const objetos = alternar(lista.filter((p) => p.categoria !== "Mimos e vales"));
+  const vales = alternar(lista.filter((p) => p.categoria === "Mimos e vales"));
+  const saida: Presente[] = [];
+  while (objetos.length || vales.length) {
+    saida.push(...objetos.splice(0, 2));
+    if (vales.length) saida.push(vales.shift()!);
+  }
+  return saida;
+}
+
 type Ordem = "sugerida" | "menor" | "maior";
 const filtros: Filtro[] = ["Todos", ...categoriasPresente];
 
-/** Página /presentes: filtro por categoria, ordem por preço e as etiquetas em grade. */
+/** Página /presentes: filtro por categoria, ordem sugerida ou por preço e as etiquetas em grade. */
 export function ListaCompletaPresentes({ presenteados }: { presenteados: string[] }) {
   const [filtro, setFiltro] = useState<Filtro>("Todos");
   const [ordem, setOrdem] = useState<Ordem>("sugerida");
 
   const todos = comPagos(presentes, presenteados);
   const filtrados = filtro === "Todos" ? todos : todos.filter((p) => p.categoria === filtro);
-  // Já presenteados sempre no fim; o resto na ordem escolhida (sort é estável). Na sugerida, por
-  // categoria e, dentro dela, do mais barato ao mais caro (para não assustar logo de cara).
-  const cat = (p: Presente) => categoriasPresente.indexOf(p.categoria);
-  const visiveis = [...filtrados].sort(
-    (a, b) =>
-      Number(a.presenteado) - Number(b.presenteado) ||
-      (ordem === "maior" ? b.valor - a.valor : ordem === "menor" ? a.valor - b.valor : cat(a) - cat(b) || a.valor - b.valor),
-  );
+  // Já presenteados sempre no fim; o resto na ordem escolhida.
+  const livres = filtrados.filter((p) => !p.presenteado);
+  const presenteadosVisiveis = filtrados.filter((p) => p.presenteado);
+  const ordenados =
+    ordem === "sugerida" ? vitrine(livres) : [...livres].sort((a, b) => (ordem === "maior" ? b.valor - a.valor : a.valor - b.valor));
 
-  // Em "Todos" + ordem sugerida, separa por categoria com um subtítulo; senão, uma grade só.
-  const grupos: { titulo?: string; itens: Presente[] }[] = [];
-  if (filtro === "Todos" && ordem === "sugerida") {
-    for (const p of visiveis) {
-      const titulo = p.presenteado ? "Já presenteados" : p.categoria;
-      const ultimo = grupos.at(-1);
-      if (ultimo?.titulo === titulo) ultimo.itens.push(p);
-      else grupos.push({ titulo, itens: [p] });
-    }
-  } else {
-    grupos.push({ itens: visiveis });
-  }
+  // Na sugerida, os já presenteados ganham um subtítulo próprio; nas por preço, uma grade só.
+  const grupos: { titulo?: string; itens: Presente[] }[] =
+    ordem === "sugerida"
+      ? [{ itens: ordenados }, ...(presenteadosVisiveis.length ? [{ titulo: "Já presenteados", itens: presenteadosVisiveis }] : [])]
+      : [{ itens: [...ordenados, ...presenteadosVisiveis] }];
 
   return (
     <div className="flex flex-col gap-4">
@@ -217,7 +233,7 @@ export function ListaCompletaPresentes({ presenteados }: { presenteados: string[
             onChange={(e) => setOrdem(e.target.value as Ordem)}
             className="h-11 rounded-[3px] border border-line bg-card px-2.5 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <option value="sugerida">Por categoria</option>
+            <option value="sugerida">Sugerida</option>
             <option value="menor">Menor preço</option>
             <option value="maior">Maior preço</option>
           </select>

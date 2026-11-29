@@ -393,6 +393,8 @@ const POR_ID: Record<string, IconePresente> = {
   "potes-de-vidro": "pote",
   wok: "frigideira",
   "jogo-de-panelas": "panela",
+  fogao: "forno",
+  "micro-ondas": "microondas",
   chaleira: "chaleira",
   torradeira: "torradeira",
   pipoqueira: "panela",
@@ -420,6 +422,7 @@ const POR_ID: Record<string, IconePresente> = {
 
 const POR_CATEGORIA: Record<CategoriaPresente, IconePresente> = {
   Cozinha: "panela",
+  Eletrodomésticos: "forno",
   Eletroportáteis: "liquidificador",
   Mesa: "tacas",
   "Quarto e banho": "cama",

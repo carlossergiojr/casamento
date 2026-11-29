@@ -7,12 +7,13 @@ Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes
 
 ## 1. Conteúdo (só os noivos podem dar) — tudo em `lib/conteudo.ts`
 
-- [ ] **Lista de presentes real**: no site (aberto em 29/11), 40 objetos com preço real (39 com foto) e
-      11 de "Mimos e vales" com foto do Unsplash. Falta: **preço e foto** do jogo de cama de malha
-      (estimado); trocar as fotos do cuscuz (é marroquino) e do "Só vim
-      pela comida" (prato vazio), se quiserem; e as **cotas**, em pausa até os noivos pedirem
-      (geladeira 8 × R$ 510, sofá 3 × R$ 520, mesa + 6 cadeiras 3 × R$ 520, toalhas × 2; fotos
-      já em `public/presentes/`).
+- [ ] **Lista de presentes real**: no site (aberto em 29/11), objetos com preço real, os grandes
+      (geladeira, fogão, micro-ondas) e 13 de "Mimos e vales". Falta: **foto do fogão e do
+      micro-ondas** (hoje com o desenho de traço); **preço e foto** do jogo de cama de malha
+      (estimado); trocar as fotos do cuscuz (é marroquino) e do "Só vim pela comida" (prato vazio),
+      se quiserem; a **home** ainda destaca só os baratos (misturar com um caro e um vale?); e as
+      **cotas**, em pausa até os noivos pedirem (sofá 3 × R$ 520, mesa + 6 cadeiras 3 × R$ 520,
+      toalhas × 2; fotos já em `public/presentes/`).
 - [ ] **Lista de convidados**: carregar em `/noivos` → "Adicionar convites" o arquivo gerado da
       planilha dos QR (47 convites; fica fora do repositório). Falta: o convite `8SS8U6` (livre),
       ver se Carine e Junior (`CUYYPM`, "talvez") vão mesmo, e preencher lado e telefone.
@@ -46,6 +47,11 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 29/11/2026 — Lista de presentes "turbinada" (pedido da noiva): geladeira R$ 3.000, fogão R$ 2.000 e
+  micro-ondas R$ 1.000 (categoria "Eletrodomésticos"); vales mais caros (fim de semana no quarto de
+  visita R$ 1.000, ceia de Natal R$ 600, bolo da noiva e churrasco de domingo R$ 500, cuscuz e
+  noite de jogos R$ 300, primeiro almoço e "Só vim pela comida" R$ 250); a ordem "Sugerida" em
+  /presentes começa pelos caros, põe um caro ao lado de um barato e um vale a cada dois objetos.
 - 29/11/2026 — "Enviar convite" em `/noivos` (dentro de cada convite): no celular, compartilha a
   arte do convite impresso como foto (`public/fotos/convite.jpg`) com a mensagem e o link pessoal
   na legenda (o texto também fica copiado, caso o WhatsApp do iPhone descarte a legenda); no

@@ -254,7 +254,7 @@ export const dressCode = {
 };
 
 /** Ordem das categorias = ordem dos filtros na lista de presentes. */
-export const categoriasPresente = ["Cozinha", "Eletroportáteis", "Mesa", "Quarto e banho", "Casa", "Mimos e vales"] as const;
+export const categoriasPresente = ["Cozinha", "Eletrodomésticos", "Eletroportáteis", "Mesa", "Quarto e banho", "Casa", "Mimos e vales"] as const;
 export type CategoriaPresente = (typeof categoriasPresente)[number];
 
 export type Presente = {
@@ -284,8 +284,10 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
  * Presentes "virtuais": o convidado escolhe o objeto e paga por Pix ou cartão; o valor vai para
  * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos); valor =
  * preço da Magazine Luiza em 28/11/2026 arredondado para cima até a dezena, mínimo R$ 100.
- * Geladeira, sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
- * "Mimos e vales": presentes de humor (o valor vai para os noivos); fotos escolhidas pelos noivos.
+ * "Eletrodomésticos" (29/11/2026, a pedido da noiva): os grandes a preço cheio, "mesmo que ninguém
+ * compre". Sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
+ * "Mimos e vales": presentes de humor (o valor vai para os noivos); fotos escolhidas pelos noivos;
+ * valores revistos pelos noivos em 29/11/2026 (os vales não são baratos).
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
  */
 export const presentes: Presente[] = [
@@ -307,6 +309,11 @@ export const presentes: Presente[] = [
     ["organizadores-salada", "Kit organizadores de geladeira e secador de salada (3)", 190, "organizadores-salada.webp"],
     ["wok", "Wok antiaderente com tampa", 170, "wok.webp"],
     ["jogo-de-panelas", "Jogo de panelas antiaderente (10 peças)", 280, "jogo-de-panelas.webp"],
+  ]),
+  ...categoria("Eletrodomésticos", [
+    ["geladeira", "Geladeira frost free", 3000, "geladeira.webp"],
+    ["fogao", "Fogão 5 bocas", 2000], // falta foto
+    ["micro-ondas", "Micro-ondas", 1000], // falta foto
   ]),
   ...categoria("Eletroportáteis", [
     ["chaleira", "Chaleira elétrica inox", 110, "chaleira.webp"],
@@ -341,19 +348,19 @@ export const presentes: Presente[] = [
     ["caixa-de-ferramentas", "Caixa de ferramentas (129 peças)", 150, "caixa-de-ferramentas.jpg"],
   ]),
   ...categoria("Mimos e vales", [
-    ["primeiro-almoco", "Primeiro almoço da casa", 100, "primeiro-almoco.jpg"],
-    ["so-vim-pela-comida", "Só vim pela comida", 100, "so-vim-pela-comida.jpg"],
+    ["primeiro-almoco", "Primeiro almoço da casa", 250, "primeiro-almoco.jpg"],
+    ["so-vim-pela-comida", "Só vim pela comida", 250, "so-vim-pela-comida.jpg"],
     ["tapete-da-porta", "Tapete da porta: limpou o pezinho?", 100, "tapete-da-porta.jpg"],
-    ["cuscuz-do-mes", "Cuscuz de todo dia por um mês", 120, "cuscuz-do-mes.jpg"],
-    ["noite-de-jogos", "Vale noite de jogos", 120, "noite-de-jogos.jpg"],
-    ["bolo-da-noiva", "Vale bolo feito pela noiva", 120, "bolo-da-noiva.jpg"],
+    ["cuscuz-do-mes", "Cuscuz de todo dia por um mês", 300, "cuscuz-do-mes.jpg"],
+    ["noite-de-jogos", "Vale noite de jogos", 300, "noite-de-jogos.jpg"],
+    ["bolo-da-noiva", "Vale bolo feito pela noiva", 500, "bolo-da-noiva.jpg"],
     ["pizza-da-mudanca", "Pizza do dia da mudança", 150, "pizza-da-mudanca.jpg"],
     ["almoco-de-domingo", "Convite para o almoço de domingo", 150, "almoco-de-domingo.jpg"],
-    ["vale-churrasco", "Vale churrasco", 150, "vale-churrasco.jpg"],
+    ["vale-churrasco", "Vale churrasco de domingo", 500, "vale-churrasco.jpg"],
     ["gasolina-da-viagem", "Gasolina da primeira viagem a dois", 200, "gasolina-da-viagem.jpg"],
-    ["quarto-de-visita", "Reserva de um fim de semana no quarto de visita", 200, "quarto-de-visita.jpg"],
+    ["quarto-de-visita", "Reserva de um fim de semana no quarto de visita", 1000, "quarto-de-visita.jpg"],
     ["primeiro-boleto", "Primeiro boleto a dois", 250, "primeiro-boleto.jpg"],
-    ["ceia-de-natal", "Vale ceia de Natal na casa nova", 300, "ceia-de-natal.jpg"],
+    ["ceia-de-natal", "Vale ceia de Natal na casa nova", 600, "ceia-de-natal.jpg"],
   ]),
 ];
 
