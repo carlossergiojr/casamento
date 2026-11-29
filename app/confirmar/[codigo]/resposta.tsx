@@ -6,7 +6,7 @@ import { useEffect, useState, useTransition } from "react";
 import { passo, tituloInterno } from "@/components/interno";
 import { LinkWhatsapp } from "@/components/site/whatsapp";
 import { avisoConvite, casamento } from "@/lib/conteudo";
-import { esquecerMeuConvite, guardarMeuConvite } from "@/lib/meu-convite";
+import { esquecerMeuConvite, guardarMeuConvite, marcarVisita } from "@/lib/meu-convite";
 import type { ConvitePublico } from "@/lib/convites-servidor";
 import { responderConvite } from "../acoes";
 
@@ -37,7 +37,9 @@ export function RespostaConvite({
 
   // Achou o convite pela busca: o aparelho passa a lembrar dele, como se tivesse vindo pelo QR.
   useEffect(() => {
-    if (lembrar) guardarMeuConvite(convite.codigo);
+    if (!lembrar) return;
+    guardarMeuConvite(convite.codigo);
+    marcarVisita(convite.codigo);
   }, [convite.codigo, lembrar]);
 
   // Celular emprestado, link de outra pessoa: sai deste convite e volta para a busca por nome.
