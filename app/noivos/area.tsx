@@ -4,7 +4,7 @@ import { createContext, startTransition, use, useEffect, useOptimistic, useRef, 
 import { toast } from "sonner";
 import { campo, rotuloCampo, tituloInterno } from "@/components/interno";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { casamento, formatarValor } from "@/lib/conteudo";
+import { casamento, conviteDigital, formatarValor } from "@/lib/conteudo";
 import {
   type Convidado,
   type DadosNoivos,
@@ -576,13 +576,16 @@ function FormConvidado({
         />
       </Campo>
       {link && (
-        <button
-          type="button"
-          className={botaoSecundario}
-          onClick={() => navigator.clipboard.writeText(link).then(() => toast.success("Link copiado."))}
-        >
-          Copiar link de confirmação
-        </button>
+        <>
+          <EnviarConvite titular={c.titular.trim() || pessoas[0]?.nome || ""} telefone={c.telefone} link={link} />
+          <button
+            type="button"
+            className={botaoSecundario}
+            onClick={() => navigator.clipboard.writeText(link).then(() => toast.success("Link copiado."))}
+          >
+            Copiar link de confirmação
+          </button>
+        </>
       )}
       <Campo id="telefone" rotulo="WhatsApp">
         <input id="telefone" type="tel" inputMode="tel" className={campo} value={c.telefone} onChange={(e) => mudar({ telefone: e.target.value })} placeholder="(75) 99999-9999" />
@@ -1245,5 +1248,50 @@ function DadosAntigos({ dados }: { dados: DadosNoivos }) {
         </button>
       )}
     </section>
+  );
+}
+
+/**
+ * "Enviar convite": no celular, abre o compartilhar do sistema com a arte do convite como foto
+ * (grande no WhatsApp) e a mensagem com o link pessoal na legenda. A mensagem também vai para a
+ * área de transferência, porque o WhatsApp do iPhone às vezes descarta a legenda junto de foto.
+ * Sem compartilhar arquivo (computador), abre o WhatsApp com a mensagem: o link vira prévia.
+ */
+function EnviarConvite({ titular, telefone, link }: { titular: string; telefone: string; link: string }) {
+  const [arte, setArte] = useState<File | null>(null);
+  const texto = conviteDigital.mensagem(titular, link);
+
+  // A arte é baixada antes do toque: no Safari, um fetch entre o toque e o share() perde o gesto.
+  useEffect(() => {
+    let vivo = true;
+    fetch(conviteDigital.imagem)
+      .then((r) => r.blob())
+      .then((b) => {
+        const f = new File([b], "convite-victoria-e-carlos.jpg", { type: "image/jpeg" });
+        if (vivo && navigator.canShare?.({ files: [f] })) setArte(f);
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
+  const enviar = () => {
+    if (arte) {
+      navigator.clipboard?.writeText(texto).catch(() => {});
+      navigator.share({ files: [arte], text: texto }).catch((e: unknown) => {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+        toast.error("Não deu para compartilhar. A mensagem está copiada.");
+      });
+      return;
+    }
+    const zap = linkWhatsApp(telefone) ?? "https://wa.me/";
+    window.open(`${zap}?text=${encodeURIComponent(texto)}`, "_blank", "noreferrer");
+  };
+
+  return (
+    <button type="button" className={botaoPrimario} onClick={enviar}>
+      Enviar convite
+    </button>
   );
 }

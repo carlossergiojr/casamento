@@ -46,6 +46,10 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 29/11/2026 — "Enviar convite" em `/noivos` (dentro de cada convite): no celular, compartilha a
+  arte do convite impresso como foto (`public/fotos/convite.jpg`) com a mensagem e o link pessoal
+  na legenda (o texto também fica copiado, caso o WhatsApp do iPhone descarte a legenda); no
+  computador, abre o WhatsApp com a mensagem. Texto em `conviteDigital` (`lib/conteudo.ts`).
 - 29/11/2026 — Pix direto para os noivos (specs/009): na página do presente, "Pagar com Pix" gera o
   copia e cola e o QR com a chave dos noivos (sem e-mail); "Já paguei" marca o presente. Em
   `/noivos`, cada Pix tem "Recebi" ou "Não caiu, liberar". O cartão segue no Mercado Pago.

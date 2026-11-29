@@ -40,6 +40,18 @@ export const casamento = {
   fotoCapa: publico("/fotos/capa.jpg"),
 };
 
+/**
+ * Convite enviado pelo WhatsApp a partir de /noivos: a arte do impresso (recortada do PDF, uma
+ * das duas por folha) vai como foto, com a mensagem e o link pessoal na legenda.
+ */
+export const conviteDigital = {
+  imagem: publico("/fotos/convite.jpg"),
+  mensagem: (titular: string, link: string) =>
+    `Olá, ${titular}! Com muita alegria, convidamos vocês para o nosso casamento. 💙\n\n` +
+    `Confirme sua presença até ${casamento.prazoRsvp} e veja todos os detalhes aqui:\n${link}\n\n` +
+    `${casamento.casalCurto} · ${casamento.hashtag}`,
+};
+
 /** Música que começa ao abrir a cortina (components/cortina.tsx); toca em loop. */
 export const musica = publico("/musica/iris.mp3");
 
