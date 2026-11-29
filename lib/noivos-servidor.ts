@@ -1,7 +1,9 @@
 import "server-only";
-import { asc, desc, eq } from "drizzle-orm";
+import { asc, desc, inArray } from "drizzle-orm";
 import { acharPresente } from "./conteudo";
 import { db, schema } from "./db";
+import { STATUS_PAGOS } from "./mercado-pago";
+import { codigoPix } from "./pix";
 import type { DadosNoivos, Recebido } from "./noivos";
 
 const { convites, pessoas, gastos, tarefas, notas, pagamentos } = schema;
@@ -45,12 +47,12 @@ export async function lerDadosNoivos(): Promise<DadosNoivos> {
   };
 }
 
-/** Presentes já pagos, do mais recente ao mais antigo. Só chamar depois de conferir a sessão. */
+/** Presentes já pagos (cartão ou Pix), do mais recente ao mais antigo. Só chamar depois de conferir a sessão. */
 export async function lerRecebidos(): Promise<Recebido[]> {
   const linhas = await db
     .select()
     .from(pagamentos)
-    .where(eq(pagamentos.status, "approved"))
+    .where(inArray(pagamentos.status, STATUS_PAGOS))
     .orderBy(desc(pagamentos.pagoEm));
   return linhas.map((l) => ({
     id: l.id,
@@ -59,5 +61,8 @@ export async function lerRecebidos(): Promise<Recebido[]> {
     recado: l.recado,
     valor: l.valor,
     pagoEm: (l.pagoEm ?? l.atualizadoEm).toISOString(),
+    forma: l.status === "approved" ? "cartao" : "pix",
+    conferir: l.status === "pix_informado",
+    codigo: l.status === "approved" ? "" : codigoPix(l.id),
   }));
 }

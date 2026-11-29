@@ -29,13 +29,15 @@ Site em https://casamento-cavi.vercel.app (Vercel + Neon). O endereço dos QR
 
 ## 3. Pagamento dos presentes (specs/008)
 
-Mercado Pago (Checkout Pro) integrado: o convidado paga por Pix ou cartão na página do MP, o
+Cartão pelo Mercado Pago (Checkout Pro); Pix direto para a chave dos noivos (specs/009). O
 presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 - [ ] **Credenciais do Mercado Pago**: criar a aplicação no painel do MP e cadastrar
       `MP_ACCESS_TOKEN` na Vercel (Production e Preview). Primeiro o token de uma conta de teste.
-- [ ] **Testar na prévia**: um presente pago por Pix e um por cartão com a conta de teste; conferir
+- [ ] **Testar na prévia**: um presente pago por cartão com a conta de teste; conferir
       "Presenteado" na lista e a aba "Presentes" de `/noivos`. Depois trocar pelo token de produção.
+- [ ] **Pix de verdade**: pagar um presente barato pelo Pix do site (copia e cola e QR), ver se o
+      app do banco mostra o nome certo, tocar "Recebi" em `/noivos`; testar também o "Liberar".
 
 ## Fora do escopo (decidido)
 
@@ -43,6 +45,10 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
   pessoal. O site não envia nada automático.
 
 ## Feito
+
+- 29/11/2026 — Pix direto para os noivos (specs/009): na página do presente, "Pagar com Pix" gera o
+  copia e cola e o QR com a chave dos noivos (sem e-mail); "Já paguei" marca o presente. Em
+  `/noivos`, cada Pix tem "Recebi" ou "Não caiu, liberar". O cartão segue no Mercado Pago.
 
 - 28/11/2026 — Bug: o "Eu vou!" abria o convite de outra pessoa (o aparelho lembrava o último convite
   aberto). Agora há "Não é o seu convite? Buscar outro", que esquece o convite, e o aparelho dos

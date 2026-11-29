@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, max, notInArray } from "drizzle-orm";
+import { and, eq, inArray, max, notInArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { codigoValido, gerarCodigo, normalizarCodigo } from "@/lib/codigo";
@@ -364,4 +364,31 @@ export async function adicionarConvites(
 export async function exportarCopia():Promise<Resultado<DadosNoivos & { versao: 1 }>> {
   if (!(await sessaoValida())) return SEM_SESSAO;
   return { ok: true, valor: { versao: 1, ...(await lerDadosNoivos()) } };
+}
+
+/* ───────────── Pix direto (specs/009) ───────────── */
+
+/**
+ * Os noivos conferem o Pix no extrato: "Recebi" (fica confirmado) ou "Liberar" (não caiu; o
+ * presente volta para a lista). Só mexe em linha de Pix; cartão é com o Mercado Pago.
+ */
+export async function conferirPix(pagamentoId: unknown, recebido: unknown): Promise<Resultado> {
+  const v = z.object({ pagamentoId: id, recebido: z.boolean() }).safeParse({ pagamentoId, recebido });
+  if (!v.success) return { ok: false, erro: "Pagamento inválido." };
+  return comSessao(async () => {
+    const [linha] = await db
+      .update(schema.pagamentos)
+      .set({ status: v.data.recebido ? "pix_recebido" : "cancelado" })
+      .where(
+        and(
+          eq(schema.pagamentos.id, v.data.pagamentoId),
+          inArray(schema.pagamentos.status, ["pix_informado", "pix_recebido"]),
+        ),
+      )
+      .returning({ id: schema.pagamentos.id });
+    if (!linha) return { ok: false, erro: "Esse Pix não está mais na lista." };
+    // Liberado: a lista e a página do presente voltam a oferecer o item.
+    if (!v.data.recebido) revalidatePath("/", "layout");
+    return { ok: true };
+  });
 }

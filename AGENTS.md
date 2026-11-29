@@ -31,7 +31,9 @@ vez). Ao concluir algo, marque o item e mova para "Feito" com a data, no mesmo c
   toda ação dos noivos passa por `comSessao`.
 - Presentes (specs/008): Mercado Pago Checkout Pro em `lib/mercado-pago.ts` (REST, `MP_ACCESS_TOKEN`),
   ação em `app/presentes/acoes.ts`, webhook em `app/api/mercado-pago/route.ts`. Preço só do
-  servidor; "Presenteado" = pagamento `approved` na tabela `pagamentos`.
+  servidor; "Presenteado" = status em `STATUS_PAGOS` na tabela `pagamentos`. Pix (specs/009) é
+  direto para a chave dos noivos (`lib/pix.ts`, `pix` em `lib/conteudo.ts`): o convidado toca
+  "Já paguei" e os noivos conferem em `/noivos` ("Recebi" ou "Liberar").
 - Publicação: a Vercel publica cada push (prévia por branch, produção na `main`), com
   `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `NOIVOS_SENHA`, `SESSAO_SEGREDO`, `MP_ACCESS_TOKEN`. O GitHub Pages
   (`carlossergiojr.github.io/casamento/`, o endereço dos QR) publica só `redirecionamento/`

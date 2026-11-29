@@ -3,7 +3,8 @@
 import { useState, useTransition } from "react";
 import { campo, rotuloCampo } from "@/components/interno";
 import { formatarValor } from "@/lib/conteudo";
-import { iniciarPagamento } from "../acoes";
+import { iniciarPagamento, iniciarPix, type ResultadoPix } from "../acoes";
+import { PainelPix } from "./pix";
 
 type Livre = { sugestoes: number[]; minimo: number; maximo: number };
 
@@ -20,13 +21,17 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
   const [erroValor, setErroValor] = useState("");
   const [erro, setErro] = useState("");
   const [indo, comecar] = useTransition();
+  const [forma, setForma] = useState<"pix" | "cartao">("pix");
+  const [pixGerado, setPixGerado] = useState<Extract<ResultadoPix, { ok: true }> | null>(null);
 
   const centavos = lerReais(valorTexto);
 
   const valorOk = !!livre && centavos >= livre.minimo * 100 && centavos <= livre.maximo * 100;
 
-  function continuar(e: React.FormEvent) {
+  function continuar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const escolha = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "cartao" ? "cartao" : "pix";
+    setForma(escolha);
     setErro("");
     if (livre && !valorOk) {
       setErroValor(
@@ -37,15 +42,25 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
       document.getElementById("g-valor")?.focus();
       return;
     }
-    // O preço é decidido no servidor; daqui sai só a escolha. Pix ou cartão na página do MP.
+    // O preço é decidido no servidor; daqui sai só a escolha. Cartão no MP; Pix direto para os noivos.
+    const entrada = { presenteId: id, nome, recado, valor: livre ? centavos : undefined };
+    const semConexao = () => ({ ok: false as const, erro: "Sem conexão. Tente de novo." });
     comecar(async () => {
-      const r = await iniciarPagamento({ presenteId: id, nome, recado, valor: livre ? centavos : undefined }).catch(
-        () => ({ ok: false as const, erro: "Sem conexão. Tente de novo." }),
-      );
+      if (escolha === "pix") {
+        const r = await iniciarPix(entrada).catch(semConexao);
+        if (r.ok) {
+          setPixGerado(r);
+          window.scrollTo({ top: 0 });
+        } else setErro(r.erro);
+        return;
+      }
+      const r = await iniciarPagamento(entrada).catch(semConexao);
       if (r.ok) window.location.assign(r.url);
       else setErro(r.erro);
     });
   }
+
+  if (pixGerado) return <PainelPix pix={pixGerado} voltar={() => setPixGerado(null)} />;
 
   return (
     <form onSubmit={continuar} className="flex flex-1 flex-col gap-5">
@@ -129,17 +144,22 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
         )}
         <button
           type="submit"
+          value="pix"
           disabled={indo}
           className="botao w-full bg-primary text-card hover:bg-primary-deep disabled:opacity-70"
         >
-          {indo
-            ? "Abrindo o pagamento…"
-            : valorOk
-              ? `Mandar ${formatarValor(centavos)}`
-              : "Pagar com Pix ou cartão"}
+          {indo && forma === "pix" ? "Gerando o Pix…" : valorOk ? `Mandar ${formatarValor(centavos)} por Pix` : "Pagar com Pix"}
+        </button>
+        <button
+          type="submit"
+          value="cartao"
+          disabled={indo}
+          className="botao w-full border border-primary text-primary hover:bg-surface disabled:opacity-70"
+        >
+          {indo && forma === "cartao" ? "Abrindo o pagamento…" : "Pagar com cartão"}
         </button>
         <p className="text-center text-[13px] text-primary-deep">
-          Você paga no Mercado Pago, em ambiente seguro, e volta para cá.
+          O Pix vai direto para a gente. No cartão, você paga no Mercado Pago, em ambiente seguro, e volta para cá.
         </p>
       </div>
     </form>

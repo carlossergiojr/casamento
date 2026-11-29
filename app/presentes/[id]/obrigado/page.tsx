@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { TelaSucesso } from "@/components/interno";
 import { acharPresente, formatarValor } from "@/lib/conteudo";
 import { db, schema } from "@/lib/db";
-import { sincronizarPagamento } from "@/lib/mercado-pago";
+import { STATUS_PAGOS, sincronizarPagamento } from "@/lib/mercado-pago";
 import { Obrigado, type Estado } from "./obrigado";
 
 export const metadata = { title: "Muito obrigado! · V & C", robots: { index: false } };
@@ -11,8 +11,9 @@ export const metadata = { title: "Muito obrigado! · V & C", robots: { index: fa
 const PENDENTES = new Set(["criado", "pending", "in_process", "authorized", "in_mediation"]);
 
 /**
- * Volta do checkout do Mercado Pago (specs/008): `ref` é o nosso id do pagamento. Com
- * `payment_id`, confere o status direto na API antes de mostrar (sem esperar o webhook).
+ * Volta do checkout do Mercado Pago (specs/008) e do "Já paguei" do Pix (specs/009): `ref` é o
+ * nosso id do pagamento. Com `payment_id`, confere o status direto na API antes de mostrar (sem
+ * esperar o webhook).
  */
 export default async function PaginaObrigado({ params, searchParams }: PageProps<"/presentes/[id]/obrigado">) {
   const { id } = await params;
@@ -28,11 +29,11 @@ export default async function PaginaObrigado({ params, searchParams }: PageProps
   const [linha] = await db.select().from(schema.pagamentos).where(eq(schema.pagamentos.id, ref));
   if (!linha || linha.presenteId !== presente.id) notFound();
 
-  // "criado" sem pagamento do MP: a pessoa saiu do checkout antes de pagar.
+  // "criado" sem pagamento do MP: a pessoa saiu do checkout antes de pagar ("pix": da tela do Pix).
   const estado: Estado =
-    linha.status === "approved"
+    STATUS_PAGOS.includes(linha.status)
       ? "aprovado"
-      : linha.status === "criado" && !pagamentoMp
+      : (linha.status === "criado" && !pagamentoMp) || linha.status === "pix"
         ? "desistiu"
         : PENDENTES.has(linha.status)
           ? "pendente"

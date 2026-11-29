@@ -29,6 +29,7 @@ import { cn } from "@/lib/utils";
 import {
   apagar,
   apagarConvite,
+  conferirPix,
   adicionarConvites,
   exportarCopia,
   importarCopia,
@@ -272,18 +273,37 @@ function Resumo({ dados, irPara }: { dados: DadosNoivos; irPara: (a: Aba) => voi
 
 /* ───────────────────────── Presentes ───────────────────────── */
 
-/** Presentes pagos no Mercado Pago (specs/008): quem deu, quanto e o recadinho. */
+/**
+ * Presentes pagos (specs/008 e 009): quem deu, quanto e o recadinho. Pix direto chega "a
+ * conferir": os noivos olham o extrato e tocam em "Recebi" ou "Não caiu, liberar".
+ */
 function Presentes({ recebidos }: { recebidos: Recebido[] }) {
+  const [conferindo, setConferindo] = useState<string | null>(null);
   const total = recebidos.reduce((s, r) => s + r.valor, 0);
+  const aConferir = recebidos.filter((r) => r.conferir).length;
+
+  async function conferir(r: Recebido, recebido: boolean) {
+    if (!recebido && !window.confirm(`Liberar "${r.presente}"? O Pix de ${r.nome} sai da lista e o presente volta a ficar disponível.`)) return;
+    setConferindo(r.id);
+    if (await rodar(conferirPix(r.id, recebido))) toast.success(recebido ? "Pix conferido." : "Presente liberado.");
+    setConferindo(null);
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-2.5">
         <Numero valor={formatarValor(total)} rotulo="arrecadado" destaque />
         <Numero valor={recebidos.length} rotulo={recebidos.length === 1 ? "presente" : "presentes"} />
       </div>
+      {aConferir > 0 && (
+        <p className="rounded-[3px] bg-surface px-3.5 py-3 text-[14px] text-primary-deep">
+          {aConferir === 1 ? "1 Pix para conferir" : `${aConferir} Pix para conferir`} no extrato. Procure pelo nome e pelo
+          valor (alguns bancos mostram também o código).
+        </p>
+      )}
       {recebidos.length === 0 && (
         <p className="text-[15px] text-primary-deep">
-          Nenhum presente ainda. Quando um convidado pagar pelo Mercado Pago, ele aparece aqui com o recadinho.
+          Nenhum presente ainda. Quando um convidado pagar por Pix ou cartão, ele aparece aqui com o recadinho.
         </p>
       )}
       <ul className="flex flex-col gap-2.5">
@@ -294,9 +314,21 @@ function Presentes({ recebidos }: { recebidos: Recebido[] }) {
               <span className="whitespace-nowrap text-gold">{formatarValor(r.valor)}</span>
             </div>
             <p className="text-[14px] text-primary-deep">
-              {r.nome} · {new Date(r.pagoEm).toLocaleDateString("pt-BR")}
+              {r.nome} · {new Date(r.pagoEm).toLocaleDateString("pt-BR")} ·{" "}
+              {r.forma === "cartao" ? "cartão" : `Pix ${r.codigo}`}
+              {r.forma === "pix" && !r.conferir && <span className="text-gold-text-sm"> · conferido ✓</span>}
             </p>
             {r.recado && <p className="font-serif text-lg whitespace-pre-line text-primary-deep italic">“{r.recado}”</p>}
+            {r.conferir && (
+              <div className="mt-1 grid grid-cols-2 gap-2">
+                <button disabled={conferindo === r.id} onClick={() => conferir(r, true)} className={cn(botaoPrimario, "disabled:opacity-70")}>
+                  Recebi
+                </button>
+                <button disabled={conferindo === r.id} onClick={() => conferir(r, false)} className={cn(botaoSecundario, "disabled:opacity-70")}>
+                  Não caiu
+                </button>
+              </div>
+            )}
           </li>
         ))}
       </ul>

@@ -1,12 +1,14 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { formatarValor, presenteLivre, presentes, presentesAbertos } from "@/lib/conteudo";
 import { db, schema } from "@/lib/db";
 import { dentroDoLimite, ipDaRequisicao, registrarTentativa } from "@/lib/limite";
 import { criarPreferencia, jaPresenteado } from "@/lib/mercado-pago";
+import { codigoPix, gerarPix } from "@/lib/pix";
 
 const { pagamentos } = schema;
 
@@ -29,11 +31,13 @@ async function urlBase() {
   return `${proto}://${host}`;
 }
 
+type Pedido = { presenteId: string; nome: string; recado: string; titulo: string; centavos: number };
+
 /**
- * Começa o pagamento de um presente (specs/008): o preço sai da lista no servidor (na cota livre,
- * o valor escolhido, entre o mínimo e o máximo de `presenteLivre`), grava a intenção e devolve o checkout do MP.
+ * O que vale para cartão e Pix: o preço sai da lista no servidor (na cota livre, o valor escolhido,
+ * entre o mínimo e o máximo de `presenteLivre`), limite por IP e presente ainda livre.
  */
-export async function iniciarPagamento(entrada: unknown): Promise<ResultadoPagamento> {
+async function prepararPedido(entrada: unknown): Promise<{ ok: true; pedido: Pedido } | { ok: false; erro: string }> {
   if (!presentesAbertos) return { ok: false, erro: "A lista de presentes ainda não abriu." };
   const dados = Entrada.safeParse(entrada);
   if (!dados.success) return { ok: false, erro: "Confira seu nome." };
@@ -63,10 +67,18 @@ export async function iniciarPagamento(entrada: unknown): Promise<ResultadoPagam
   }
   await registrarTentativa("pagamento", ip);
 
+  if (presenteId !== presenteLivre.id && (await jaPresenteado(presenteId))) {
+    return { ok: false, erro: "Alguém acabou de dar este presente. Que tal escolher outro?" };
+  }
+  return { ok: true, pedido: { presenteId, nome, recado, titulo, centavos } };
+}
+
+/** Pagamento por cartão (specs/008): grava a intenção e devolve o checkout do MP. */
+export async function iniciarPagamento(entrada: unknown): Promise<ResultadoPagamento> {
   try {
-    if (presenteId !== presenteLivre.id && (await jaPresenteado(presenteId))) {
-      return { ok: false, erro: "Alguém acabou de dar este presente. Que tal escolher outro?" };
-    }
+    const r = await prepararPedido(entrada);
+    if (!r.ok) return r;
+    const { presenteId, nome, recado, titulo, centavos } = r.pedido;
     const [linha] = await db
       .insert(pagamentos)
       .values({ presenteId, nome, recado, valor: centavos })
@@ -85,5 +97,61 @@ export async function iniciarPagamento(entrada: unknown): Promise<ResultadoPagam
   } catch (e) {
     console.error("pagamento:", e);
     return { ok: false, erro: "Não deu para abrir o pagamento agora. Tente de novo em alguns minutos." };
+  }
+}
+
+export type ResultadoPix =
+  | { ok: true; ref: string; codigo: string; txid: string; centavos: number }
+  | { ok: false; erro: string };
+
+/**
+ * Pix direto para os noivos (specs/009): grava a linha como "pix" (ainda não conta como
+ * presente) e devolve o "copia e cola". Só vira "Presenteado" no "Já paguei".
+ */
+export async function iniciarPix(entrada: unknown): Promise<ResultadoPix> {
+  try {
+    const r = await prepararPedido(entrada);
+    if (!r.ok) return r;
+    const { presenteId, nome, recado, centavos } = r.pedido;
+    const [linha] = await db
+      .insert(pagamentos)
+      .values({ presenteId, nome, recado, valor: centavos, status: "pix" })
+      .returning({ id: pagamentos.id });
+    const txid = codigoPix(linha.id);
+    return { ok: true, ref: linha.id, codigo: gerarPix(centavos, txid), txid, centavos };
+  } catch (e) {
+    console.error("pix:", e);
+    return { ok: false, erro: "Não deu para gerar o Pix agora. Tente de novo em alguns minutos." };
+  }
+}
+
+/**
+ * "Já paguei": o site não tem como ver o Pix, então confia no convidado. O presente vira
+ * "Presenteado" na hora e os noivos conferem no extrato (em /noivos: "Recebi" ou "Liberar").
+ */
+export async function informarPix(ref: unknown): Promise<ResultadoPagamento> {
+  const id = z.uuid().safeParse(ref);
+  if (!id.success) return { ok: false, erro: "Pagamento não encontrado." };
+  try {
+    const [linha] = await db
+      .update(pagamentos)
+      .set({ status: "pix_informado", pagoEm: new Date() })
+      .where(and(eq(pagamentos.id, id.data), eq(pagamentos.status, "pix")))
+      .returning({ presenteId: pagamentos.presenteId });
+    // Toque duplo: a primeira chamada já gravou.
+    const presenteId =
+      linha?.presenteId ??
+      (
+        await db
+          .select({ presenteId: pagamentos.presenteId })
+          .from(pagamentos)
+          .where(and(eq(pagamentos.id, id.data), inArray(pagamentos.status, ["pix_informado", "pix_recebido"])))
+      )[0]?.presenteId;
+    if (!presenteId) return { ok: false, erro: "Pagamento não encontrado." };
+    revalidatePath("/", "layout");
+    return { ok: true, url: `/presentes/${presenteId}/obrigado/?ref=${id.data}` };
+  } catch (e) {
+    console.error("informar pix:", e);
+    return { ok: false, erro: "Não deu para registrar agora. Tente de novo." };
   }
 }

@@ -19,11 +19,11 @@ const textos: Record<Estado, { titulo: string; texto: (recado: boolean) => strin
   pendente: {
     titulo: "Quase lá",
     texto: () =>
-      "O Mercado Pago ainda está confirmando o pagamento. No Pix costuma levar poucos segundos; assim que aprovar, o presente chega até a gente.",
+      "O Mercado Pago ainda está confirmando o pagamento. Assim que aprovar, o presente chega até a gente.",
   },
   desistiu: {
     titulo: "Pagamento não concluído",
-    texto: () => "Você saiu do Mercado Pago antes de terminar. Nada foi cobrado; dá para tentar de novo quando quiser.",
+    texto: () => "Você saiu antes de terminar o pagamento. Dá para tentar de novo quando quiser.",
   },
   recusado: {
     titulo: "O pagamento não foi aprovado",

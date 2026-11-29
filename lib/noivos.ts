@@ -46,7 +46,10 @@ export type Tarefa = {
 
 export type Nota = { id: string; titulo: string; texto: string };
 
-/** Presente pago no Mercado Pago (specs/008). Só leitura: quem grava é o webhook. */
+/**
+ * Presente pago: cartão no Mercado Pago (specs/008, quem grava é o webhook) ou Pix direto
+ * (specs/009, os noivos conferem no extrato: "Recebi" ou "Liberar").
+ */
 export type Recebido = {
   id: string;
   presente: string; // nome do item (ou "Cota lua de mel")
@@ -54,6 +57,9 @@ export type Recebido = {
   recado: string;
   valor: number; // centavos
   pagoEm: string; // ISO
+  forma: "cartao" | "pix";
+  conferir: boolean; // Pix informado pelo convidado, ainda não conferido
+  codigo: string; // no Pix, o identificador que aparece no extrato (ex.: "VC3F9A2B1C")
 };
 
 export type DadosNoivos = {

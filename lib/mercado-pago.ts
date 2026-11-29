@@ -1,15 +1,23 @@
 import "server-only";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { db, schema } from "./db";
 
 /**
  * Mercado Pago pelo Checkout Pro (specs/008): o site cria a preferência e manda o convidado para
- * a página do MP (Pix ou cartão); o status volta pelo webhook e pela volta do checkout. Dado de
- * cartão nunca passa por aqui. Só REST com o token (`MP_ACCESS_TOKEN`), sem SDK.
+ * a página do MP (só cartão; o Pix vai direto para os noivos, specs/009); o status volta pelo
+ * webhook e pela volta do checkout. Dado de cartão nunca passa por aqui. Só REST com o token
+ * (`MP_ACCESS_TOKEN`), sem SDK.
  */
 
 const { pagamentos } = schema;
 const API = "https://api.mercadopago.com";
+
+/**
+ * Status que contam como "Presenteado": cartão aprovado no MP e Pix direto, informado pelo
+ * convidado ("pix_informado") ou já conferido pelos noivos ("pix_recebido"). Pix com a tela
+ * aberta e sem "Já paguei" fica "pix"; o que os noivos liberam vira "cancelado".
+ */
+export const STATUS_PAGOS = ["approved", "pix_informado", "pix_recebido"];
 
 function token() {
   const t = process.env.MP_ACCESS_TOKEN;
@@ -46,8 +54,12 @@ export async function criarPreferencia(p: Preferencia) {
       external_reference: p.pagamentoId,
       back_urls: { success: voltar, pending: voltar, failure: voltar },
       ...(https && { auto_return: "approved", notification_url: `${p.base}/api/mercado-pago/` }),
-      // Pix e cartão; boleto fica de fora (leva dias e o presente ficaria "pendurado").
-      payment_methods: { excluded_payment_types: [{ id: "ticket" }], installments: 12 },
+      // Só cartão: o Pix vai direto para os noivos (specs/009); boleto leva dias e o presente ficaria "pendurado".
+      payment_methods: {
+        excluded_payment_types: [{ id: "ticket" }, { id: "bank_transfer" }],
+        excluded_payment_methods: [{ id: "pix" }],
+        installments: 12,
+      },
       statement_descriptor: "CASAMENTO VC",
     }),
     cache: "no-store",
@@ -104,13 +116,13 @@ export async function sincronizarPagamento(mpId: string) {
   return { linha: nova, antes: linha.status };
 }
 
-/** Ids dos presentes já pagos. Sem banco (build local sem DATABASE_URL), nenhum. */
+/** Ids dos presentes já pagos (cartão ou Pix). Sem banco (build local sem DATABASE_URL), nenhum. */
 export async function lerPresenteados(): Promise<Set<string>> {
   try {
     const linhas = await db
       .selectDistinct({ id: pagamentos.presenteId })
       .from(pagamentos)
-      .where(eq(pagamentos.status, "approved"));
+      .where(inArray(pagamentos.status, STATUS_PAGOS));
     return new Set(linhas.map((l) => l.id));
   } catch (e) {
     console.error("presenteados:", e);
@@ -118,12 +130,12 @@ export async function lerPresenteados(): Promise<Set<string>> {
   }
 }
 
-/** Já tem pagamento aprovado para este presente? */
+/** Já tem pagamento aprovado (ou Pix informado) para este presente? */
 export async function jaPresenteado(presenteId: string) {
   const [linha] = await db
     .select({ id: pagamentos.id })
     .from(pagamentos)
-    .where(and(eq(pagamentos.presenteId, presenteId), eq(pagamentos.status, "approved")))
+    .where(and(eq(pagamentos.presenteId, presenteId), inArray(pagamentos.status, STATUS_PAGOS)))
     .limit(1);
   return !!linha;
 }

@@ -85,6 +85,17 @@ export const contato = {
   nome: "Victória e Carlos",
   whatsapp: "5575999414200",
 };
+/**
+ * Pix direto para os noivos (specs/009): o site monta o QR e o "copia e cola" com esta chave.
+ * `titular` aparece para o convidado conferir; `nome` (até 25 letras) e `cidade` (até 15) vão
+ * dentro do código, sem acento (o app do banco mostra o nome cadastrado na chave).
+ */
+export const pix = {
+  chave: "carlosslimajr@gmail.com",
+  titular: "Carlos Sergio Lima da Conceição Junior",
+  nome: "Carlos Sergio L C Junior",
+  cidade: "Feira de Santana",
+};
 /** Só abre a conversa, sem mensagem pronta: quem escreve é o convidado. */
 export const linkWhatsapp = () => (contato.whatsapp ? `https://wa.me/${contato.whatsapp}` : null);
 
