@@ -7,10 +7,12 @@ Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes
 
 ## 1. Conteúdo (só os noivos podem dar) — tudo em `lib/conteudo.ts`
 
-- [ ] **Lista de presentes real**: revisar os 62 objetos e valores (só objetos, por categoria),
-      tirar o que já têm em casa, e mandar as **fotos dos produtos** (salvas em
-      `public/presentes/`, nome do arquivo como 4º valor do item). Sem foto, aparece o desenho de traço do item.
-      Escolher também os **destaques da home** (`destaquesPresente` em `lib/conteudo.ts`).
+- [ ] **Lista de presentes real**: os 35 objetos já estão no site (revistos em 28/11). Falta:
+      **preços reais** e **fotos dos produtos** (salvas em `public/presentes/`, nome do arquivo
+      como 4º valor do item; sem foto, aparece o desenho de traço do item); a **lista de
+      brincadeira** (~20 itens a partir de R$ 100, ex.: "Primeiro almoço da casa" com foto de
+      miojo); e as **cotas** (feature nova: geladeira 8 × R$ 500, sofá 5 × R$ 500, mesa + 6
+      cadeiras 6 × R$ 550, toalhas de banho × 2), com "faltam X de N" no cartão.
       Enquanto isso a lista fica fechada (`presentesAbertos = false`: etiquetas "em breve", sem
       pagamento). Com a lista e o Mercado Pago prontos, trocar para `true`.
 - [ ] **Lista de convidados**: carregar em `/noivos` → "Adicionar convites" o arquivo gerado da

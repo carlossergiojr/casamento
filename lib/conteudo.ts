@@ -231,14 +231,7 @@ export const dressCode = {
 };
 
 /** Ordem das categorias = ordem dos filtros na lista de presentes. */
-export const categoriasPresente = [
-  "Cozinha",
-  "Mesa e bar",
-  "Eletroportáteis",
-  "Eletrodomésticos",
-  "Quarto e banho",
-  "Casa",
-] as const;
+export const categoriasPresente = ["Cozinha", "Eletroportáteis", "Mesa", "Quarto e banho"] as const;
 export type CategoriaPresente = (typeof categoriasPresente)[number];
 
 export type Presente = {
@@ -266,84 +259,54 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
 
 /**
  * Presentes "virtuais": o convidado escolhe o objeto e paga por Pix ou cartão; o valor vai para
- * os noivos, que compram o item. ~60 objetos para ~150 convidados (um por família/casal, com
- * folga), de R$ 100 a R$ 2.800. Valores aproximados de loja em 2026; ajuste à vontade.
+ * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos, R$ 120–600);
+ * valores ainda aproximados, os preços reais e as fotos vêm depois. Geladeira, sofá e mesa com
+ * cadeiras entram como cotas quando a lista aceitar cotas (ver PENDENCIAS.md).
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
  */
 export const presentes: Presente[] = [
   ...categoria("Cozinha", [
-    ["jogo-de-panelas", "Jogo de panelas antiaderente", 600],
-    ["panela-de-pressao", "Panela de pressão", 250],
-    ["frigideiras", "Jogo de frigideiras", 280],
-    ["jogo-de-facas", "Jogo de facas com cepo", 350],
-    ["potes-de-vidro", "Kit de potes herméticos de vidro", 180],
-    ["utensilios-silicone", "Kit de utensílios de silicone", 150],
-    ["tabua-de-corte", "Tábua de corte de madeira", 120],
-    ["assadeiras", "Jogo de assadeiras de vidro", 160],
-    ["formas-de-bolo", "Jogo de formas de bolo", 130],
-    ["escorredor", "Escorredor de louça inox", 170],
-    ["lixeira-cozinha", "Lixeira inox com pedal", 200],
     ["panos-de-prato", "Kit de panos de prato", 100],
-  ]),
-  ...categoria("Mesa e bar", [
-    ["aparelho-de-jantar", "Aparelho de jantar (30 peças)", 400],
-    ["faqueiro", "Faqueiro inox (42 peças)", 350],
-    ["tacas-de-vinho", "Jogo de taças de vinho", 180],
-    ["tacas-de-espumante", "Jogo de taças de espumante", 180],
-    ["copos", "Jogo de copos de vidro", 120],
-    ["xicaras", "Jogo de xícaras de café", 150],
-    ["travessas", "Jogo de travessas de porcelana", 250],
-    ["jogo-americano", "Jogo americano (6 lugares)", 140],
-    ["toalha-de-mesa", "Toalha de mesa de linho", 220],
-    ["tabua-de-frios", "Tábua de frios com acessórios", 190],
-    ["jarra", "Jarra de vidro com copos", 110],
+    ["utensilios-silicone", "Kit de utensílios de silicone", 120],
+    ["formas-de-bolo", "Jogo de formas de bolo", 120],
+    ["cuscuzeira", "Cuscuzeira", 120],
+    ["garrafa-termica", "Garrafa térmica de café", 120],
+    ["kit-temperos", "Kit de temperos com suporte giratório", 120],
+    ["canecas", "Jogo de canecas (6)", 120],
+    ["tigelas-de-vidro", "Jogo de tigelas de vidro", 120],
+    ["assadeiras", "Kit de assadeiras de vidro", 130],
+    ["frigideira", "Frigideira antiaderente", 150],
+    ["escorredor", "Escorredor de louça", 150],
+    ["tabua-de-corte", "Kit de tábuas de corte", 150],
+    ["lixeira-cozinha", "Lixeira inox com pedal", 150],
+    ["potes-de-vidro", "Jogo de potes herméticos", 180],
+    ["wok", "Wok antiaderente", 200],
+    ["jogo-de-panelas", "Jogo de panelas antiaderente", 450],
   ]),
   ...categoria("Eletroportáteis", [
-    ["air-fryer", "Air fryer", 450],
-    ["cafeteira", "Cafeteira de cápsulas", 500],
-    ["liquidificador", "Liquidificador", 300],
-    ["batedeira", "Batedeira planetária", 600],
-    ["processador", "Processador de alimentos", 400],
-    ["mixer", "Mixer de mão", 250],
-    ["sanduicheira", "Sanduicheira e grill", 200],
-    ["chaleira", "Chaleira elétrica", 180],
-    ["torradeira", "Torradeira", 200],
-    ["panela-de-arroz", "Panela elétrica de arroz", 250],
-    ["ferro-de-passar", "Ferro de passar a vapor", 220],
-    ["aspirador-vertical", "Aspirador de pó vertical", 500],
+    ["chaleira", "Chaleira elétrica", 150],
+    ["torradeira", "Torradeira", 150],
+    ["pipoqueira", "Pipoqueira elétrica", 150],
+    ["sanduicheira", "Sanduicheira e grill", 180],
+    ["espremedor", "Espremedor de laranja elétrico", 180],
+    ["ferro-de-passar", "Ferro de passar a vapor", 200],
+    ["liquidificador", "Liquidificador", 250],
+    ["processador", "Processador de alimentos", 350],
+    ["cafeteira", "Cafeteira de cápsulas", 400],
+    ["air-fryer", "Air fryer", 500],
   ]),
-  ...categoria("Eletrodomésticos", [
-    ["micro-ondas", "Micro-ondas", 750],
-    ["forno-eletrico", "Forno elétrico de bancada", 700],
-    ["purificador", "Purificador de água", 900],
-    ["aspirador-robo", "Aspirador robô", 1200],
-    ["lava-loucas", "Lava-louças", 2500],
-    ["smart-tv", "Smart TV 50\"", 2800],
+  ...categoria("Mesa", [
+    ["copos", "Jogo de copos", 120],
+    ["xicaras", "Jogo de xícaras", 150],
+    ["tacas-de-vinho", "Jogo de taças de vinho", 250],
+    ["faqueiro", "Faqueiro", 300],
+    ["aparelho-de-jantar", "Aparelho de jantar", 600],
   ]),
   ...categoria("Quarto e banho", [
-    ["jogo-de-cama-queen", "Jogo de cama queen 400 fios", 350],
-    ["jogo-de-cama-percal", "Jogo de cama casal percal", 250],
-    ["edredom", "Edredom queen", 380],
-    ["cobre-leito", "Cobre-leito queen", 320],
-    ["travesseiros", "Par de travesseiros", 250],
-    ["protetor-de-colchao", "Protetor de colchão impermeável", 150],
-    ["toalhas-de-banho", "Jogo de toalhas de banho (4 peças)", 200],
-    ["roupoes", "Par de roupões", 300],
-    ["tapetes-banheiro", "Kit de tapetes de banheiro", 120],
-    ["acessorios-banheiro", "Kit de acessórios para banheiro", 150],
-  ]),
-  ...categoria("Casa", [
-    ["tapete-sala", "Tapete para sala", 600],
-    ["manta-sofa", "Manta para sofá", 180],
-    ["almofadas", "Kit de almofadas", 200],
-    ["espelho", "Espelho decorativo", 400],
-    ["luminaria", "Luminária de chão", 450],
-    ["cortina", "Cortina de linho", 300],
-    ["vasos", "Kit de vasos com plantas", 200],
-    ["difusor", "Difusor de aromas", 130],
-    ["porta-retratos", "Kit de porta-retratos", 100],
-    ["caixa-de-som", "Caixa de som bluetooth", 400],
-    ["kit-ferramentas", "Kit de ferramentas", 250],
+    ["toalhas-de-banho", "Jogo de toalhas de banho", 250],
+    ["jogo-de-cama-300", "Jogo de cama 300 fios", 300],
+    ["edredom", "Edredom", 350],
+    ["jogo-de-cama-queen", "Jogo de cama 400 fios", 400],
   ]),
 ];
 
