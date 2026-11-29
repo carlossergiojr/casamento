@@ -311,9 +311,9 @@ export const presentes: Presente[] = [
     ["jogo-de-panelas", "Jogo de panelas antiaderente (10 peças)", 280, "jogo-de-panelas.webp"],
   ]),
   ...categoria("Eletrodomésticos", [
-    ["geladeira", "Geladeira frost free", 3000, "geladeira.webp"],
+    ["geladeira", "Geladeira frost free", 5000, "geladeira.webp"],
     ["fogao", "Fogão 5 bocas", 2000], // falta foto
-    ["micro-ondas", "Micro-ondas", 1000], // falta foto
+    ["lava-loucas", "Lava-louças", 3500], // falta foto
   ]),
   ...categoria("Eletroportáteis", [
     ["chaleira", "Chaleira elétrica inox", 150, "chaleira.webp"],

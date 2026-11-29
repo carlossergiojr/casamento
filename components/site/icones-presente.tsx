@@ -394,7 +394,7 @@ const POR_ID: Record<string, IconePresente> = {
   wok: "frigideira",
   "jogo-de-panelas": "panela",
   fogao: "forno",
-  "micro-ondas": "microondas",
+  "lava-loucas": "lavaloucas",
   chaleira: "chaleira",
   torradeira: "torradeira",
   pipoqueira: "panela",
