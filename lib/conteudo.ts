@@ -276,7 +276,7 @@ export type Presente = {
  * Presentes divididos em cotas (specs/010): id → valor de cada cota, em reais. O valor do item
  * precisa ser múltiplo da cota (geladeira R$ 5.000 = 10 cotas de R$ 500).
  */
-const cotas: Record<string, number> = { geladeira: 500, fogao: 500 };
+const cotas: Record<string, number> = { geladeira: 500, fogao: 400 };
 
 /** Quantas cotas o item tem (0 = sem cotas). */
 export const totalCotas = (p: Pick<Presente, "valor" | "cota">) => (p.cota ? Math.floor(p.valor / p.cota) : 0);
@@ -302,7 +302,7 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
  * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos); valor =
  * preço da Magazine Luiza em 28/11/2026 arredondado para cima até a dezena, mínimo R$ 100.
  * "Eletrodomésticos" (29/11/2026, a pedido da noiva): os grandes a preço cheio, "mesmo que ninguém
- * compre"; geladeira e fogão em cotas de R$ 500 (`cotas`, specs/010), a lava-louças inteira. Sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
+ * compre"; geladeira em cotas de R$ 500 e fogão em cotas de R$ 400 (`cotas`, specs/010), a lava-louças inteira. Sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
  * "Mimos e vales": presentes de humor (o valor vai para os noivos); fotos escolhidas pelos noivos;
  * valores revistos pelos noivos em 29/11/2026 (os vales não são baratos).
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
@@ -329,7 +329,7 @@ export const presentes: Presente[] = [
   ]),
   ...categoria("Eletrodomésticos", [
     ["geladeira", "Geladeira frost free", 5000, "geladeira.webp"],
-    ["fogao", "Fogão 5 bocas", 2000], // falta foto
+    ["fogao", "Fogão 5 bocas inox", 1600, "fogao.webp"],
     ["lava-loucas", "Lava-louças 14 serviços", 3500, "lava-loucas.webp"],
   ]),
   ...categoria("Eletroportáteis", [

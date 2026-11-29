@@ -6,10 +6,10 @@ como a 007 a 009; este arquivo registra o que mudou e por quê.
 
 ## Decisão
 
-Geladeira (R$ 5.000) e fogão (R$ 2.000) em **cotas de R$ 500**. A lava-louças (R$ 3.500) fica
+Geladeira (R$ 5.000) em **10 cotas de R$ 500** e fogão (R$ 1.600) em **4 cotas de R$ 400**. A lava-louças (R$ 3.500) fica
 inteira. O convidado dá quantas cotas quiser, de 1 até as que faltam, por Pix ou cartão.
 
-Na lista, a etiqueta mostra "R$ 500 a cota" e "faltam X de Y" (decisão dos noivos: mostrar o
+Na lista, a etiqueta mostra o valor da cota ("R$ 500 a cota") e "faltam X de Y" (decisão dos noivos: mostrar o
 que falta anima quem está em dúvida). Com todas as cotas pagas, o item vira "Presenteado ✓".
 
 ## Requisitos
