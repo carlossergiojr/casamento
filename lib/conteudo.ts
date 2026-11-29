@@ -265,8 +265,24 @@ export type Presente = {
   valor: number;
   /** Foto real do item (ex.: publico("/presentes/air-fryer.jpg")). Sem foto, entra a estampa. */
   foto?: string;
+  /** Centavos de cada cota (specs/010). Com cota, o convidado dá uma ou mais e o item só fica presenteado com todas pagas. */
+  cota?: number;
+  /** Itens com cota: quantas já foram pagas (lido do banco no servidor). */
+  cotasPagas?: number;
   presenteado: boolean;
 };
+
+/**
+ * Presentes divididos em cotas (specs/010): id → valor de cada cota, em reais. O valor do item
+ * precisa ser múltiplo da cota (geladeira R$ 5.000 = 10 cotas de R$ 500).
+ */
+const cotas: Record<string, number> = { geladeira: 500, fogao: 500 };
+
+/** Quantas cotas o item tem (0 = sem cotas). */
+export const totalCotas = (p: Pick<Presente, "valor" | "cota">) => (p.cota ? Math.floor(p.valor / p.cota) : 0);
+
+/** "1 cota" / "3 cotas". */
+export const nCotas = (n: number) => `${n} ${n === 1 ? "cota" : "cotas"}`;
 
 /** [id, nome, valor em reais, foto opcional] */
 type Item = [string, string, number, string?];
@@ -277,6 +293,7 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
     categoria: nome,
     valor: reais * 100,
     foto: arquivo ? publico(`/presentes/${arquivo}`) : undefined,
+    cota: cotas[id] ? cotas[id] * 100 : undefined,
     presenteado: false,
   }));
 
@@ -285,7 +302,7 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
  * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos); valor =
  * preço da Magazine Luiza em 28/11/2026 arredondado para cima até a dezena, mínimo R$ 100.
  * "Eletrodomésticos" (29/11/2026, a pedido da noiva): os grandes a preço cheio, "mesmo que ninguém
- * compre". Sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
+ * compre"; geladeira e fogão em cotas de R$ 500 (`cotas`, specs/010), a lava-louças inteira. Sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
  * "Mimos e vales": presentes de humor (o valor vai para os noivos); fotos escolhidas pelos noivos;
  * valores revistos pelos noivos em 29/11/2026 (os vales não são baratos).
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
@@ -412,9 +429,15 @@ export const presenteLivre = {
 };
 
 /** Presente pelo id da URL: um da lista ou a cota livre (valor `null`: o convidado escolhe). */
-export function acharPresente(id: string): { id: string; nome: string; valor: number | null; presenteado: boolean } | undefined {
+export function acharPresente(id: string): { id: string; nome: string; valor: number | null; cota?: number; presenteado: boolean } | undefined {
   if (id === presenteLivre.id) return { id, nome: presenteLivre.nome, valor: null, presenteado: false };
   return presentes.find((p) => p.id === id);
+}
+/** Nome do presente para um pagamento: "Geladeira frost free (2 cotas)" nos itens com cota (specs/010). */
+export function nomeComCotas(id: string, centavos: number) {
+  const p = acharPresente(id);
+  if (!p) return id;
+  return p.cota ? `${p.nome} (${nCotas(Math.round(centavos / p.cota))})` : p.nome;
 }
 /** Todos os ids com página (lista + cota livre), para o generateStaticParams. */
 export const idsPresentes = () => [...presentes.map((p) => ({ id: p.id })), { id: presenteLivre.id }];

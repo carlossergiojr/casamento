@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TelaInterna, tituloInterno } from "@/components/interno";
 import { CotaLivre, EtiquetasEmBreve, ListaCompletaPresentes } from "@/components/site/presentes";
 import { avisoPresentesEmBreve, presentesAbertos } from "@/lib/conteudo";
-import { lerPresenteados } from "@/lib/mercado-pago";
+import { lerSituacao } from "@/lib/mercado-pago";
 
 export const metadata: Metadata = { title: "Lista de presentes" };
 
@@ -21,7 +21,7 @@ export default async function PaginaPresentes() {
       </TelaInterna>
     );
   }
-  const presenteados = [...(await lerPresenteados())];
+  const { presenteados, cotasPagas } = await lerSituacao();
   return (
     <TelaInterna voltar="/#presentes" rotuloVoltar="Início">
       <main className="flex flex-1 flex-col gap-5 px-5 pt-8 pb-12">
@@ -33,7 +33,7 @@ export default async function PaginaPresentes() {
           </p>
         </div>
         <CotaLivre />
-        <ListaCompletaPresentes presenteados={presenteados} />
+        <ListaCompletaPresentes presenteados={presenteados} cotasPagas={cotasPagas} />
       </main>
     </TelaInterna>
   );

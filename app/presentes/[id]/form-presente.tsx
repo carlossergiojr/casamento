@@ -2,11 +2,13 @@
 
 import { useState, useTransition } from "react";
 import { campo, rotuloCampo } from "@/components/interno";
-import { formatarValor } from "@/lib/conteudo";
+import { formatarValor, nCotas } from "@/lib/conteudo";
 import { iniciarPagamento, iniciarPix, type ResultadoPix } from "../acoes";
 import { PainelPix } from "./pix";
 
 type Livre = { sugestoes: number[]; minimo: number; maximo: number };
+/** Presente com cota (specs/010): valor de cada cota (centavos) e quantas ainda faltam. */
+type Cotas = { valor: number; faltam: number };
 
 /** Só dígitos e uma vírgula: "150", "150,50". Devolve centavos (ou NaN). */
 function lerReais(texto: string) {
@@ -14,7 +16,7 @@ function lerReais(texto: string) {
   return limpo ? Math.round(Number(limpo) * 100) : NaN;
 }
 
-export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
+export function FormPresente({ id, livre, cotas }: { id: string; livre?: Livre; cotas?: Cotas }) {
   const [nome, setNome] = useState("");
   const [recado, setRecado] = useState("");
   const [valorTexto, setValorTexto] = useState("");
@@ -23,6 +25,7 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
   const [indo, comecar] = useTransition();
   const [forma, setForma] = useState<"pix" | "cartao">("pix");
   const [pixGerado, setPixGerado] = useState<Extract<ResultadoPix, { ok: true }> | null>(null);
+  const [quantas, setQuantas] = useState(1);
 
   const centavos = lerReais(valorTexto);
 
@@ -43,7 +46,7 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
       return;
     }
     // O preço é decidido no servidor; daqui sai só a escolha. Cartão no MP; Pix direto para os noivos.
-    const entrada = { presenteId: id, nome, recado, valor: livre ? centavos : undefined };
+    const entrada = { presenteId: id, nome, recado, valor: livre ? centavos : undefined, cotas: cotas ? quantas : undefined };
     const semConexao = () => ({ ok: false as const, erro: "Sem conexão. Tente de novo." });
     comecar(async () => {
       if (escolha === "pix") {
@@ -118,6 +121,35 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
           )}
         </fieldset>
       )}
+      {cotas && (
+        <fieldset className="flex flex-col gap-2.5">
+          <legend className={`${rotuloCampo} mb-2`}>Quantas cotas?</legend>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Uma cota a menos"
+              disabled={quantas <= 1}
+              onClick={() => setQuantas((n) => Math.max(1, n - 1))}
+              className="size-12 shrink-0 rounded-[3px] border border-line bg-card font-serif text-2xl text-primary transition-colors hover:border-primary disabled:opacity-40"
+            >
+              −
+            </button>
+            <output aria-live="polite" className="flex flex-1 flex-col items-center leading-tight">
+              <span className="text-[15px] text-foreground">{nCotas(quantas)}</span>
+              <span className="font-serif text-2xl text-gold lining-nums">{formatarValor(quantas * cotas.valor)}</span>
+            </output>
+            <button
+              type="button"
+              aria-label="Uma cota a mais"
+              disabled={quantas >= cotas.faltam}
+              onClick={() => setQuantas((n) => Math.min(cotas.faltam, n + 1))}
+              className="size-12 shrink-0 rounded-[3px] border border-line bg-card font-serif text-2xl text-primary transition-colors hover:border-primary disabled:opacity-40"
+            >
+              +
+            </button>
+          </div>
+        </fieldset>
+      )}
       <div className="flex flex-col gap-2">
         <label htmlFor="g-nome" className={rotuloCampo}>
           Seu nome
@@ -148,7 +180,7 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
           disabled={indo}
           className="botao w-full bg-primary text-card hover:bg-primary-deep disabled:opacity-70"
         >
-          {indo && forma === "pix" ? "Gerando o Pix…" : valorOk ? `Mandar ${formatarValor(centavos)} por Pix` : "Pagar com Pix"}
+          {indo && forma === "pix" ? "Gerando o Pix…" : valorOk ? `Mandar ${formatarValor(centavos)} por Pix` : cotas ? `Mandar ${formatarValor(quantas * cotas.valor)} por Pix` : "Pagar com Pix"}
         </button>
         <button
           type="submit"

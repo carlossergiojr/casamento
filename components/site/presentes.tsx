@@ -8,19 +8,21 @@ import {
   categoriasPresente,
   destaquesPresente,
   formatarValor,
+  nCotas,
   presentes,
   type CategoriaPresente,
   presenteLivre,
   publico,
   type Presente,
+  totalCotas,
 } from "@/lib/conteudo";
 import { FormaEtiqueta } from "./etiqueta";
 import { IconePresente } from "./icones-presente";
 import { Revelar } from "./revelar";
 
-/** Marca como presenteado o que já foi pago (ids lidos do banco no servidor, specs/008). */
-const comPagos = (lista: Presente[], pagos: string[]) =>
-  lista.map((p) => (pagos.includes(p.id) ? { ...p, presenteado: true } : p));
+/** Marca como presenteado o que já foi pago e as cotas pagas (lidos do banco no servidor, specs/008 e 010). */
+const comPagos = (lista: Presente[], pagos: string[], cotasPagas: Record<string, number> = {}) =>
+  lista.map((p) => ({ ...p, presenteado: p.presenteado || pagos.includes(p.id), cotasPagas: cotasPagas[p.id] ?? 0 }));
 
 /** Grade de etiquetas: duas colunas no celular, três a partir do tablet. Espaço vertical para o fio. */
 const GRADE = "grid grid-cols-2 gap-x-3.5 gap-y-7 pt-3 md:grid-cols-3";
@@ -95,6 +97,16 @@ function EtiquetaPresente({ presente: p, indice, emBreve = false }: { presente: 
       <span className="mt-auto pt-0.5">
         {p.presenteado ? (
           <span className="text-[13px] font-semibold text-gold-text-sm">Presenteado ✓</span>
+        ) : p.cota ? (
+          // Com cota (specs/010): o preço da cota e quantas faltam.
+          <span className="flex flex-col items-center">
+            <span className="font-serif text-2xl leading-[1.1] text-gold lining-nums">
+              {formatarValor(p.cota)} <span className="font-sans text-[13px] text-primary-deep">a cota</span>
+            </span>
+            <span className="text-[13px] text-primary-deep">
+              faltam {totalCotas(p) - (p.cotasPagas ?? 0)} de {totalCotas(p)}
+            </span>
+          </span>
         ) : (
           <span className="font-serif text-2xl leading-[1.1] text-gold lining-nums">{formatarValor(p.valor)}</span>
         )}
@@ -121,7 +133,11 @@ function EtiquetaPresente({ presente: p, indice, emBreve = false }: { presente: 
       ) : (
         <Link
           href={`/presentes/${p.id}/`}
-          aria-label={`${p.nome}, ${formatarValor(p.valor)}. Presentear`}
+          aria-label={
+            p.cota
+              ? `${p.nome}, ${formatarValor(p.cota)} a cota, faltam ${nCotas(totalCotas(p) - (p.cotasPagas ?? 0))} de ${totalCotas(p)}. Presentear`
+              : `${p.nome}, ${formatarValor(p.valor)}. Presentear`
+          }
           className={`${classe} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary`}
         >
           {conteudo}
@@ -188,11 +204,11 @@ type Ordem = "sugerida" | "menor" | "maior";
 const filtros: Filtro[] = ["Todos", ...categoriasPresente];
 
 /** Página /presentes: filtro por categoria, ordem sugerida ou por preço e as etiquetas em grade. */
-export function ListaCompletaPresentes({ presenteados }: { presenteados: string[] }) {
+export function ListaCompletaPresentes({ presenteados, cotasPagas }: { presenteados: string[]; cotasPagas: Record<string, number> }) {
   const [filtro, setFiltro] = useState<Filtro>("Todos");
   const [ordem, setOrdem] = useState<Ordem>("sugerida");
 
-  const todos = comPagos(presentes, presenteados);
+  const todos = comPagos(presentes, presenteados, cotasPagas);
   const filtrados = filtro === "Todos" ? todos : todos.filter((p) => p.categoria === filtro);
   // Já presenteados sempre no fim; o resto na ordem escolhida.
   const livres = filtrados.filter((p) => !p.presenteado);

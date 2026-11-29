@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { avisoPresentesEmBreve, casamento, presentesAbertos } from "@/lib/conteudo";
-import { lerPresenteados } from "@/lib/mercado-pago";
+import { lerSituacao } from "@/lib/mercado-pago";
 import { CotaLivre, DestaquesPresentes, EtiquetasEmBreve } from "./presentes";
 import { Revelar } from "./revelar";
 
@@ -18,7 +18,7 @@ export async function ListaPresentes() {
       </section>
     );
   }
-  const presenteados = [...(await lerPresenteados())];
+  const { presenteados } = await lerSituacao();
   return (
     <section id="presentes" className="flex flex-col gap-6 px-5 py-16">
       <Revelar className="flex flex-col items-center gap-2.5 px-2 text-center">

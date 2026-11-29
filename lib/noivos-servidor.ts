@@ -1,6 +1,6 @@
 import "server-only";
 import { asc, desc, inArray } from "drizzle-orm";
-import { acharPresente } from "./conteudo";
+import { nomeComCotas } from "./conteudo";
 import { db, schema } from "./db";
 import { STATUS_PAGOS } from "./mercado-pago";
 import { codigoPix } from "./pix";
@@ -56,7 +56,7 @@ export async function lerRecebidos(): Promise<Recebido[]> {
     .orderBy(desc(pagamentos.pagoEm));
   return linhas.map((l) => ({
     id: l.id,
-    presente: acharPresente(l.presenteId)?.nome ?? l.presenteId,
+    presente: nomeComCotas(l.presenteId, l.valor),
     nome: l.nome,
     recado: l.recado,
     valor: l.valor,

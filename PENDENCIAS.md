@@ -8,12 +8,11 @@ Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes
 ## 1. Conteúdo (só os noivos podem dar) — tudo em `lib/conteudo.ts`
 
 - [ ] **Lista de presentes real**: no site (aberto em 29/11), objetos com preço real, os grandes
-      (geladeira R$ 5.000, lava-louças R$ 3.500, fogão R$ 2.000) e 13 de "Mimos e vales". Falta: **foto do fogão e da
+      (geladeira R$ 5.000 e fogão R$ 2.000 em cotas de R$ 500; lava-louças R$ 3.500 inteira) e 13 de "Mimos e vales". Falta: **foto do fogão e da
       lava-louças** (hoje com o desenho de traço); **preço e foto** do jogo de cama de malha
       (estimado); trocar as fotos do cuscuz (é marroquino) e do "Só vim pela comida" (prato vazio),
-      se quiserem; a **home** ainda destaca só os baratos (misturar com um caro e um vale?); e as
-      **cotas**, em pausa até os noivos pedirem (sofá 3 × R$ 520, mesa + 6 cadeiras 3 × R$ 520,
-      toalhas × 2; fotos já em `public/presentes/`).
+      se quiserem; a **home** ainda destaca só os baratos (misturar com um caro e um vale?); sofá e mesa
+      com 6 cadeiras em cotas também? (fotos já em `public/presentes/`).
 - [ ] **Lista de convidados**: carregar em `/noivos` → "Adicionar convites" o arquivo gerado da
       planilha dos QR (47 convites; fica fora do repositório). Falta: o convite `8SS8U6` (livre),
       ver se Carine e Junior (`CUYYPM`, "talvez") vão mesmo, e preencher lado e telefone.
@@ -47,6 +46,9 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 29/11/2026 — Cotas nos presentes caros (specs/010): geladeira (10 × R$ 500) e fogão (4 × R$ 500);
+  a etiqueta mostra "R$ 500 a cota · faltam X de Y", o convidado escolhe quantas (− / +) e o
+  servidor recusa se pedir mais do que as que faltam. Lava-louças R$ 3.500 inteira; sem micro-ondas.
 - 29/11/2026 — Lista de presentes "turbinada" (pedido da noiva): geladeira R$ 3.000, fogão R$ 2.000 e
   micro-ondas R$ 1.000 (categoria "Eletrodomésticos"); vales mais caros (fim de semana no quarto de
   visita R$ 1.000, ceia de Natal R$ 600, bolo da noiva, churrasco e primeiro boleto R$ 500, almoço de domingo R$ 400, cuscuz e

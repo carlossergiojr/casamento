@@ -1,8 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { TelaInterna } from "@/components/interno";
 import { FotoPresente } from "@/components/site/foto-presente";
-import { formatarValor, idsPresentes, presenteLivre, presentes, presentesAbertos, publico } from "@/lib/conteudo";
-import { lerPresenteados } from "@/lib/mercado-pago";
+import { formatarValor, idsPresentes, nCotas, presenteLivre, presentes, presentesAbertos, publico, totalCotas } from "@/lib/conteudo";
+import { lerSituacao } from "@/lib/mercado-pago";
 import { FormPresente } from "./form-presente";
 
 export function generateStaticParams() {
@@ -40,7 +40,11 @@ export default async function DetalhePresente({ params }: PageProps<"/presentes/
 
   const presente = presentes.find((p) => p.id === id);
   // Já pago: a página vira 404 (o webhook revalida, specs/008).
-  if (!presente || presente.presenteado || (await lerPresenteados()).has(presente.id)) notFound();
+  const { presenteados, cotasPagas } = await lerSituacao();
+  if (!presente || presente.presenteado || presenteados.includes(presente.id)) notFound();
+  // Com cota (specs/010): o convidado escolhe quantas, até as que faltam.
+  const total = totalCotas(presente);
+  const faltam = total - (cotasPagas[presente.id] ?? 0);
 
   return (
     <TelaInterna voltar="/presentes/" rotuloVoltar="Presentes" semFaixa>
@@ -50,9 +54,21 @@ export default async function DetalhePresente({ params }: PageProps<"/presentes/
       <main className="flex flex-1 flex-col gap-5 px-6 pt-7 pb-9">
         <div className="flex flex-col gap-1">
           <h1 className="font-serif text-[34px] leading-[1.15] text-primary italic">{presente.nome}</h1>
-          <span className="font-serif text-[30px] text-gold lining-nums">{formatarValor(presente.valor)}</span>
+          {presente.cota ? (
+            <>
+              <span className="font-serif text-[30px] text-gold lining-nums">
+                {formatarValor(presente.cota)} <span className="font-sans text-[15px] text-primary-deep not-italic">a cota</span>
+              </span>
+              <span className="text-[15px] text-primary-deep">
+                {formatarValor(presente.valor)} em {nCotas(total)}
+                {faltam < total ? ` · faltam ${faltam}` : ""}. Dê quantas quiser.
+              </span>
+            </>
+          ) : (
+            <span className="font-serif text-[30px] text-gold lining-nums">{formatarValor(presente.valor)}</span>
+          )}
         </div>
-        <FormPresente id={presente.id} />
+        <FormPresente id={presente.id} cotas={presente.cota ? { valor: presente.cota, faltam } : undefined} />
       </main>
     </TelaInterna>
   );

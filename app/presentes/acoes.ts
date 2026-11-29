@@ -4,10 +4,10 @@ import { and, eq, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { formatarValor, presenteLivre, presentes, presentesAbertos } from "@/lib/conteudo";
+import { formatarValor, nCotas, presenteLivre, presentes, presentesAbertos, totalCotas } from "@/lib/conteudo";
 import { db, schema } from "@/lib/db";
 import { dentroDoLimite, ipDaRequisicao, registrarTentativa } from "@/lib/limite";
-import { criarPreferencia, jaPresenteado } from "@/lib/mercado-pago";
+import { criarPreferencia, restante } from "@/lib/mercado-pago";
 import { codigoPix, gerarPix } from "@/lib/pix";
 
 const { pagamentos } = schema;
@@ -18,6 +18,8 @@ const Entrada = z.object({
   recado: z.string().trim().max(500).optional().default(""),
   /** Centavos; só conta na cota livre. */
   valor: z.number().int().optional(),
+  /** Quantas cotas; só conta nos presentes com cota (specs/010). */
+  cotas: z.number().int().min(1).max(100).optional(),
 });
 
 export type ResultadoPagamento = { ok: true; url: string } | { ok: false; erro: string };
@@ -35,7 +37,8 @@ type Pedido = { presenteId: string; nome: string; recado: string; titulo: string
 
 /**
  * O que vale para cartão e Pix: o preço sai da lista no servidor (na cota livre, o valor escolhido,
- * entre o mínimo e o máximo de `presenteLivre`), limite por IP e presente ainda livre.
+ * entre o mínimo e o máximo de `presenteLivre`; nos itens com cota, cotas × valor da cota), limite
+ * por IP e presente ainda livre (com cota: ainda restam as cotas pedidas).
  */
 async function prepararPedido(entrada: unknown): Promise<{ ok: true; pedido: Pedido } | { ok: false; erro: string }> {
   if (!presentesAbertos) return { ok: false, erro: "A lista de presentes ainda não abriu." };
@@ -59,6 +62,11 @@ async function prepararPedido(entrada: unknown): Promise<{ ok: true; pedido: Ped
     if (!presente) return { ok: false, erro: "Presente não encontrado." };
     titulo = presente.nome;
     centavos = presente.valor;
+    if (presente.cota) {
+      const n = Math.min(dados.data.cotas ?? 1, totalCotas(presente));
+      titulo = `${presente.nome} (${nCotas(n)})`;
+      centavos = n * presente.cota;
+    }
   }
 
   const ip = await ipDaRequisicao();
@@ -67,8 +75,13 @@ async function prepararPedido(entrada: unknown): Promise<{ ok: true; pedido: Ped
   }
   await registrarTentativa("pagamento", ip);
 
-  if (presenteId !== presenteLivre.id && (await jaPresenteado(presenteId))) {
-    return { ok: false, erro: "Alguém acabou de dar este presente. Que tal escolher outro?" };
+  if (presenteId !== presenteLivre.id) {
+    const presente = presentes.find((p) => p.id === presenteId)!;
+    const falta = await restante(presenteId);
+    if (falta === 0) return { ok: false, erro: "Alguém acabou de dar este presente. Que tal escolher outro?" };
+    if (presente.cota && centavos / presente.cota > falta) {
+      return { ok: false, erro: `Alguém acabou de dar uma parte: ${falta === 1 ? "resta 1 cota" : `restam ${falta} cotas`}.` };
+    }
   }
   return { ok: true, pedido: { presenteId, nome, recado, titulo, centavos } };
 }

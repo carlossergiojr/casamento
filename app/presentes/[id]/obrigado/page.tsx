@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { TelaSucesso } from "@/components/interno";
-import { acharPresente, formatarValor } from "@/lib/conteudo";
+import { acharPresente, formatarValor, nomeComCotas } from "@/lib/conteudo";
 import { db, schema } from "@/lib/db";
 import { STATUS_PAGOS, sincronizarPagamento } from "@/lib/mercado-pago";
 import { Obrigado, type Estado } from "./obrigado";
@@ -50,7 +50,7 @@ export default async function PaginaObrigado({ params, searchParams }: PageProps
       <Obrigado
         estado={estado}
         id={presente.id}
-        presente={presente.nome}
+        presente={nomeComCotas(presente.id, linha.valor)}
         valor={formatarValor(linha.valor)}
         nome={linha.nome}
         recado={linha.recado}
