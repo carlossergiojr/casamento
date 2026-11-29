@@ -423,7 +423,7 @@ const POR_CATEGORIA: Record<CategoriaPresente, IconePresente> = {
   Eletroportáteis: "liquidificador",
   Mesa: "tacas",
   "Quarto e banho": "cama",
-  Brincadeira: "prato",
+  "Mimos e vales": "prato",
 };
 
 export function IconePresente({

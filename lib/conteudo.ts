@@ -231,7 +231,7 @@ export const dressCode = {
 };
 
 /** Ordem das categorias = ordem dos filtros na lista de presentes. */
-export const categoriasPresente = ["Cozinha", "Eletroportáteis", "Mesa", "Quarto e banho", "Brincadeira"] as const;
+export const categoriasPresente = ["Cozinha", "Eletroportáteis", "Mesa", "Quarto e banho", "Mimos e vales"] as const;
 export type CategoriaPresente = (typeof categoriasPresente)[number];
 
 export type Presente = {
@@ -262,7 +262,7 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
  * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos); valor =
  * preço da Magazine Luiza em 28/11/2026 arredondado para cima até a dezena, mínimo R$ 100.
  * Geladeira, sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
- * "Brincadeira": presentes de humor (o valor vai para os noivos); fotos do Unsplash, licença livre.
+ * "Mimos e vales": presentes de humor (o valor vai para os noivos); fotos do Unsplash, licença livre.
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
  */
 export const presentes: Presente[] = [
@@ -313,7 +313,7 @@ export const presentes: Presente[] = [
     ["edredom", "Edredom queen", 230, "edredom.webp"],
     ["jogo-de-cama-queen", "Jogo de cama queen 400 fios", 380, "jogo-de-cama-queen.webp"],
   ]),
-  ...categoria("Brincadeira", [
+  ...categoria("Mimos e vales", [
     ["primeiro-almoco", "Primeiro almoço da casa", 100, "primeiro-almoco.jpg"],
     ["so-vim-pela-comida", "Só vim pela comida", 100, "so-vim-pela-comida.jpg"],
     ["cuscuz-do-mes", "Cuscuz de todo dia por um mês", 120, "cuscuz-do-mes.jpg"],

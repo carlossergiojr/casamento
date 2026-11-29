@@ -208,10 +208,8 @@ export function ListaCompletaPresentes({ presenteados }: { presenteados: string[
         ))}
       </div>
 
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] text-primary-deep" aria-live="polite">
-          {visiveis.length} {visiveis.length === 1 ? "presente" : "presentes"}
-        </p>
+      {/* Sem contador: os convidados não precisam saber quantos presentes há na lista. */}
+      <div className="flex items-center justify-end gap-3">
         <label className="flex items-center gap-2 text-[13px] text-primary-deep">
           Ordenar
           <select

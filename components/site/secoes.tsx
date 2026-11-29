@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { avisoPresentesEmBreve, casamento, presentes, presentesAbertos } from "@/lib/conteudo";
+import { avisoPresentesEmBreve, casamento, presentesAbertos } from "@/lib/conteudo";
 import { lerPresenteados } from "@/lib/mercado-pago";
 import { CotaLivre, DestaquesPresentes, EtiquetasEmBreve } from "./presentes";
 import { Revelar } from "./revelar";
@@ -30,7 +30,7 @@ export async function ListaPresentes() {
       </Revelar>
       <DestaquesPresentes presenteados={presenteados} />
       <Link href="/presentes/" className="botao border border-primary text-primary hover:bg-primary hover:text-card">
-        Ver os {presentes.length} presentes
+        Ver a lista de presentes
       </Link>
       <CotaLivre />
     </section>
