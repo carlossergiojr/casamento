@@ -294,6 +294,7 @@ export const presentes: Presente[] = [
     ["processador", "Processador de alimentos", 260, "processador.webp"],
     ["cafeteira", "Cafeteira de cápsulas", 370, "cafeteira.webp"],
     ["air-fryer", "Air fryer", 400, "air-fryer.webp"],
+    ["panela-pressao-eletrica", "Panela de pressão elétrica", 400], // estimado: falta preço real e foto
   ]),
   ...categoria("Mesa", [
     ["copos", "Jogo de copos (12)", 100, "copos.webp"],
@@ -303,6 +304,8 @@ export const presentes: Presente[] = [
     ["aparelho-de-jantar", "Aparelho de jantar (30 peças)", 530, "aparelho-de-jantar.webp"],
   ]),
   ...categoria("Quarto e banho", [
+    ["jogo-de-cama-200", "Jogo de cama queen 200 fios estampado", 180], // estimado: falta preço real e foto
+    ["jogo-de-cama-malha", "Jogo de cama queen de malha", 180], // estimado: falta preço real e foto
     ["toalhas-de-banho", "Jogo de toalhas de banho (5 peças)", 300, "toalhas-de-banho.webp"],
     ["jogo-de-cama-300", "Jogo de cama queen 300 fios", 290, "jogo-de-cama-300.webp"],
     ["edredom", "Edredom queen", 230, "edredom.webp"],
