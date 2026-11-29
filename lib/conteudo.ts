@@ -259,54 +259,54 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
 
 /**
  * Presentes "virtuais": o convidado escolhe o objeto e paga por Pix ou cartão; o valor vai para
- * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos, R$ 120–600);
- * valores ainda aproximados, os preços reais e as fotos vêm depois. Geladeira, sofá e mesa com
- * cadeiras entram como cotas quando a lista aceitar cotas (ver PENDENCIAS.md).
+ * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos); valor =
+ * preço da Magazine Luiza em 28/11/2026 arredondado para cima até a dezena, mínimo R$ 100.
+ * Geladeira, sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
  */
 export const presentes: Presente[] = [
   ...categoria("Cozinha", [
-    ["panos-de-prato", "Kit de panos de prato", 100],
-    ["utensilios-silicone", "Kit de utensílios de silicone", 120],
-    ["formas-de-bolo", "Jogo de formas de bolo", 120],
-    ["cuscuzeira", "Cuscuzeira", 120],
-    ["garrafa-termica", "Garrafa térmica de café", 120],
-    ["kit-temperos", "Kit de temperos com suporte giratório", 120],
-    ["canecas", "Jogo de canecas (6)", 120],
-    ["tigelas-de-vidro", "Jogo de tigelas de vidro", 120],
-    ["assadeiras", "Kit de assadeiras de vidro", 130],
-    ["frigideira", "Frigideira antiaderente", 150],
-    ["escorredor", "Escorredor de louça", 150],
-    ["tabua-de-corte", "Kit de tábuas de corte", 150],
-    ["lixeira-cozinha", "Lixeira inox com pedal", 150],
-    ["potes-de-vidro", "Jogo de potes herméticos", 180],
-    ["wok", "Wok antiaderente", 200],
-    ["jogo-de-panelas", "Jogo de panelas antiaderente", 450],
+    ["panos-de-prato", "Kit de panos de prato (12)", 100, "panos-de-prato.webp"],
+    ["utensilios-silicone", "Kit de utensílios de silicone (10 peças)", 110, "utensilios-silicone.webp"],
+    ["formas-de-bolo", "Jogo de formas antiaderentes (3 peças)", 130, "formas-de-bolo.webp"],
+    ["cuscuzeira", "Cuscuzeira", 140, "cuscuzeira.webp"],
+    ["garrafa-termica", "Garrafa térmica de café (1 L)", 100, "garrafa-termica.webp"],
+    ["kit-temperos", "Porta-temperos giratório", 100, "kit-temperos.webp"],
+    ["canecas", "Jogo de canecas de porcelana (6)", 180, "canecas.webp"],
+    ["tigelas-de-vidro", "Jogo de tigelas de vidro (6)", 100, "tigelas-de-vidro.webp"],
+    ["assadeiras", "Jogo de assadeiras Marinex (3)", 150, "assadeiras.webp"],
+    ["frigideira", "Jogo de frigideiras antiaderentes (3)", 100, "frigideira.webp"],
+    ["escorredor", "Escorredor de louça inox", 220, "escorredor.webp"],
+    ["tabua-de-corte", "Kit de tábuas de corte (2)", 180, "tabua-de-corte.webp"],
+    ["lixeira-cozinha", "Kit de lixeiras inox com pedal (2)", 150, "lixeira-cozinha.webp"],
+    ["potes-de-vidro", "Jogo de potes herméticos de vidro (7)", 100, "potes-de-vidro.webp"],
+    ["wok", "Wok antiaderente com tampa", 170, "wok.webp"],
+    ["jogo-de-panelas", "Jogo de panelas antiaderente (10 peças)", 280, "jogo-de-panelas.webp"],
   ]),
   ...categoria("Eletroportáteis", [
-    ["chaleira", "Chaleira elétrica", 150],
-    ["torradeira", "Torradeira", 150],
-    ["pipoqueira", "Pipoqueira elétrica", 150],
-    ["sanduicheira", "Sanduicheira e grill", 180],
-    ["espremedor", "Espremedor de laranja elétrico", 180],
-    ["ferro-de-passar", "Ferro de passar a vapor", 200],
-    ["liquidificador", "Liquidificador", 250],
-    ["processador", "Processador de alimentos", 350],
-    ["cafeteira", "Cafeteira de cápsulas", 400],
-    ["air-fryer", "Air fryer", 500],
+    ["chaleira", "Chaleira elétrica inox", 110, "chaleira.webp"],
+    ["torradeira", "Torradeira", 140, "torradeira.webp"],
+    ["pipoqueira", "Pipoqueira elétrica", 170, "pipoqueira.webp"],
+    ["sanduicheira", "Sanduicheira e grill", 100, "sanduicheira.webp"],
+    ["espremedor", "Espremedor de laranja elétrico", 140, "espremedor.webp"],
+    ["ferro-de-passar", "Ferro de passar a vapor", 140, "ferro-de-passar.webp"],
+    ["liquidificador", "Liquidificador", 220, "liquidificador.webp"],
+    ["processador", "Processador de alimentos", 260, "processador.webp"],
+    ["cafeteira", "Cafeteira de cápsulas", 370, "cafeteira.webp"],
+    ["air-fryer", "Air fryer", 400, "air-fryer.webp"],
   ]),
   ...categoria("Mesa", [
-    ["copos", "Jogo de copos", 120],
-    ["xicaras", "Jogo de xícaras", 150],
-    ["tacas-de-vinho", "Jogo de taças de vinho", 250],
-    ["faqueiro", "Faqueiro", 300],
-    ["aparelho-de-jantar", "Aparelho de jantar", 600],
+    ["copos", "Jogo de copos (12)", 100, "copos.webp"],
+    ["xicaras", "Jogo de xícaras de café (6)", 130, "xicaras.webp"],
+    ["tacas-de-vinho", "Jogo de taças de vinho (6)", 150, "tacas-de-vinho.webp"],
+    ["faqueiro", "Faqueiro (42 peças)", 170, "faqueiro.webp"],
+    ["aparelho-de-jantar", "Aparelho de jantar (30 peças)", 530, "aparelho-de-jantar.webp"],
   ]),
   ...categoria("Quarto e banho", [
-    ["toalhas-de-banho", "Jogo de toalhas de banho", 250],
-    ["jogo-de-cama-300", "Jogo de cama 300 fios", 300],
-    ["edredom", "Edredom", 350],
-    ["jogo-de-cama-queen", "Jogo de cama 400 fios", 400],
+    ["toalhas-de-banho", "Jogo de toalhas de banho (5 peças)", 300, "toalhas-de-banho.webp"],
+    ["jogo-de-cama-300", "Jogo de cama queen 300 fios", 290, "jogo-de-cama-300.webp"],
+    ["edredom", "Edredom queen", 230, "edredom.webp"],
+    ["jogo-de-cama-queen", "Jogo de cama queen 400 fios", 380, "jogo-de-cama-queen.webp"],
   ]),
 ];
 
