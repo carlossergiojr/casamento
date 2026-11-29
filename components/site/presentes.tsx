@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView } from "motion/react";
-import { useRef, useState } from "react";
+import { motion } from "motion/react";
+import { useState } from "react";
 import {
   categoriasPresente,
   destaquesPresente,
@@ -17,8 +17,6 @@ import {
 import { FormaEtiqueta } from "./etiqueta";
 import { IconePresente } from "./icones-presente";
 import { Revelar } from "./revelar";
-import { useReduzir } from "@/lib/use-reduzir";
-import { balanco, ventoTransicao } from "@/lib/vento";
 
 /** Marca como presenteado o que já foi pago (ids lidos do banco no servidor, specs/008). */
 const comPagos = (lista: Presente[], pagos: string[]) =>
@@ -68,18 +66,12 @@ export function EtiquetasEmBreve() {
 
 /**
  * Um presente como etiqueta de papel, levemente torta como as polaroids, pendurada pelo fio:
- * balança com o mesmo vento do Traje enquanto está na tela e endireita no toque. Sem foto, entra o
+ * fica parada (o balanço atrapalhava a leitura da lista) e endireita no toque. Sem foto, entra o
  * desenho de traço do item. A etiqueta inteira é o link (em branco, `emBreve`, não é link nem endireita).
  */
 function EtiquetaPresente({ presente: p, indice, emBreve = false }: { presente: Presente; indice: number; emBreve?: boolean }) {
-  const reduzir = useReduzir();
-  const ref = useRef<HTMLDivElement>(null);
-  const naTela = useInView(ref, { margin: "0px 0px -10% 0px" });
-  const vento = naTela && !reduzir;
   // Pares de colunas alternam o giro: −, +, +, − … (as vizinhas nunca pendem para o mesmo lado).
   const giro = indice % 4 === 0 || indice % 4 === 3 ? -1.6 : 1.4;
-  // O vento passa da esquerda para a direita e de cima para baixo (duas colunas no celular).
-  const atraso = (indice % 2) * 0.25 + Math.floor(indice / 2) * 0.4;
 
   const parado = p.presenteado || emBreve;
 
@@ -113,13 +105,12 @@ function EtiquetaPresente({ presente: p, indice, emBreve = false }: { presente: 
   return (
     // Gira a partir do furo, onde o fio segura a etiqueta.
     <motion.div
-      ref={ref}
       tabIndex={-1}
       className="flex w-full"
       style={{ originX: 0.5, originY: 0 }}
       initial={{ rotate: giro }}
-      animate={{ rotate: vento ? balanco(giro, 2.2) : giro }}
-      transition={vento ? ventoTransicao(atraso) : { duration: 0.6 }}
+      animate={{ rotate: giro }}
+      transition={{ duration: 0.6 }}
       whileHover={parado ? undefined : { rotate: 0, transition: { duration: 0.3 } }}
       whileTap={parado ? undefined : { rotate: 0, transition: { duration: 0.2 } }}
     >
