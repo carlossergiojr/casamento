@@ -374,16 +374,17 @@ export const avisoPresentesEmBreve = "Estamos escolhendo cada presente com carin
 
 /**
  * Presentes em destaque na página inicial (ids da lista acima, nesta ordem; o ideal são 4 ou 6).
- * Vitrine misturada, como a lista (pedido dos noivos, 29/11/2026): um caro, um vale de brincadeira
- * e os demais mais em conta. A lista completa fica em /presentes.
+ * Os mais em conta, do mais barato ao mais caro: a home não começa pelos presentes caros.
+ * Só presentes de verdade: os de "Mimos e vales" ficam na lista completa.
+ * A lista completa fica em /presentes.
  */
 export const destaquesPresente = [
-  "geladeira",
   "copos",
-  "bolo-da-noiva",
+  "sanduicheira",
   "chaleira",
   "cuscuzeira",
   "tacas-de-vinho",
+  "canecas",
 ];
 
 /** "R$ 450" quando é valor redondo, "R$ 49,90" quando tem centavos. */

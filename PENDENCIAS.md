@@ -11,7 +11,7 @@ Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes
       (geladeira, fogão, micro-ondas) e 13 de "Mimos e vales". Falta: **foto do fogão e do
       micro-ondas** (hoje com o desenho de traço); **preço e foto** do jogo de cama de malha
       (estimado); trocar as fotos do cuscuz (é marroquino) e do "Só vim pela comida" (prato vazio),
-      se quiserem; e as
+      se quiserem; a **home** ainda destaca só os baratos (misturar com um caro e um vale?); e as
       **cotas**, em pausa até os noivos pedirem (sofá 3 × R$ 520, mesa + 6 cadeiras 3 × R$ 520,
       toalhas × 2; fotos já em `public/presentes/`).
 - [ ] **Lista de convidados**: carregar em `/noivos` → "Adicionar convites" o arquivo gerado da
@@ -53,7 +53,6 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
   noite de jogos R$ 300, primeiro almoço e "Só vim pela comida" R$ 250, pizza da mudança R$ 200,
   tapete da porta R$ 150); garrafa térmica, frigideiras e sanduicheira de R$ 100 para R$ 150; a ordem "Sugerida" em
   /presentes começa pelos caros, põe um caro ao lado de um barato e um vale a cada dois objetos.
-  A home mistura também: geladeira, copos, vale bolo da noiva, chaleira, cuscuzeira e taças.
 - 29/11/2026 — "Enviar convite" em `/noivos` (dentro de cada convite): no celular, compartilha a
   arte do convite impresso como foto (`public/fotos/convite.jpg`) com a mensagem e o link pessoal
   na legenda (o texto também fica copiado, caso o WhatsApp do iPhone descarte a legenda); no
