@@ -7,13 +7,12 @@ Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes
 
 ## 1. Conteúdo (só os noivos podem dar) — tudo em `lib/conteudo.ts`
 
-- [ ] **Lista de presentes real**: no site (fechado), 40 objetos com preço real (38 com foto) e
+- [ ] **Lista de presentes real**: no site (aberto em 29/11), 39 objetos com preço real (38 com foto) e
       11 de "Brincadeira" com foto do Unsplash. Falta: **preço e foto** do jogo de cama de malha
       (estimado); trocar as fotos do cuscuz (é marroquino) e do "Só vim
       pela comida" (prato vazio), se quiserem; e as **cotas**, em pausa até os noivos pedirem
       (geladeira 8 × R$ 510, sofá 3 × R$ 520, mesa + 6 cadeiras 3 × R$ 520, toalhas × 2; fotos
-      já em `public/presentes/`). Enquanto isso a lista fica fechada (`presentesAbertos = false`).
-      Com a lista e o Mercado Pago prontos, trocar para `true`.
+      já em `public/presentes/`).
 - [ ] **Lista de convidados**: carregar em `/noivos` → "Adicionar convites" o arquivo gerado da
       planilha dos QR (47 convites; fica fora do repositório). Falta: o convite `8SS8U6` (livre),
       ver se Carine e Junior (`CUYYPM`, "talvez") vão mesmo, e preencher lado e telefone.

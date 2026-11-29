@@ -332,7 +332,7 @@ export const presentes: Presente[] = [
  * Lista de presentes aberta? Enquanto `false`, a seção e /presentes mostram etiquetas em branco com
  * "em breve" (sem nome, preço nem link) e o pagamento fica recusado no servidor. Para liberar: `true`.
  */
-export const presentesAbertos = false;
+export const presentesAbertos = true;
 /** O texto da seção enquanto a lista está fechada. */
 export const avisoPresentesEmBreve = "Estamos escolhendo cada presente com carinho. A lista abre em breve.";
 
