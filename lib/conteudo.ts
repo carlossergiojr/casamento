@@ -295,8 +295,8 @@ export const presentes: Presente[] = [
     ["processador", "Processador de alimentos", 260, "processador.webp"],
     ["cafeteira", "Cafeteira de cápsulas", 370, "cafeteira.webp"],
     ["air-fryer", "Air fryer", 400, "air-fryer.webp"],
-    ["panela-pressao-eletrica", "Panela de pressão elétrica (6 L)", 430], // falta a foto
-    ["alexa", "Alexa com tela (Echo Show 5)", 500], // falta a foto
+    ["panela-pressao-eletrica", "Panela de pressão elétrica (6 L)", 430, "panela-pressao-eletrica.webp"],
+    ["alexa", "Alexa com tela (Echo Show 5)", 500, "alexa.jpg"],
   ]),
   ...categoria("Mesa", [
     ["copos", "Jogo de copos (12)", 100, "copos.webp"],
