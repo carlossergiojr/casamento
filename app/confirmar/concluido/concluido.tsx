@@ -36,7 +36,7 @@ export function Concluido({ convite }: { convite: ConvitePublico }) {
         ))}
       </Revelar>
 
-      <p className="text-[13px] text-primary-deep">
+      <p className="text-sm text-primary-deep">
         Mudou de ideia?{" "}
         <Link
           href={`/confirmar/${convite.codigo}?de=site`}

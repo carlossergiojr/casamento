@@ -86,17 +86,17 @@ function EtiquetaPresente({ presente: p, indice, emBreve = false }: { presente: 
       <FormaEtiqueta />
       {p.foto ? (
         <span className="relative mb-1.5 aspect-[4/3] w-full overflow-hidden rounded-[3px] bg-surface">
-          <Image src={p.foto} alt="" fill sizes="(max-width: 768px) 40vw, 180px" className={`object-cover ${p.presenteado ? "grayscale-[40%]" : ""}`} />
+          <Image src={p.foto} alt="" fill sizes="(max-width: 768px) 40vw, 180px" className={`object-cover ${p.presenteado ? "opacity-70 grayscale-[40%]" : ""}`} />
         </span>
       ) : (
-        <IconePresente presente={p} className="mb-1.5 size-10 text-marinho" />
+        <IconePresente presente={p} className={`mb-1.5 size-10 text-marinho ${p.presenteado ? "opacity-60" : ""}`} />
       )}
-      <span className="text-sm leading-[1.3] text-foreground">{p.nome}</span>
+      <span className="text-base leading-[1.3] font-medium text-foreground">{p.nome}</span>
       <span className="mt-auto pt-0.5">
         {p.presenteado ? (
-          <span className="text-[13px] font-semibold text-gold-text-sm">Presenteado ✓</span>
+          <span className="text-[15px] font-semibold text-gold-text-sm">Presenteado ✓</span>
         ) : (
-          <span className="font-serif text-2xl leading-[1.1] text-gold lining-nums">{formatarValor(p.valor)}</span>
+          <span className="font-serif text-[26px] leading-[1.1] font-medium text-gold lining-nums">{formatarValor(p.valor)}</span>
         )}
       </span>
     </>
@@ -117,7 +117,7 @@ function EtiquetaPresente({ presente: p, indice, emBreve = false }: { presente: 
       {emBreve ? (
         <div className={classe}>{conteudo}</div>
       ) : p.presenteado ? (
-        <div className={`${classe} opacity-70`}>{conteudo}</div>
+        <div className={classe}>{conteudo}</div>
       ) : (
         <Link
           href={`/presentes/${p.id}/`}
@@ -142,7 +142,7 @@ export function CotaLivre() {
       <img src={publico("/estampa/spot-bird.png")} alt="" aria-hidden="true" loading="lazy" className="h-auto w-[52px] flex-none -scale-x-100" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="font-serif text-2xl leading-tight text-primary italic">{presenteLivre.nome}</span>
-        <span className="text-[13px] text-primary-deep">Você escolhe o valor.</span>
+        <span className="text-[15px] text-primary-deep">Você escolhe o valor.</span>
       </span>
       <Seta />
     </Link>
@@ -210,7 +210,7 @@ export function ListaCompletaPresentes({ presenteados }: { presenteados: string[
 
       {/* Sem contador: os convidados não precisam saber quantos presentes há na lista. */}
       <div className="flex items-center justify-end gap-3">
-        <label className="flex items-center gap-2 text-[13px] text-primary-deep">
+        <label className="flex items-center gap-2 text-sm text-primary-deep">
           Ordenar
           <select
             value={ordem}

@@ -32,7 +32,16 @@ Regra: azul domina; dourado ≤ 5% da página.
 - **Cormorant Garamond** 300/400/500 + itálico — títulos de seção (40px itálico), números, citações.
 - **Pinyon Script** 400 (`font-script`) — letra cursiva do convite impresso, **só** nos títulos
   "Programação" e "Traje" (specs/007).
-- **Karla** 400/500/600 — corpo (15–16px), labels (13px), botões (13–14px, 600, uppercase, letter-spacing .12–.14em), overlines (11–12px, uppercase, letter-spacing .2–.3em).
+- **Karla** 400/500/600 — corpo (15–16px), labels (14px), botões (13–14px, 600, uppercase, letter-spacing .12–.14em), overlines (12px, uppercase, letter-spacing .2–.22em).
+
+**Legibilidade (revisão de 29/11/2026, a pedido de convidados mais velhos).** A Cormorant tem as
+minúsculas baixas e o traço fino: a 14–15px ela fica do tamanho de uma letra comum de 11–12px.
+- Cormorant só a partir de **18px** (em SVG, conte o tamanho já na escala da tela), de
+  preferência no peso 500 quando for texto; **itálico só a partir de 20px** (títulos e citações).
+- Abaixo disso, a informação vai em **Karla**: 15px para o que precisa ser lido (nomes das
+  cores, dicas, descrições, nome do presente em 16px), 14px para apoio, 13px só para o
+  dispensável (dicas de toque). Nada abaixo de 12px.
+- Texto nunca leva opacidade: o "Presenteado" esmaece só a foto ou o desenho.
 
 ### Forma
 - Radius **3px** (quase reto). Sem gradientes. Sombra só nas polaroids (`0 1px 3px rgb(43 49 64 / .12)`).

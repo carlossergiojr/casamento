@@ -115,7 +115,7 @@ export function RespostaConvite({
               ? `Diga se você vai estar com a gente no dia ${casamento.dataPorExtenso}.`
               : `Seu convite inclui ${convite.pessoas.length} pessoas. Diga quem vai estar com a gente no dia ${casamento.dataPorExtenso}.`}
           </p>
-          <p className="text-[13px] text-primary-deep">
+          <p className="text-sm text-primary-deep">
             Às {casamento.hora}, no {casamento.local.nome} ·{" "}
             <Link href="/#local" className="underline decoration-gold-line underline-offset-4">
               ver como chegar
@@ -162,7 +162,7 @@ export function RespostaConvite({
           </fieldset>
         ))}
 
-        <p className="text-[13px] text-primary-deep">
+        <p className="text-sm text-primary-deep">
           Algum nome errado ou ficou alguma dúvida?{" "}
           <LinkWhatsapp>
             Chama a gente no WhatsApp
@@ -177,7 +177,7 @@ export function RespostaConvite({
             </p>
           )}
           {!completo && (
-            <p className="text-center text-[13px] text-primary-deep">
+            <p className="text-center text-sm text-primary-deep">
               {convite.pessoas.length === 1 ? "Marque Vou ou Não vou para enviar." : "Marque Vou ou Não vou para cada pessoa."}
             </p>
           )}
@@ -188,7 +188,7 @@ export function RespostaConvite({
           >
             {enviando ? "Enviando…" : "Enviar resposta"}
           </button>
-          <p className="text-[13px] text-primary-deep">Prazo: {casamento.prazoRsvp}</p>
+          <p className="text-sm text-primary-deep">Prazo: {casamento.prazoRsvp}</p>
           {outroConvite}
         </div>
       </form>

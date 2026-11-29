@@ -27,26 +27,27 @@ export function Croqui() {
         {/* norte */}
         <path d="M30 52 L30 24 M24 32 L30 24 L36 32" stroke="var(--line)" />
       </g>
-      <g fontFamily="var(--font-cormorant), serif" fontStyle="italic" fill="var(--primary-deep)">
-        <text x="30" y="18" fontSize="13" textAnchor="middle" fontStyle="normal">
+      <g fontFamily="var(--font-cormorant), serif" fontWeight={500} fill="var(--marinho)">
+        <text x="30" y="18" fontSize="17" textAnchor="middle">
           N
         </text>
-        <text x="20" y="236" fontSize="15">
+        <text x="12" y="237" fontSize="18">
           R. Rubens Francisco Dias
         </text>
-        <text x="141" y="150" fontSize="15" transform="rotate(-88 141 150)" textAnchor="middle">
+        <text x="141" y="150" fontSize="18" transform="rotate(-88 141 150)" textAnchor="middle">
           Rua Zeus
         </text>
-        <text x="80" y="142" fontSize="16" textAnchor="middle">
-          Aquarela Ville
+        <text x="89" y="134" fontSize="18" textAnchor="middle">
+          <tspan x="89">Aquarela</tspan>
+          <tspan x="89" dy="18">Ville</tspan>
         </text>
-        <text x="223" y="166" fontSize="16" textAnchor="middle">
+        <text x="223" y="166" fontSize="18" textAnchor="middle">
           Amarilis
         </text>
-        <text x="292" y="124" fontSize="20" textAnchor="middle" fontStyle="normal" fill="var(--foreground)">
+        <text x="292" y="124" fontSize="22" textAnchor="middle" fill="var(--foreground)">
           Campestre
         </text>
-        <text x="300" y="86" fontSize="13" textAnchor="middle" fill="var(--gold-text-sm)">
+        <text x="286" y="94" fontSize="18" textAnchor="middle" fill="var(--gold-text-sm)">
           a ilha
         </text>
       </g>

@@ -46,7 +46,7 @@ export function Rodape() {
           {casamento.monograma.a} <span className="text-gold italic">&amp;</span>{" "}
           {casamento.monograma.b}
         </p>
-        <p className="text-xs tracking-[0.28em] text-primary-deep uppercase">
+        <p className="text-[13px] tracking-[0.2em] text-primary-deep uppercase">
           {casamento.dataCurta} · {casamento.hashtag}
         </p>
       </div>

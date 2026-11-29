@@ -36,7 +36,7 @@ function Monograma() {
 }
 
 function Data() {
-  return <span className="text-[11px] tracking-[0.28em] text-primary-deep uppercase">{casamento.dataCurta}</span>;
+  return <span className="text-xs tracking-[0.2em] text-primary-deep uppercase">{casamento.dataCurta}</span>;
 }
 
 const BOTAO =

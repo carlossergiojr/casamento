@@ -41,7 +41,7 @@ export function Programacao() {
         <Moldura className="flex flex-col items-center gap-5 px-5 pt-9 pb-8">
           <div className="flex flex-col items-center gap-2 text-center">
             <h2 className="-mb-1 font-script text-[46px] leading-none font-normal text-marinho">Programação</h2>
-            <p className="font-serif text-sm tracking-[0.3em] text-marinho">
+            <p className="font-serif text-lg font-medium tracking-[0.2em] text-marinho">
               SÁBADO · {casamento.dataCurta.replaceAll(".", " . ")}
             </p>
           </div>
@@ -80,9 +80,9 @@ export function Programacao() {
                   <span className="flex flex-col">
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="font-serif text-[21px] leading-tight font-medium text-marinho">{m.titulo}</span>
-                      <span className="font-serif text-[15px] whitespace-nowrap text-primary-deep lining-nums">{m.hora}</span>
+                      <span className="font-serif text-lg font-medium whitespace-nowrap text-primary-deep lining-nums">{m.hora}</span>
                     </span>
-                    <span className="font-serif text-[15px] leading-snug text-primary-deep italic">{m.detalhe}</span>
+                    <span className="text-[15px] leading-snug text-primary-deep">{m.detalhe}</span>
                   </span>
                 </li>
               );
@@ -114,11 +114,11 @@ export function Local() {
           className="relative overflow-hidden rounded-[3px] border border-gold-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <Croqui />
-          <span className="absolute right-2.5 bottom-2.5 rounded-[3px] border border-line bg-background px-2.5 py-1 text-xs font-semibold text-primary">
+          <span className="absolute right-2.5 bottom-2.5 rounded-[3px] border border-line bg-background px-2.5 py-1 text-[13px] font-semibold text-primary">
             Tocar para a rota
           </span>
         </button>
-        <p className="-mt-1 text-center text-[13px] text-primary-deep">Desenho sem escala, só para se localizar.</p>
+        <p className="-mt-1 text-center text-sm text-primary-deep">Desenho sem escala, só para se localizar.</p>
         <div className="flex flex-col items-center gap-0.5 text-center">
           <p className="font-serif text-[28px] leading-tight">{casamento.local.nome}</p>
           <p className="text-[15px]">
@@ -126,7 +126,7 @@ export function Local() {
             <br />
             {casamento.local.cidadeCep}
           </p>
-          <p className="text-[13px] text-primary-deep">{casamento.local.referencia}</p>
+          <p className="text-sm text-primary-deep">{casamento.local.referencia}</p>
         </div>
         <button type="button" onClick={() => setRota(true)} className="botao w-full bg-primary text-card hover:bg-primary-deep">
           Abrir rota

@@ -90,7 +90,7 @@ export function BuscaConvite() {
             className="flex flex-col gap-2.5"
             aria-live="polite"
           >
-            <p className="text-[13px] text-primary-deep">
+            <p className="text-sm text-primary-deep">
               {resultado.length === 1 ? "1 convite encontrado" : `${resultado.length} convites encontrados`}
             </p>
             {resultado.map((c) => (
@@ -101,7 +101,7 @@ export function BuscaConvite() {
               >
                 <span className="flex flex-col">
                   <span className="font-semibold">{c.titular}</span>
-                  <span className="text-[13px] text-primary-deep">
+                  <span className="text-sm text-primary-deep">
                     {c.quantas === 1 ? "Convite individual" : `Convite para ${c.quantas} pessoas`}
                   </span>
                 </span>
@@ -133,7 +133,7 @@ export function BuscaConvite() {
                 : "Tente escrever como está no convite, ou use o código impresso nele. Se mesmo assim não aparecer, chama a gente no WhatsApp que a gente resolve."}
             </p>
             <FalarComNoivos className="mt-1 w-full" />
-            <p className="pt-1 text-[13px] text-primary-deep">
+            <p className="pt-1 text-sm text-primary-deep">
               A confirmação é só para quem já está na lista de convidados.
             </p>
           </motion.div>

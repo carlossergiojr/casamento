@@ -34,7 +34,7 @@ export function ComoChegar({ aberto, mudar }: { aberto: boolean; mudar: (aberto:
       >
         <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-[3px] bg-line" />
         <DialogTitle className="text-center font-serif text-[30px] font-normal text-primary italic">Como chegar</DialogTitle>
-        <DialogDescription className="mb-2.5 text-center text-[13px] text-primary-deep">
+        <DialogDescription className="mb-2.5 text-center text-sm text-primary-deep">
           {casamento.local.endereco} · {casamento.local.cidade}
         </DialogDescription>
         <ul className="border-t border-surface">

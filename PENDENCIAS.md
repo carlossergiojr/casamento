@@ -46,6 +46,10 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 29/11/2026 — Revisão de legibilidade (uma tia achou difícil ler as cores do Traje): nomes das
+  cores, dicas e descrições da Programação em Karla, sem itálico; recadinhos do Traje e rótulos do
+  croqui em Cormorant de 18px ou mais; nome do presente em 16px e preço mais firme; textos de
+  13px dos convidados passaram a 14px; sobretítulos de 11px a 12px. Regra nova no `DESIGN.md` §1.
 - 29/11/2026 — "Enviar convite" em `/noivos` (dentro de cada convite): no celular, compartilha a
   arte do convite impresso como foto (`public/fotos/convite.jpg`) com a mensagem e o link pessoal
   na legenda (o texto também fica copiado, caso o WhatsApp do iPhone descarte a legenda); no

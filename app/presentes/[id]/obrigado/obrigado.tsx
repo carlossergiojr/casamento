@@ -66,8 +66,8 @@ export function Obrigado({ estado, id, presente, valor, nome, recado }: Props) {
         {recado && (
           <>
             <div className="h-px bg-line/50" />
-            <p className="font-serif text-lg text-primary-deep italic">“{recado}”</p>
-            <p className="text-right text-[13px] text-primary-deep">— {nome}</p>
+            <p className="font-serif text-xl text-primary-deep italic">“{recado}”</p>
+            <p className="text-right text-sm text-primary-deep">— {nome}</p>
           </>
         )}
       </Revelar>

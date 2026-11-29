@@ -112,7 +112,7 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
             />
           </div>
           {erroValor && (
-            <p id="g-valor-erro" role="alert" className="text-[13px] text-destructive">
+            <p id="g-valor-erro" role="alert" className="text-sm text-destructive">
               {erroValor}
             </p>
           )}
@@ -138,7 +138,7 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
       </div>
       <div className="mt-auto flex flex-col gap-2.5">
         {erro && (
-          <p role="alert" className="text-center text-[13px] text-destructive">
+          <p role="alert" className="text-center text-sm text-destructive">
             {erro}
           </p>
         )}
@@ -158,7 +158,7 @@ export function FormPresente({ id, livre }: { id: string; livre?: Livre }) {
         >
           {indo && forma === "cartao" ? "Abrindo o pagamento…" : "Pagar com cartão"}
         </button>
-        <p className="text-center text-[13px] text-primary-deep">
+        <p className="text-center text-sm text-primary-deep">
           O Pix vai direto para a gente. No cartão, você paga no Mercado Pago, em ambiente seguro, e volta para cá.
         </p>
       </div>

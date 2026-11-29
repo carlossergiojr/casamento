@@ -4,7 +4,7 @@ import { linkWhatsapp } from "@/lib/conteudo";
 export function FalarComNoivos({ className = "" }: { className?: string }) {
   const href = linkWhatsapp();
   if (!href) {
-    return <p className={`text-center text-[13px] text-primary-deep ${className}`}>[WhatsApp dos noivos a definir]</p>;
+    return <p className={`text-center text-sm text-primary-deep ${className}`}>[WhatsApp dos noivos a definir]</p>;
   }
   return (
     <a

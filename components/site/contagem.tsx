@@ -74,7 +74,7 @@ export function Contagem() {
           className={`flex flex-col items-center ${i > 0 ? "border-l border-surface" : ""}`}
         >
           <Numero valor={item.valor} reduzir={reduzir} />
-          <span className="mt-1.5 text-[13px] text-primary-deep">{item.rotulo}</span>
+          <span className="mt-1.5 text-sm text-primary-deep">{item.rotulo}</span>
         </div>
       ))}
     </div>

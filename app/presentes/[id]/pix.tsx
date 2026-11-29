@@ -76,19 +76,19 @@ export function PainelPix({ pix: gerado, voltar }: Props) {
       <p
         id="pix-codigo"
         aria-label="Código Pix copia e cola"
-        className="rounded-[3px] border border-line bg-surface px-3 py-2.5 font-mono text-[13px] leading-snug break-all text-primary-deep select-all"
+        className="rounded-[3px] border border-line bg-surface px-3 py-2.5 font-mono text-sm leading-snug break-all text-primary-deep select-all"
       >
         {gerado.codigo}
       </p>
 
       <div className="flex flex-col items-center gap-2 rounded-[3px] border border-line bg-card p-5">
         <QrPix codigo={gerado.codigo} />
-        <p className="text-center text-[13px] text-primary-deep">Ou leia o QR com o app do banco · código {gerado.txid}</p>
+        <p className="text-center text-sm text-primary-deep">Ou leia o QR com o app do banco · código {gerado.txid}</p>
       </div>
 
       <div className="mt-auto flex flex-col gap-2.5">
         {erro && (
-          <p role="alert" className="text-center text-[13px] text-destructive">
+          <p role="alert" className="text-center text-sm text-destructive">
             {erro}
           </p>
         )}

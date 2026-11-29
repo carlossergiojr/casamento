@@ -129,7 +129,7 @@ export function Cortina() {
         data-sem-musica
         onClick={() => abrir(false)}
         disabled={!fechado}
-        className="absolute bottom-[calc(1.75rem+env(safe-area-inset-bottom))] min-h-11 cursor-pointer rounded-[3px] bg-background px-4 text-[13px] text-primary-deep underline underline-offset-[3px] touch-manipulation"
+        className="absolute bottom-[calc(1.75rem+env(safe-area-inset-bottom))] min-h-11 cursor-pointer rounded-[3px] bg-background px-4 text-sm text-primary-deep underline underline-offset-[3px] touch-manipulation"
       >
         Entrar sem música
       </button>

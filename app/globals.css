@@ -99,10 +99,10 @@ html[data-convite="aberto"] [data-envelope]:not([data-abrindo]) {
   background-position: center;
 }
 
-/* Sobretítulo (overline): 11–12px, caixa alta, espaçada. */
+/* Sobretítulo (overline): 12px, caixa alta, espaçada (11px ficava miúdo demais). */
 @utility sobretitulo {
-  font-size: 11px;
-  letter-spacing: 0.3em;
+  font-size: 12px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--primary-deep);
 }
