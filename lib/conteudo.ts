@@ -274,7 +274,7 @@ export type Presente = {
 
 /**
  * Presentes divididos em cotas (specs/010): id → valor de cada cota, em reais. O valor do item
- * precisa ser múltiplo da cota (geladeira R$ 5.000 = 10 cotas de R$ 500).
+ * precisa ser múltiplo da cota (geladeira R$ 4.000 = 8 cotas de R$ 500).
  */
 const cotas: Record<string, number> = { geladeira: 500, fogao: 400 };
 
@@ -328,7 +328,7 @@ export const presentes: Presente[] = [
     ["jogo-de-panelas", "Jogo de panelas antiaderente (10 peças)", 280, "jogo-de-panelas.webp"],
   ]),
   ...categoria("Eletrodomésticos", [
-    ["geladeira", "Geladeira frost free", 5000, "geladeira.webp"],
+    ["geladeira", "Geladeira frost free", 4000, "geladeira.webp"],
     ["fogao", "Fogão 5 bocas inox", 1600, "fogao.webp"],
     ["lava-loucas", "Lava-louças 14 serviços", 3500, "lava-loucas.webp"],
   ]),

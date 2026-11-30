@@ -8,7 +8,7 @@ Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes
 ## 1. Conteúdo (só os noivos podem dar) — tudo em `lib/conteudo.ts`
 
 - [ ] **Lista de presentes real**: no site (aberto em 29/11), objetos com preço real, os grandes
-      (geladeira R$ 5.000 em 10 cotas de R$ 500, fogão R$ 1.600 em 4 de R$ 400; lava-louças
+      (geladeira R$ 4.000 em 8 cotas de R$ 500, fogão R$ 1.600 em 4 de R$ 400; lava-louças
       R$ 3.500 inteira) e 13 de "Mimos e vales". Falta: **preço e foto** do jogo de cama de malha
       (estimado); trocar as fotos do cuscuz (é marroquino) e do "Só vim pela comida" (prato vazio),
       se quiserem; sofá e mesa com 6 cadeiras em cotas também? (fotos já em `public/presentes/`).
