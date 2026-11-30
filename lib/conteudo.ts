@@ -392,7 +392,8 @@ export const avisoPresentesEmBreve = "Estamos escolhendo cada presente com carin
 /**
  * Presentes em destaque na página inicial (ids da lista acima, nesta ordem; o ideal são 4 ou 6).
  * Os mais em conta com um vale de brincadeira no meio (pedido dos noivos, 29/11/2026); nada caro
- * aqui, que assusta. A lista completa fica em /presentes.
+ * aqui, que assusta. A lista completa fica em /presentes. O que for sendo dado sai e dá lugar ao
+ * presente livre mais em conta (sem cota), para a página inicial nunca ficar com buraco.
  */
 export const destaquesPresente = [
   "copos",

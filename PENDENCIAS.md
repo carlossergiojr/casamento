@@ -45,6 +45,8 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 30/11/2026 — Página inicial sempre com 6 presentes: o destaque que é dado (os copos foram)
+  dá lugar ao presente livre mais em conta, sem cota (hoje, o kit de panos de prato).
 - 30/11/2026 — Pix conta como presente assim que o código aparece (antes só no "Já paguei", e
   quem pagou sem tocar nele deixava o item livre e fora de `/noivos`). Os noivos conferem lá
   ("Recebi" ou "Não caiu"); "Prefiro pagar com cartão" desfaz o Pix gerado.

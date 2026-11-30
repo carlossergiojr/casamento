@@ -27,11 +27,17 @@ const comPagos = (lista: Presente[], pagos: string[], cotasPagas: Record<string,
 /** Grade de etiquetas: duas colunas no celular, três a partir do tablet. Espaço vertical para o fio. */
 const GRADE = "grid grid-cols-2 gap-x-3.5 gap-y-7 pt-3 md:grid-cols-3";
 
-/** Prévia da página inicial: só os presentes em destaque, como etiquetas. */
+/**
+ * Prévia da página inicial: os destaques ainda livres, como etiquetas. Sempre o mesmo tanto: o que
+ * já foi dado dá lugar ao presente livre mais em conta da lista (sem cota, que é item caro).
+ */
 export function DestaquesPresentes({ presenteados }: { presenteados: string[] }) {
-  const destaques = destaquesPresente
-    .map((id) => presentes.find((p) => p.id === id))
-    .filter((p): p is Presente => !!p && !p.presenteado && !presenteados.includes(p.id));
+  const livre = (p: Presente | undefined): p is Presente => !!p && !p.presenteado && !presenteados.includes(p.id);
+  const escolhidos = destaquesPresente.map((id) => presentes.find((p) => p.id === id)).filter(livre);
+  const reservas = presentes
+    .filter((p) => livre(p) && !p.cota && !destaquesPresente.includes(p.id))
+    .sort((a, b) => a.valor - b.valor);
+  const destaques = [...escolhidos, ...reservas].slice(0, destaquesPresente.length);
   return (
     <Revelar>
       <ul className={GRADE}>
