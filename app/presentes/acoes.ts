@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, gt, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
@@ -118,8 +118,9 @@ export type ResultadoPix =
   | { ok: false; erro: string };
 
 /**
- * Pix direto para os noivos (specs/009): grava a linha como "pix" (ainda não conta como
- * presente) e devolve o "copia e cola". Só vira "Presenteado" no "Já paguei".
+ * Pix direto para os noivos (specs/009): o site não vê o Pix, então confia no convidado desde
+ * já: a linha nasce "pix_informado" (o presente vira "Presenteado" na hora) e os noivos
+ * conferem no extrato, em /noivos ("Recebi" ou "Não caiu"). Devolve o "copia e cola".
  */
 export async function iniciarPix(entrada: unknown): Promise<ResultadoPix> {
   try {
@@ -128,8 +129,9 @@ export async function iniciarPix(entrada: unknown): Promise<ResultadoPix> {
     const { presenteId, nome, recado, centavos } = r.pedido;
     const [linha] = await db
       .insert(pagamentos)
-      .values({ presenteId, nome, recado, valor: centavos, status: "pix" })
+      .values({ presenteId, nome, recado, valor: centavos, status: "pix_informado", pagoEm: new Date() })
       .returning({ id: pagamentos.id });
+    revalidatePath("/", "layout");
     const txid = codigoPix(linha.id);
     return { ok: true, ref: linha.id, codigo: gerarPix(centavos, txid), txid, centavos };
   } catch (e) {
@@ -139,8 +141,8 @@ export async function iniciarPix(entrada: unknown): Promise<ResultadoPix> {
 }
 
 /**
- * "Já paguei": o site não tem como ver o Pix, então confia no convidado. O presente vira
- * "Presenteado" na hora e os noivos conferem no extrato (em /noivos: "Recebi" ou "Liberar").
+ * "Já paguei": leva à tela de obrigado. O presente já conta desde que o Pix foi gerado; aqui só
+ * se completa linha antiga, de antes dessa mudança, que ainda esteja "pix".
  */
 export async function informarPix(ref: unknown): Promise<ResultadoPagamento> {
   const id = z.uuid().safeParse(ref);
@@ -166,5 +168,32 @@ export async function informarPix(ref: unknown): Promise<ResultadoPagamento> {
   } catch (e) {
     console.error("informar pix:", e);
     return { ok: false, erro: "Não deu para registrar agora. Tente de novo." };
+  }
+}
+
+/**
+ * "Prefiro pagar com cartão" na tela do Pix: desfaz o Pix recém-gerado, para o presente voltar a
+ * ficar livre. Só na primeira hora e só se os noivos ainda não conferiram.
+ */
+export async function desistirPix(ref: unknown): Promise<{ ok: boolean }> {
+  const id = z.uuid().safeParse(ref);
+  if (!id.success) return { ok: false };
+  try {
+    const [linha] = await db
+      .update(pagamentos)
+      .set({ status: "cancelado" })
+      .where(
+        and(
+          eq(pagamentos.id, id.data),
+          inArray(pagamentos.status, ["pix", "pix_informado"]),
+          gt(pagamentos.criadoEm, new Date(Date.now() - 60 * 60 * 1000)),
+        ),
+      )
+      .returning({ id: pagamentos.id });
+    if (linha) revalidatePath("/", "layout");
+    return { ok: !!linha };
+  } catch (e) {
+    console.error("desistir pix:", e);
+    return { ok: false };
   }
 }

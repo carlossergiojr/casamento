@@ -45,6 +45,9 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 30/11/2026 — Pix conta como presente assim que o código aparece (antes só no "Já paguei", e
+  quem pagou sem tocar nele deixava o item livre e fora de `/noivos`). Os noivos conferem lá
+  ("Recebi" ou "Não caiu"); "Prefiro pagar com cartão" desfaz o Pix gerado.
 - 30/11/2026 — Música da abertura começa no violino: cortados os ~11,6 s iniciais só de piano
   (`public/musica/iris.mp3`, agora com 52 s, entrada suave de 0,15 s, sem a capa embutida).
 - 30/11/2026 — Link do convite com os noivos logados: antes, quem estava em `/noivos` no mesmo
