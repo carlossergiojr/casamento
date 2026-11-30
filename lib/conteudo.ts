@@ -284,10 +284,10 @@ export const totalCotas = (p: Pick<Presente, "valor" | "cota">) => (p.cota ? Mat
 /** "1 cota" / "3 cotas". */
 export const nCotas = (n: number) => `${n} ${n === 1 ? "cota" : "cotas"}`;
 
-/** [id, nome, valor em reais, foto opcional] */
-type Item = [string, string, number, string?];
+/** [id, nome, valor em reais (null = a definir: o item fica fora da lista), foto opcional] */
+type Item = [string, string, number | null, string?];
 const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
-  itens.map(([id, nomeItem, reais, arquivo]) => ({
+  itens.flatMap(([id, nomeItem, reais, arquivo]) => (reais === null ? [] : [{
     id,
     nome: nomeItem,
     categoria: nome,
@@ -295,27 +295,28 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
     foto: arquivo ? publico(`/presentes/${arquivo}`) : undefined,
     cota: cotas[id] ? cotas[id] * 100 : undefined,
     presenteado: false,
-  }));
+  }]));
 
 /**
  * Presentes "virtuais": o convidado escolhe o objeto e paga por Pix ou cartão; o valor vai para
  * os noivos, que compram o item. Lista revista pelos noivos em 28/11/2026 (35 objetos); valor =
  * preço da Magazine Luiza em 28/11/2026 arredondado para cima até a dezena, mínimo R$ 100.
  * "Eletrodomésticos" (29/11/2026, a pedido da noiva): os grandes a preço cheio, "mesmo que ninguém
- * compre"; geladeira em cotas de R$ 500 e fogão em cotas de R$ 400 (`cotas`, specs/010), a lava-louças inteira. Sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
+ * compre"; geladeira em cotas de R$ 500 e fogão (R$ 2.000) em 5 cotas de R$ 400 (`cotas`, specs/010), a lava-louças inteira. Sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
  * "Mimos e vales": presentes de humor (o valor vai para os noivos); fotos escolhidas pelos noivos;
  * valores revistos pelos noivos em 29/11/2026 (os vales não são baratos).
+ * Revisão dos noivos em 30/11/2026: novos modelos, preços e fotos; itens "a definir" marcados com TODO.
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
  */
 export const presentes: Presente[] = [
   ...categoria("Cozinha", [
-    ["panos-de-prato", "Kit de panos de prato (12)", 100, "panos-de-prato.webp"],
-    ["utensilios-silicone", "Kit de utensílios de silicone (10 peças)", 110, "utensilios-silicone.webp"],
-    ["formas-de-bolo", "Jogo de formas antiaderentes (3 peças)", 130, "formas-de-bolo.webp"],
+    ["panos-de-prato", "Kit de panos de prato (12)", 130, "panos-de-prato.webp"],
+    // TODO foto: Tramontina Softta 7 peças cinza (o link do Mercado Livre bloqueia download); sem foto, entra a estampa.
+    ["utensilios-silicone", "Kit de utensílios de silicone Tramontina Softta (7 peças)", 110],
+    ["formas-de-bolo", "Jogo de formas antiaderentes Tramontina (3 peças)", 130, "formas-de-bolo.webp"],
     ["cuscuzeira", "Cuscuzeira", 140, "cuscuzeira.webp"],
     ["garrafa-termica", "Garrafa térmica de café (1 L)", 150, "garrafa-termica.webp"],
-    ["kit-temperos", "Porta-temperos giratório", 100, "kit-temperos.webp"],
-    ["canecas", "Jogo de canecas de porcelana (6)", 180, "canecas.webp"],
+    ["kit-temperos", "Porta-temperos giratório", 100, "kit-temperos.webp"], // TODO foto: giratório preto, potes de vidro e tampas pretas (imagem dos noivos)
     ["tigelas-de-vidro", "Jogo de tigelas de vidro (6)", 100, "tigelas-de-vidro.webp"],
     ["assadeiras", "Jogo de assadeiras Marinex (3)", 150, "assadeiras.webp"],
     ["frigideira", "Jogo de frigideiras antiaderentes (3)", 150, "frigideira.webp"],
@@ -325,12 +326,13 @@ export const presentes: Presente[] = [
     ["potes-de-vidro", "Jogo de potes herméticos de vidro (7)", 150, "potes-de-vidro.webp"],
     ["organizadores-salada", "Kit organizadores de geladeira e secador de salada (3)", 190, "organizadores-salada.webp"],
     ["wok", "Wok antiaderente com tampa", 170, "wok.webp"],
-    ["jogo-de-panelas", "Jogo de panelas antiaderente (10 peças)", 280, "jogo-de-panelas.webp"],
+    // TODO preço e foto: modelo novo a definir pelos noivos; sem preço, fica fora da lista.
+    ["jogo-de-panelas", "Jogo de panelas antiaderente", null],
   ]),
   ...categoria("Eletrodomésticos", [
     ["geladeira", "Geladeira frost free", 4000, "geladeira.webp"],
-    ["fogao", "Fogão 5 bocas inox", 1600, "fogao.webp"],
-    ["lava-loucas", "Lava-louças 14 serviços", 3500, "lava-loucas.webp"],
+    ["fogao", "Fogão 5 bocas inox", 2000, "fogao.webp"],
+    ["lava-loucas", "Lava-louças 14 serviços", 4000, "lava-loucas.webp"],
   ]),
   ...categoria("Eletroportáteis", [
     ["chaleira", "Chaleira elétrica inox", 150, "chaleira.webp"],
@@ -338,20 +340,22 @@ export const presentes: Presente[] = [
     ["pipoqueira", "Pipoqueira elétrica", 170, "pipoqueira.webp"],
     ["sanduicheira", "Sanduicheira e grill", 150, "sanduicheira.webp"],
     ["espremedor", "Espremedor de laranja elétrico", 140, "espremedor.webp"],
-    ["ferro-de-passar", "Ferro de passar a vapor", 140, "ferro-de-passar.webp"],
-    ["liquidificador", "Liquidificador", 220, "liquidificador.webp"],
+    ["ferro-de-passar", "Ferro de passar a vapor", 140, "ferro-de-passar.webp"], // TODO foto nova (preço fica)
+    ["liquidificador", "Liquidificador", 180, "liquidificador.webp"], // TODO foto nova a definir (a atual é provisória)
     ["processador", "Processador de alimentos", 260, "processador.webp"],
     ["cafeteira", "Cafeteira de cápsulas", 370, "cafeteira.webp"],
-    ["air-fryer", "Air fryer", 400, "air-fryer.webp"],
+    ["air-fryer", "Air fryer oven Electrolux por Rita Lobo 12 L (grafite)", 500, "air-fryer.webp"],
     ["panela-pressao-eletrica", "Panela de pressão elétrica (6 L)", 430, "panela-pressao-eletrica.webp"],
     ["alexa", "Alexa com tela (Echo Show 5)", 500, "alexa.jpg"],
   ]),
   ...categoria("Mesa", [
-    ["copos", "Jogo de copos (12)", 100, "copos.webp"],
+    ["copos", "Jogo de copos de vidro (12)", 100, "copos.webp"], // TODO foto: 12 copos de vidro transparente arredondados (imagem dos noivos)
     ["xicaras", "Jogo de xícaras de café (6)", 130, "xicaras.webp"],
     ["tacas-de-vinho", "Jogo de taças de vinho (6)", 150, "tacas-de-vinho.webp"],
-    ["faqueiro", "Faqueiro (42 peças)", 170, "faqueiro.webp"],
-    ["aparelho-de-jantar", "Aparelho de jantar (30 peças)", 530, "aparelho-de-jantar.webp"],
+    ["faqueiro", "Faqueiro Tramontina Laguna com facas de churrasco (42 peças)", 170, "faqueiro.webp"],
+    ["aparelho-de-jantar", "Aparelho de jantar Porto Brasil Orgânico Petroleum (30 peças)", 530, "aparelho-de-jantar.webp"],
+    // TODO preço e foto: o link do Mercado Livre não abre daqui; sem preço, fica fora da lista.
+    ["sobremesa-lyor", "Conjunto de sobremesa Lyor em vidro cristal (5 peças)", null],
   ]),
   ...categoria("Quarto e banho", [
     ["jogo-de-cama-200", "Jogo de cama king 200 fios estampado", 430, "jogo-de-cama-200.webp"],
@@ -400,7 +404,7 @@ export const destaquesPresente = [
   "chaleira",
   "cuscuzeira",
   "tacas-de-vinho",
-  "canecas",
+  "xicaras",
 ];
 
 /** "R$ 450" quando é valor redondo, "R$ 49,90" quando tem centavos. */

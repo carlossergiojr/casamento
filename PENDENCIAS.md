@@ -8,10 +8,14 @@ Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes
 ## 1. Conteúdo (só os noivos podem dar) — tudo em `lib/conteudo.ts`
 
 - [ ] **Lista de presentes real**: no site (aberto em 29/11), objetos com preço real, os grandes
-      (geladeira R$ 4.000 em 8 cotas de R$ 500, fogão R$ 1.600 em 4 de R$ 400; lava-louças
-      R$ 3.500 inteira) e 13 de "Mimos e vales". Falta: **preço e foto** do jogo de cama de malha
-      (estimado); trocar as fotos do cuscuz (é marroquino) e do "Só vim pela comida" (prato vazio),
-      se quiserem; sofá e mesa com 6 cadeiras em cotas também? (fotos já em `public/presentes/`).
+      (geladeira R$ 4.000 em 8 cotas de R$ 500, fogão R$ 2.000 em 5 de R$ 400; lava-louças
+      R$ 4.000 inteira) e 13 de "Mimos e vales". Falta (TODO em `lib/conteudo.ts`):
+      **preço e foto** do jogo de panelas e do conjunto de sobremesa Lyor (os dois fora da lista
+      até ter preço); **foto** do liquidificador, do ferro de passar, dos copos e do porta-temperos
+      (mandar as imagens) e do kit Softta 7 peças (o Mercado Livre não deixa baixar daqui);
+      **preço e foto** do jogo de cama de malha (estimado); trocar as fotos do cuscuz (é marroquino)
+      e do "Só vim pela comida" (prato vazio), se quiserem; sofá e mesa com 6 cadeiras em cotas
+      também? (fotos já em `public/presentes/`).
 - [ ] **Lista de convidados**: carregar em `/noivos` → "Adicionar convites" o arquivo gerado da
       planilha dos QR (47 convites; fica fora do repositório). Falta: o convite `8SS8U6` (livre),
       ver se Carine e Junior (`CUYYPM`, "talvez") vão mesmo, e preencher lado e telefone.
@@ -47,6 +51,11 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 - 30/11/2026 — Música da abertura começa no violino: cortados os ~11,6 s iniciais só de piano
   (`public/musica/iris.mp3`, agora com 52 s, entrada suave de 0,15 s, sem a capa embutida).
+- 30/11/2026 — Revisão da lista de presentes: potes R$ 150, panos de prato R$ 130, lava-louças
+  R$ 4.000, fogão R$ 2.000 (5 cotas de R$ 400), liquidificador R$ 180; air fryer virou a Electrolux
+  Rita Lobo 12 L (R$ 500), faqueiro Tramontina Laguna 42 peças, formas Tramontina 3 peças e
+  aparelho de jantar Porto Brasil Orgânico Petroleum, com fotos novas; saiu o jogo de canecas
+  (no destaque da home entrou o de xícaras).
 - 30/11/2026 — Link do convite com os noivos logados: antes, quem estava em `/noivos` no mesmo
   navegador caía direto no convite; agora também vê a home e o "Eu vou!", como o convidado
   (`?teste=1`: o convite fica só naquela aba e a visita não conta).
