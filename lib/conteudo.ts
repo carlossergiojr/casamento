@@ -421,7 +421,7 @@ export const presenteLivre = {
   nome: "Cota lua de mel",
   texto: "Prefere não escolher um objeto? Mande o valor que quiser para a nossa lua de mel.",
   /** Em reais: os botões de valor rápido. */
-  sugestoes: [100, 200, 300, 500, 1000],
+  sugestoes: [250, 500, 750, 1000],
   /** Em reais. */
   minimo: 20,
   /** Em reais: acima disso, só falando com os noivos. */

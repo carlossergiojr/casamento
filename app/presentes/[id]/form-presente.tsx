@@ -70,7 +70,7 @@ export function FormPresente({ id, livre, cotas }: { id: string; livre?: Livre; 
       {livre && (
         <fieldset className="flex flex-col gap-2.5">
           <legend className={`${rotuloCampo} mb-2`}>Quanto você quer mandar?</legend>
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-4 gap-2">
             {livre.sugestoes.map((r) => {
               const ativo = centavos === r * 100;
               return (
