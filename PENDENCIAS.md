@@ -45,6 +45,8 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 30/11/2026 — Música da abertura começa no violino: cortados os ~11,6 s iniciais só de piano
+  (`public/musica/iris.mp3`, agora com 52 s, entrada suave de 0,15 s, sem a capa embutida).
 - 30/11/2026 — Link do convite com os noivos logados: antes, quem estava em `/noivos` no mesmo
   navegador caía direto no convite; agora também vê a home e o "Eu vou!", como o convidado
   (`?teste=1`: o convite fica só naquela aba e a visita não conta).
