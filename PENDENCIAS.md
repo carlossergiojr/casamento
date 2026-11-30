@@ -45,6 +45,9 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 30/11/2026 — Link do convite com os noivos logados: antes, quem estava em `/noivos` no mesmo
+  navegador caía direto no convite; agora também vê a home e o "Eu vou!", como o convidado
+  (`?teste=1`: o convite fica só naquela aba e a visita não conta).
 - 29/11/2026 — Cotas nos presentes caros (specs/010): geladeira (10 × R$ 500) e fogão (4 × R$ 500);
   a etiqueta mostra "R$ 500 a cota · faltam X de Y", o convidado escolhe quantas (− / +) e o
   servidor recusa se pedir mais do que as que faltam. Lava-louças R$ 3.500 inteira; sem micro-ondas.

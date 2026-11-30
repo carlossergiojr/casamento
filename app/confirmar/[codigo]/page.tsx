@@ -17,10 +17,11 @@ export default async function ConfirmarConvite({ params, searchParams }: PagePro
   if (!convite) redirect(`/confirmar/?codigo=${encodeURIComponent(lido)}`);
   // O QR impresso (`/?id=`, via next.config.ts) e o link copiado em /noivos chegam aqui sem `de`: o convidado vai
   // primeiro para o site, e o "Eu vou!" de lá volta aqui com `?de=site` (lib/meu-convite.ts).
-  // Os noivos (logados em /noivos) abrem o convite direto, sem passar pela home: o aparelho deles
-  // não fica lembrando de um convidado.
+  // Os noivos (logados em /noivos) também passam pela home, para ver o que o convidado vê, mas com
+  // `&teste=1`: o convite fica só nesta aba e a visita não conta (lib/meu-convite.ts).
   const noivos = await sessaoValida();
-  if (!noivos && de !== "busca" && de !== "site") redirect(`/?convite=${encodeURIComponent(convite.codigo)}`);
+  if (de !== "busca" && de !== "site")
+    redirect(`/?convite=${encodeURIComponent(convite.codigo)}${noivos ? "&teste=1" : ""}`);
   // Quem chega pela busca está no passo 2 e volta para ela; quem chega pelo site volta para ele.
   const daBusca = de === "busca";
 

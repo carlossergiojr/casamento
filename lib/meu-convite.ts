@@ -15,7 +15,8 @@ const EVENTO = "cavi:meu-convite";
 
 function ler() {
   try {
-    return localStorage.getItem(CHAVE);
+    // O convite aberto pelos noivos para testar (`?teste=1`) vale só nesta aba e vem primeiro.
+    return sessionStorage.getItem(CHAVE) ?? localStorage.getItem(CHAVE);
   } catch {
     return null;
   }
@@ -23,8 +24,9 @@ function ler() {
 
 export function guardarMeuConvite(codigoBruto: string) {
   const codigo = normalizarCodigo(codigoBruto);
-  if (!codigoValido(codigo) || ler() === codigo) return;
+  if (!codigoValido(codigo)) return;
   try {
+    if (localStorage.getItem(CHAVE) === codigo) return;
     localStorage.setItem(CHAVE, codigo);
   } catch {
     return;
@@ -36,6 +38,7 @@ export function guardarMeuConvite(codigoBruto: string) {
 export function esquecerMeuConvite() {
   try {
     localStorage.removeItem(CHAVE);
+    sessionStorage.removeItem(CHAVE);
   } catch {
     return;
   }
@@ -79,14 +82,28 @@ export function LembrarConvite() {
   useEffect(() => {
     const url = new URL(location.href);
     const codigo = url.searchParams.get("convite");
+    const teste = url.searchParams.get("teste") === "1";
     if (!codigo) {
       const lembrado = ler();
       if (lembrado) marcarVisita(lembrado);
       return;
     }
-    guardarMeuConvite(codigo);
-    marcarVisita(codigo);
+    if (teste) {
+      // Os noivos testando o link: a home e o "Eu vou!" como o convidado vê, mas o aparelho
+      // deles não passa a lembrar do convidado e a visita não conta.
+      const normalizado = normalizarCodigo(codigo);
+      if (codigoValido(normalizado)) {
+        try {
+          sessionStorage.setItem(CHAVE, normalizado);
+        } catch {}
+        window.dispatchEvent(new Event(EVENTO));
+      }
+    } else {
+      guardarMeuConvite(codigo);
+      marcarVisita(codigo);
+    }
     url.searchParams.delete("convite");
+    url.searchParams.delete("teste");
     history.replaceState(history.state, "", url.pathname + url.search + url.hash);
   }, []);
   return null;
