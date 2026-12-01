@@ -14,9 +14,10 @@ const { pagamentos } = schema;
 const API = "https://api.mercadopago.com";
 
 /**
- * Status que contam como "Presenteado": cartão aprovado no MP e Pix direto, informado pelo
- * convidado ("pix_informado") ou já conferido pelos noivos ("pix_recebido"). Pix com a tela
- * aberta e sem "Já paguei" fica "pix"; o que os noivos liberam vira "cancelado".
+ * Status que contam como "Presenteado": cartão aprovado no MP e Pix direto, gerado pelo
+ * convidado ("pix_informado", conta desde que o código aparece) ou já conferido pelos noivos
+ * ("pix_recebido"). "pix" é de linha antiga; o que os noivos liberam ou o convidado troca por
+ * cartão vira "cancelado".
  */
 export const STATUS_PAGOS = ["approved", "pix_informado", "pix_recebido"];
 

@@ -17,8 +17,10 @@ Dois botões no detalhe do presente: **Pagar com Pix** e **Pagar com cartão**.
 - **Pix**: o próprio site monta o BR Code estático do Banco Central (chave, valor, nome, cidade
   e um `txid` curto) e mostra o "copia e cola" e o QR. Sem API, sem token, sem e-mail.
 
-O site não tem como saber se o Pix caiu. Por isso o convidado toca em **Já paguei** e o presente
-vira "Presenteado" na hora (decisão dos noivos: evita dois convidados darem o mesmo item). Os
+O site não tem como saber se o Pix caiu. Por isso o presente vira "Presenteado" assim que o
+código aparece na tela (30/11/2026: antes era só no **Já paguei**, e convidado que pagou sem
+tocar nele deixava o item livre). O "Já paguei" só leva ao obrigado; "Prefiro pagar com cartão"
+desfaz o Pix gerado (até 1 h depois). Decisão dos noivos: evita dois convidados darem o mesmo item. Os
 noivos conferem no extrato e, em `/noivos`, tocam em **Recebi** ou **Não caiu, liberar** (o
 presente volta para a lista).
 
@@ -49,4 +51,4 @@ Sem migration: `status` já é texto. Valores novos: `pix`, `pix_informado`, `pi
 ## Fora do escopo
 
 - Confirmação automática do Pix (exigiria API de banco ou Pix pelo MP de novo).
-- Quem tocar "Já paguei" sem pagar trava o presente até os noivos liberarem.
+- Quem gerar o Pix e não pagar trava o presente até os noivos liberarem ("Não caiu").
