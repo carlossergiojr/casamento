@@ -304,7 +304,8 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
  * "Eletrodomésticos" (29/11/2026, a pedido da noiva): os grandes a preço cheio, "mesmo que ninguém
  * compre"; geladeira em cotas de R$ 500 e fogão (R$ 2.000) em 5 cotas de R$ 400 (`cotas`, specs/010), a lava-louças inteira. Sofá e mesa com cadeiras entram como cotas quando a lista aceitar cotas (PENDENCIAS.md).
  * "Mimos e vales": presentes de humor (o valor vai para os noivos); fotos escolhidas pelos noivos;
- * valores revistos pelos noivos em 29/11/2026 (os vales não são baratos).
+ * valores revistos pelos noivos em 29/11/2026 e baixados em 01/12/2026 (a maioria entre R$ 100 e
+ * R$ 200, para caber na compra por impulso; os maiores a R$ 300).
  * Revisão dos noivos em 30/11/2026: novos modelos, preços e fotos; itens "a definir" marcados com TODO.
  * Foto: salve em public/presentes/ e ponha o nome do arquivo como 4º valor do item.
  */
@@ -371,19 +372,20 @@ export const presentes: Presente[] = [
     ["caixa-de-ferramentas", "Caixa de ferramentas (129 peças)", 150, "caixa-de-ferramentas.jpg"],
   ]),
   ...categoria("Mimos e vales", [
-    ["primeiro-almoco", "Primeiro almoço da casa", 250, "primeiro-almoco.jpg"],
-    ["so-vim-pela-comida", "Só vim pela comida", 250, "so-vim-pela-comida.jpg"],
-    ["tapete-da-porta", "Tapete da porta: limpou o pezinho?", 150, "tapete-da-porta.jpg"],
-    ["cuscuz-do-mes", "Cuscuz de todo dia por um mês", 300, "cuscuz-do-mes.jpg"],
-    ["noite-de-jogos", "Vale noite de jogos", 300, "noite-de-jogos.jpg"],
-    ["bolo-da-noiva", "Vale bolo feito pela noiva", 500, "bolo-da-noiva.jpg"],
-    ["pizza-da-mudanca", "Pizza do dia da mudança", 200, "pizza-da-mudanca.jpg"],
-    ["almoco-de-domingo", "Convite para o almoço de domingo", 400, "almoco-de-domingo.jpg"],
-    ["vale-churrasco", "Vale churrasco dos noivos", 500, "vale-churrasco.jpg"],
-    ["gasolina-da-viagem", "Gasolina da primeira viagem a dois", 200, "gasolina-da-viagem.jpg"],
-    ["quarto-de-visita", "Reserva de um fim de semana no quarto de visita", 1000, "quarto-de-visita.jpg"],
-    ["primeiro-boleto", "Primeiro boleto a dois", 500, "primeiro-boleto.jpg"],
-    ["ceia-de-natal", "Vale ceia de Natal na casa nova", 600, "ceia-de-natal.jpg"],
+    ["primeiro-almoco", "Primeiro almoço da casa", 150, "primeiro-almoco.jpg"],
+    ["so-vim-pela-comida", "Só vim pela comida", 120, "so-vim-pela-comida.jpg"],
+    ["tapete-da-porta", "Tapete da porta: limpou o pezinho?", 100, "tapete-da-porta.jpg"],
+    ["cuscuz-do-mes", "Cuscuz de todo dia por um mês", 100, "cuscuz-do-mes.jpg"],
+    ["noite-de-jogos", "Vale noite de jogos", 150, "noite-de-jogos.jpg"],
+    ["bolo-da-noiva", "Vale bolo feito pela noiva", 200, "bolo-da-noiva.jpg"],
+    ["pizza-da-mudanca", "Pizza do dia da mudança", 100, "pizza-da-mudanca.jpg"],
+    ["almoco-de-domingo", "Convite para o almoço de domingo", 200, "almoco-de-domingo.jpg"],
+    ["vale-churrasco", "Vale churrasco dos noivos", 300, "vale-churrasco.jpg"],
+    ["gasolina-da-viagem", "Gasolina da primeira viagem a dois", 150, "gasolina-da-viagem.jpg"],
+    // Fora da lista desde 01/12/2026 (decisão dos noivos); para voltar, ponha um preço no lugar do null.
+    ["quarto-de-visita", "Reserva de um fim de semana no quarto de visita", null, "quarto-de-visita.jpg"],
+    ["primeiro-boleto", "Primeiro boleto a dois", 300, "primeiro-boleto.jpg"],
+    ["ceia-de-natal", "Vale ceia de Natal na casa nova", 300, "ceia-de-natal.jpg"],
   ]),
 ];
 
