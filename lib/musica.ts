@@ -9,6 +9,8 @@ import { musica } from "./conteudo";
  * `tocarMusica()` é o toque em "Abrir" da cortina.
  */
 let audio: HTMLAudioElement | null = null;
+/** Volume da música (0 a 1). */
+const VOLUME = 0.5;
 let ligada = false;
 let tocando = false;
 const avisos = new Set<() => void>();
@@ -42,8 +44,8 @@ export function tocarMusica() {
     // Bloqueado ou sem rede: o botão de som fica disponível para tentar de novo.
   });
   const passo = setInterval(() => {
-    a.volume = Math.min(1, a.volume + 0.05);
-    if (a.volume >= 1) clearInterval(passo);
+    a.volume = Math.min(VOLUME, a.volume + 0.025);
+    if (a.volume >= VOLUME) clearInterval(passo);
   }, 100);
   avisar();
 }
@@ -51,7 +53,7 @@ export function tocarMusica() {
 export function alternarMusica() {
   const a = pegarAudio();
   if (a.paused) {
-    a.volume = 1;
+    a.volume = VOLUME;
     a.play().catch(() => {});
   } else a.pause();
 }
