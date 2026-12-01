@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, inArray, max, notInArray } from "drizzle-orm";
+import { and, eq, inArray, max, notInArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { codigoValido, gerarCodigo, normalizarCodigo } from "@/lib/codigo";
@@ -138,6 +138,22 @@ export async function apagarConvite(conviteId: unknown): Promise<Resultado> {
   if (!v.success) return FALHOU;
   return comSessao(async () => {
     await db.delete(convites).where(eq(convites.id, v.data));
+    return { ok: true };
+  });
+}
+
+/**
+ * Convite enviado (ou não). Enviar de novo mantém a data da primeira vez; desmarcar apaga.
+ * Chamada ao tocar "Enviar convite" ou "Copiar link" e pelo check da lista.
+ */
+export async function marcarEnviado(conviteId: unknown, enviado: unknown): Promise<Resultado> {
+  const v = z.object({ id, enviado: z.boolean() }).safeParse({ id: conviteId, enviado });
+  if (!v.success) return FALHOU;
+  return comSessao(async () => {
+    await db
+      .update(convites)
+      .set({ enviadoEm: v.data.enviado ? sql`coalesce(${convites.enviadoEm}, now())` : null })
+      .where(eq(convites.id, v.data.id));
     return { ok: true };
   });
 }

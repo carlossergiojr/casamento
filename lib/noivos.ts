@@ -21,6 +21,7 @@ export type Convidado = {
   vistoEm?: string | null; // ISO, primeira vez que abriu o site (só leitura)
   ultimaVisitaEm?: string | null; // ISO
   visitas?: number;
+  enviadoEm?: string | null; // ISO, quando os noivos enviaram o convite (null = ainda não)
 };
 
 export type Gasto = {

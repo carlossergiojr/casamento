@@ -38,6 +38,8 @@ export const convites = pgTable("convites", {
   ultimaVisitaEm: timestamp("ultima_visita_em", { withTimezone: true }),
   /** Quantas vezes abriu (no máximo uma por aba do navegador; os noivos logados não contam). */
   visitas: integer().notNull().default(0),
+  /** Quando os noivos enviaram o convite (tocaram "Enviar convite"/"Copiar link" ou marcaram à mão). */
+  enviadoEm: timestamp("enviado_em", { withTimezone: true }),
   criadoEm: criadoEm(),
   atualizadoEm: atualizadoEm(),
 });

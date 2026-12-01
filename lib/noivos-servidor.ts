@@ -30,6 +30,7 @@ export async function lerDadosNoivos(): Promise<DadosNoivos> {
       vistoEm: c.vistoEm?.toISOString() ?? null,
       ultimaVisitaEm: c.ultimaVisitaEm?.toISOString() ?? null,
       visitas: c.visitas,
+      enviadoEm: c.enviadoEm?.toISOString() ?? null,
       pessoas: ps.filter((p) => p.conviteId === c.id).map((p) => ({ id: p.id, nome: p.nome, resposta: p.resposta })),
     })),
     gastos: gs.map((g) => ({

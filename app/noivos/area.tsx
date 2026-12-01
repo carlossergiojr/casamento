@@ -33,6 +33,7 @@ import {
   adicionarConvites,
   exportarCopia,
   importarCopia,
+  marcarEnviado,
   marcarTarefa as marcarNoServidor,
   sair,
   salvarConvite,
@@ -226,6 +227,10 @@ function Resumo({ dados, irPara }: { dados: DadosNoivos; irPara: (a: Aba) => voi
             valor={`${dados.convidados.filter((c) => c.vistoEm).length}/${dados.convidados.length}`}
             rotulo="convites já abriram o site"
           />
+          <Numero
+            valor={`${dados.convidados.filter((c) => c.enviadoEm).length}/${dados.convidados.length}`}
+            rotulo="convites enviados"
+          />
         </div>
         <div className="flex flex-col gap-1 text-[15px] text-primary-deep">
           {lados.map((l) => {
@@ -351,13 +356,35 @@ function rotuloVisita(c: Convidado) {
   return `Abriu o site em ${diaHora(c.vistoEm)}${n > 1 ? ` · ${n} vezes${ultima}` : ""}`;
 }
 
+/** "Enviado em 01/12, 14:05" ou "Ainda não enviado". */
+const rotuloEnvio = (enviadoEm: string | null | undefined) =>
+  enviadoEm ? `Enviado em ${diaHora(enviadoEm)}` : "Ainda não enviado";
+
+type Filtro = Resposta | "todos" | "nao-viu" | "nao-enviado";
+const rotuloFiltro = (f: Filtro) =>
+  f === "todos" ? "Todos" : f === "nao-viu" ? "Não abriram" : f === "nao-enviado" ? "Não enviados" : rotuloResposta[f];
+
 function Convidados({ dados }: { dados: DadosNoivos }) {
   const [busca, setBusca] = useState("");
-  const [filtro, setFiltro] = useState<Resposta | "todos" | "nao-viu">("todos");
+  const [filtro, setFiltro] = useState<Filtro>("todos");
   const [editando, setEditando] = useState<Convidado | null>(null);
+  // O check responde na hora; o servidor confirma em seguida (e a data verdadeira vem no refresh).
+  const [envios, setEnvios] = useState<Record<string, string | null>>({});
+  const enviadoEm = (c: Convidado) => (c.id in envios ? envios[c.id] : (c.enviadoEm ?? null));
+
+  const marcar = async (c: Convidado, enviado: boolean) => {
+    const antes = enviadoEm(c);
+    if (enviado && antes) return; // reenviar mantém a data da primeira vez
+    setEnvios((x) => ({ ...x, [c.id]: enviado ? new Date().toISOString() : null }));
+    if (!(await rodar(marcarEnviado(c.id, enviado)))) setEnvios((x) => ({ ...x, [c.id]: antes }));
+  };
 
   const lista = dados.convidados
-    .filter((c) => filtro === "todos" || (filtro === "nao-viu" ? !c.vistoEm : estadoConvite(c) === filtro))
+    .filter(
+      (c) =>
+        filtro === "todos" ||
+        (filtro === "nao-viu" ? !c.vistoEm : filtro === "nao-enviado" ? !enviadoEm(c) : estadoConvite(c) === filtro),
+    )
     .filter(
       (c) =>
         !busca ||
@@ -406,9 +433,9 @@ function Convidados({ dados }: { dados: DadosNoivos }) {
             className={campo}
           />
           <div className="-mx-5 flex gap-2 overflow-x-auto px-5">
-            {(["todos", "pendente", "vem", "nao-vem", "nao-viu"] as const).map((f) => (
+            {(["todos", "nao-enviado", "pendente", "vem", "nao-vem", "nao-viu"] as const).map((f) => (
               <button key={f} aria-pressed={filtro === f} onClick={() => setFiltro(f)} className={chip(filtro === f)}>
-                {f === "todos" ? "Todos" : f === "nao-viu" ? "Não abriram" : rotuloResposta[f]}
+                {rotuloFiltro(f)}
               </button>
             ))}
           </div>
@@ -443,7 +470,22 @@ function Convidados({ dados }: { dados: DadosNoivos }) {
                   {c.respondidoEm ? ` · respondeu em ${new Date(c.respondidoEm).toLocaleDateString("pt-BR")}` : ""}
                 </span>
                 <span className="text-[12px] text-primary-deep">{rotuloVisita(c)}</span>
+                <span className={cn("text-[12px]", enviadoEm(c) ? "text-gold-text-sm" : "text-primary-deep")}>
+                  {rotuloEnvio(enviadoEm(c))}
+                </span>
               </button>
+              <label className="flex w-14 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 border-l border-surface">
+                <input
+                  type="checkbox"
+                  checked={!!enviadoEm(c)}
+                  onChange={(e) => marcar(c, e.target.checked)}
+                  aria-label={`Convite de ${c.titular || "(sem nome)"} enviado`}
+                  className="size-5 cursor-pointer accent-primary"
+                />
+                <span aria-hidden="true" className="text-[11px] text-primary-deep">
+                  enviado
+                </span>
+              </label>
               {zap && (
                 <a
                   href={zap}
@@ -468,6 +510,8 @@ function Convidados({ dados }: { dados: DadosNoivos }) {
             <FormConvidado
               inicial={editando}
               novo={!dados.convidados.some((x) => x.id === editando.id)}
+              enviadoEm={enviadoEm(editando)}
+              onEnviado={() => marcar(editando, true)}
               onGravar={gravar}
               onApagar={remover}
             />
@@ -492,11 +536,16 @@ function Campo({ id, rotulo, children }: { id: string; rotulo: string; children:
 function FormConvidado({
   inicial,
   novo,
+  enviadoEm,
+  onEnviado,
   onGravar,
   onApagar,
 }: {
   inicial: Convidado;
   novo: boolean;
+  enviadoEm: string | null;
+  /** Tocou "Enviar convite" ou "Copiar link": o convite conta como enviado (só os já salvos). */
+  onEnviado: () => void;
   onGravar: (c: Convidado) => Promise<void>;
   onApagar: (id: string) => Promise<void>;
 }) {
@@ -577,14 +626,29 @@ function FormConvidado({
       </Campo>
       {link && (
         <>
-          <EnviarConvite titular={c.titular.trim() || pessoas[0]?.nome || ""} telefone={c.telefone} link={link} />
+          <EnviarConvite
+            titular={c.titular.trim() || pessoas[0]?.nome || ""}
+            telefone={c.telefone}
+            link={link}
+            onEnviar={() => !novo && onEnviado()}
+          />
           <button
             type="button"
             className={botaoSecundario}
-            onClick={() => navigator.clipboard.writeText(link).then(() => toast.success("Link copiado."))}
+            onClick={() =>
+              navigator.clipboard.writeText(link).then(() => {
+                toast.success("Link copiado.");
+                if (!novo) onEnviado();
+              })
+            }
           >
             Copiar link de confirmação
           </button>
+          {!novo && (
+            <p className={cn("-mt-2 text-center text-[13px]", enviadoEm ? "text-gold-text-sm" : "text-primary-deep")}>
+              {rotuloEnvio(enviadoEm)}
+            </p>
+          )}
         </>
       )}
       <Campo id="telefone" rotulo="WhatsApp">
@@ -1257,7 +1321,7 @@ function DadosAntigos({ dados }: { dados: DadosNoivos }) {
  * área de transferência, porque o WhatsApp do iPhone às vezes descarta a legenda junto de foto.
  * Sem compartilhar arquivo (computador), abre o WhatsApp com a mensagem: o link vira prévia.
  */
-function EnviarConvite({ titular, telefone, link }: { titular: string; telefone: string; link: string }) {
+function EnviarConvite({ titular, telefone, link, onEnviar }: { titular: string; telefone: string; link: string; onEnviar: () => void }) {
   const [arte, setArte] = useState<File | null>(null);
   const texto = conviteDigital.mensagem(titular, link);
 
@@ -1276,6 +1340,7 @@ function EnviarConvite({ titular, telefone, link }: { titular: string; telefone:
     };
   }, []);
 
+  // Marca como enviado depois de abrir o compartilhar/WhatsApp, para não gastar o gesto do toque.
   const enviar = () => {
     if (arte) {
       navigator.clipboard?.writeText(texto).catch(() => {});
@@ -1283,10 +1348,11 @@ function EnviarConvite({ titular, telefone, link }: { titular: string; telefone:
         if (e instanceof DOMException && e.name === "AbortError") return;
         toast.error("Não deu para compartilhar. A mensagem está copiada.");
       });
-      return;
+    } else {
+      const zap = linkWhatsApp(telefone) ?? "https://wa.me/";
+      window.open(`${zap}?text=${encodeURIComponent(texto)}`, "_blank", "noreferrer");
     }
-    const zap = linkWhatsApp(telefone) ?? "https://wa.me/";
-    window.open(`${zap}?text=${encodeURIComponent(texto)}`, "_blank", "noreferrer");
+    onEnviar();
   };
 
   return (

@@ -1,0 +1,1 @@
+ALTER TABLE "convites" ADD COLUMN "enviado_em" timestamp with time zone;

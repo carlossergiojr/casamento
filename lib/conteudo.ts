@@ -382,8 +382,7 @@ export const presentes: Presente[] = [
     ["almoco-de-domingo", "Convite para o almoço de domingo", 200, "almoco-de-domingo.jpg"],
     ["vale-churrasco", "Vale churrasco dos noivos", 300, "vale-churrasco.jpg"],
     ["gasolina-da-viagem", "Gasolina da primeira viagem a dois", 150, "gasolina-da-viagem.jpg"],
-    // Fora da lista desde 01/12/2026 (decisão dos noivos); para voltar, ponha um preço no lugar do null.
-    ["quarto-de-visita", "Reserva de um fim de semana no quarto de visita", null, "quarto-de-visita.jpg"],
+    ["quarto-de-visita", "Reserva de um fim de semana no quarto de visita", 300, "quarto-de-visita.jpg"],
     ["primeiro-boleto", "Primeiro boleto a dois", 300, "primeiro-boleto.jpg"],
     ["ceia-de-natal", "Vale ceia de Natal na casa nova", 300, "ceia-de-natal.jpg"],
   ]),
