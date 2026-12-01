@@ -54,6 +54,8 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
   ("Recebi" ou "Não caiu"); "Prefiro pagar com cartão" desfaz o Pix gerado.
 - 30/11/2026 — Música da abertura começa no violino: cortados os ~11,6 s iniciais só de piano
   (`public/musica/iris.mp3`, agora com 52 s, entrada suave de 0,15 s, sem a capa embutida).
+- 01/12/2026 — Mensagem do "Enviar convite" trocada pelo texto dos noivos ("Com muito carinho,
+  convidamos você…", prazo e link), sem o "Olá, titular" e sem a assinatura (`conviteDigital`).
 - 01/12/2026 — Convite enviado: em `/noivos` → Convidados, cada convite tem um check "enviado"
   (marca e desmarca à mão) e fica marcado sozinho ao tocar "Enviar convite" ou "Copiar link"; mostra
   "Enviado em…" (a data da primeira vez), filtro "Não enviados" e "x/y convites enviados" no resumo

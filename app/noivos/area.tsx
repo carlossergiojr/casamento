@@ -627,7 +627,6 @@ function FormConvidado({
       {link && (
         <>
           <EnviarConvite
-            titular={c.titular.trim() || pessoas[0]?.nome || ""}
             telefone={c.telefone}
             link={link}
             onEnviar={() => !novo && onEnviado()}
@@ -1321,9 +1320,9 @@ function DadosAntigos({ dados }: { dados: DadosNoivos }) {
  * área de transferência, porque o WhatsApp do iPhone às vezes descarta a legenda junto de foto.
  * Sem compartilhar arquivo (computador), abre o WhatsApp com a mensagem: o link vira prévia.
  */
-function EnviarConvite({ titular, telefone, link, onEnviar }: { titular: string; telefone: string; link: string; onEnviar: () => void }) {
+function EnviarConvite({ telefone, link, onEnviar }: { telefone: string; link: string; onEnviar: () => void }) {
   const [arte, setArte] = useState<File | null>(null);
-  const texto = conviteDigital.mensagem(titular, link);
+  const texto = conviteDigital.mensagem(link);
 
   // A arte é baixada antes do toque: no Safari, um fetch entre o toque e o share() perde o gesto.
   useEffect(() => {

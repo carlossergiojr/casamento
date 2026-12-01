@@ -46,10 +46,11 @@ export const casamento = {
  */
 export const conviteDigital = {
   imagem: publico("/fotos/convite.jpg"),
-  mensagem: (titular: string, link: string) =>
-    `Olá, ${titular}! Com muita alegria, convidamos vocês para o nosso casamento. 💙\n\n` +
-    `Confirme sua presença até ${casamento.prazoRsvp} e veja todos os detalhes aqui:\n${link}\n\n` +
-    `${casamento.casalCurto} · ${casamento.hashtag}`,
+  /** Texto dos noivos (01/12/2026); a arte do convite vai junto, como foto. */
+  mensagem: (link: string) =>
+    `Com muito carinho, convidamos você para celebrar esse momento tão especial ao nosso lado.\n\n` +
+    `Sua presença é muito importante pra nós!\n\n` +
+    `Pedimos, por gentileza, que confirme sua presença até o dia ${casamento.prazoRsvp} e veja todos os detalhes aqui:\n${link}`,
 };
 
 /** Música que começa ao abrir a cortina (components/cortina.tsx); toca em loop. */
