@@ -374,17 +374,17 @@ export const presentes: Presente[] = [
   ...categoria("Mimos e vales", [
     ["primeiro-almoco", "Primeiro almoço da casa", 150, "primeiro-almoco.jpg"],
     ["so-vim-pela-comida", "Só vim pela comida", 120, "so-vim-pela-comida.jpg"],
-    ["tapete-da-porta", "Tapete da porta: limpou o pezinho?", 100, "tapete-da-porta.jpg"],
+    ["tapete-da-porta", "Tapete da porta: limpou o pezinho?", 150, "tapete-da-porta.jpg"],
     ["cuscuz-do-mes", "Cuscuz de todo dia por um mês", 100, "cuscuz-do-mes.jpg"],
     ["noite-de-jogos", "Vale noite de jogos", 150, "noite-de-jogos.jpg"],
     ["bolo-da-noiva", "Vale bolo feito pela noiva", 200, "bolo-da-noiva.jpg"],
     ["pizza-da-mudanca", "Pizza do dia da mudança", 100, "pizza-da-mudanca.jpg"],
     ["almoco-de-domingo", "Convite para o almoço de domingo", 200, "almoco-de-domingo.jpg"],
-    ["vale-churrasco", "Vale churrasco dos noivos", 300, "vale-churrasco.jpg"],
+    ["vale-churrasco", "Vale churrasco dos noivos", 250, "vale-churrasco.jpg"],
     ["gasolina-da-viagem", "Gasolina da primeira viagem a dois", 150, "gasolina-da-viagem.jpg"],
     ["quarto-de-visita", "Reserva de um fim de semana no quarto de visita", 300, "quarto-de-visita.jpg"],
-    ["primeiro-boleto", "Primeiro boleto a dois", 300, "primeiro-boleto.jpg"],
-    ["ceia-de-natal", "Vale ceia de Natal na casa nova", 300, "ceia-de-natal.jpg"],
+    ["primeiro-boleto", "Primeiro boleto a dois", 250, "primeiro-boleto.jpg"],
+    ["ceia-de-natal", "Vale ceia de Natal na casa nova", 250, "ceia-de-natal.jpg"],
   ]),
 ];
 
