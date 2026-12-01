@@ -311,12 +311,11 @@ const categoria = (nome: CategoriaPresente, itens: Item[]): Presente[] =>
 export const presentes: Presente[] = [
   ...categoria("Cozinha", [
     ["panos-de-prato", "Kit de panos de prato (12)", 130, "panos-de-prato.webp"],
-    // TODO foto: Tramontina Softta 7 peças cinza (o link do Mercado Livre bloqueia download); sem foto, entra a estampa.
-    ["utensilios-silicone", "Kit de utensílios de silicone Tramontina Softta (7 peças)", 110],
+    ["utensilios-silicone", "Kit de utensílios de silicone Tramontina Softta (7 peças)", 110, "utensilios-silicone.webp"],
     ["formas-de-bolo", "Jogo de formas antiaderentes Tramontina (3 peças)", 130, "formas-de-bolo.webp"],
     ["cuscuzeira", "Cuscuzeira", 140, "cuscuzeira.webp"],
     ["garrafa-termica", "Garrafa térmica de café (1 L)", 150, "garrafa-termica.webp"],
-    ["kit-temperos", "Porta-temperos giratório", 100, "kit-temperos.webp"], // TODO foto: giratório preto, potes de vidro e tampas pretas (imagem dos noivos)
+    ["kit-temperos", "Porta-temperos giratório", 100, "kit-temperos.webp"],
     ["tigelas-de-vidro", "Jogo de tigelas de vidro (6)", 100, "tigelas-de-vidro.webp"],
     ["assadeiras", "Jogo de assadeiras Marinex (3)", 150, "assadeiras.webp"],
     ["frigideira", "Jogo de frigideiras antiaderentes (3)", 150, "frigideira.webp"],
@@ -349,13 +348,16 @@ export const presentes: Presente[] = [
     ["alexa", "Alexa com tela (Echo Show 5)", 500, "alexa.jpg"],
   ]),
   ...categoria("Mesa", [
-    ["copos", "Jogo de copos de vidro (12)", 100, "copos.webp"], // TODO foto: 12 copos de vidro transparente arredondados (imagem dos noivos)
+    ["copos", "Jogo de copos de vidro (12)", 100, "copos.webp"],
     ["xicaras", "Jogo de xícaras de café (6)", 130, "xicaras.webp"],
     ["tacas-de-vinho", "Jogo de taças de vinho (6)", 150, "tacas-de-vinho.webp"],
     ["faqueiro", "Faqueiro Tramontina Laguna com facas de churrasco (42 peças)", 170, "faqueiro.webp"],
     ["aparelho-de-jantar", "Aparelho de jantar Porto Brasil Orgânico Petroleum (30 peças)", 530, "aparelho-de-jantar.webp"],
-    // TODO preço e foto: o link do Mercado Livre não abre daqui; sem preço, fica fora da lista.
-    ["sobremesa-lyor", "Conjunto de sobremesa Lyor em vidro cristal (5 peças)", null],
+    ["sobremesa-lyor", "Conjunto de sobremesa Lyor em vidro cristal (5 peças)", 100, "sobremesa-lyor.webp"],
+    // Incluídos em 01/12/2026: preço do anúncio arredondado para cima até a dezena (mínimo R$ 100).
+    ["jogo-americano", "Jogo americano com guardanapos (8 peças)", 100, "jogo-americano.webp"],
+    ["boleira", "Prato para bolo com pé e tampa de vidro", 110, "boleira.webp"],
+    ["kit-mesa-posta", "Kit mesa posta Lyor em cristal (5 peças)", 130, "kit-mesa-posta.webp"],
   ]),
   ...categoria("Quarto e banho", [
     ["jogo-de-cama-200", "Jogo de cama king 200 fios estampado", 430, "jogo-de-cama-200.webp"],
