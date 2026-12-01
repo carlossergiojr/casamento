@@ -360,9 +360,17 @@ function rotuloVisita(c: Convidado) {
 const rotuloEnvio = (enviadoEm: string | null | undefined) =>
   enviadoEm ? `Enviado em ${diaHora(enviadoEm)}` : "Ainda não enviado";
 
-type Filtro = Resposta | "todos" | "nao-viu" | "nao-enviado";
+type Filtro = Resposta | "todos" | "viu" | "nao-viu" | "nao-enviado";
 const rotuloFiltro = (f: Filtro) =>
-  f === "todos" ? "Todos" : f === "nao-viu" ? "Não abriram" : f === "nao-enviado" ? "Não enviados" : rotuloResposta[f];
+  f === "todos"
+    ? "Todos"
+    : f === "viu"
+      ? "Abriram"
+      : f === "nao-viu"
+        ? "Não abriram"
+        : f === "nao-enviado"
+          ? "Não enviados"
+          : rotuloResposta[f];
 
 function Convidados({ dados }: { dados: DadosNoivos }) {
   const [busca, setBusca] = useState("");
@@ -383,7 +391,13 @@ function Convidados({ dados }: { dados: DadosNoivos }) {
     .filter(
       (c) =>
         filtro === "todos" ||
-        (filtro === "nao-viu" ? !c.vistoEm : filtro === "nao-enviado" ? !enviadoEm(c) : estadoConvite(c) === filtro),
+        (filtro === "viu"
+          ? !!c.vistoEm
+          : filtro === "nao-viu"
+            ? !c.vistoEm
+            : filtro === "nao-enviado"
+              ? !enviadoEm(c)
+              : estadoConvite(c) === filtro),
     )
     .filter(
       (c) =>
@@ -433,7 +447,7 @@ function Convidados({ dados }: { dados: DadosNoivos }) {
             className={campo}
           />
           <div className="-mx-5 flex gap-2 overflow-x-auto px-5">
-            {(["todos", "nao-enviado", "pendente", "vem", "nao-vem", "nao-viu"] as const).map((f) => (
+            {(["todos", "nao-enviado", "pendente", "vem", "nao-vem", "viu", "nao-viu"] as const).map((f) => (
               <button key={f} aria-pressed={filtro === f} onClick={() => setFiltro(f)} className={chip(filtro === f)}>
                 {rotuloFiltro(f)}
               </button>
