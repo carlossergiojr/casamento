@@ -60,7 +60,8 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
   (coluna `enviado_em`, migration `0003_enviado`).
 - 01/12/2026 — Mimos e vales mais baratos (mediana de R$ 300 para R$ 150): só vim pela
   comida R$ 120; tapete, pizza, cuscuz, almoço, gasolina e noite de jogos R$ 150; bolo da noiva
-  e almoço de domingo R$ 200; churrasco, boleto e ceia R$ 250; quarto de visita R$ 300.
+  e almoço de domingo R$ 200; churrasco, boleto e ceia R$ 250. Saiu o
+  "Fim de semana no quarto de visita" (vale que alguém poderia cobrar de verdade).
 - 01/12/2026 — Fotos dos noivos nos copos, porta-temperos, kit Softta e sobremesa Lyor (R$ 100, já na lista); entraram
   jogo americano com guardanapos (R$ 100), prato para bolo com tampa (R$ 110) e kit mesa posta
   Lyor (R$ 130).
