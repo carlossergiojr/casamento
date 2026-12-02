@@ -65,7 +65,7 @@ export function FormPresente({ id, livre, cotas }: { id: string; livre?: Livre; 
     });
   }
 
-  if (pixGerado) return <PainelPix pix={pixGerado} />;
+  if (pixGerado) return <PainelPix pix={pixGerado} voltar={() => setPixGerado(null)} />;
 
   return (
     <form onSubmit={continuar} className="flex flex-1 flex-col gap-5">

@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, gt, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
@@ -133,7 +133,7 @@ export async function iniciarPix(entrada: unknown): Promise<ResultadoPix> {
       .returning({ id: pagamentos.id });
     // Sem revalidatePath aqui: numa Server Action ele refaz na hora a página aberta, e esta já
     // conta o presente como dado, então virava 404 no lugar do código. Quem atualiza a lista é
-    // a rota /api/presentes/atualizar, chamada pela tela logo depois; só os noivos desfazem.
+    // a rota /api/presentes/atualizar, chamada pela tela logo depois.
     const txid = codigoPix(linha.id);
     return { ok: true, ref: linha.id, codigo: gerarPix(centavos, txid), txid, centavos };
   } catch (e) {
@@ -170,5 +170,33 @@ export async function informarPix(ref: unknown): Promise<ResultadoPagamento> {
   } catch (e) {
     console.error("informar pix:", e);
     return { ok: false, erro: "Não deu para registrar agora. Tente de novo." };
+  }
+}
+
+/**
+ * "Desisti, não vou pagar" na tela do Pix: o presente volta para a lista. Só na primeira hora e
+ * só se os noivos ainda não conferiram. A linha vira "desistiu" e não some: segue no painel dos
+ * noivos, que tocam "Recebi" se o Pix cair mesmo assim.
+ */
+export async function desistirPix(ref: unknown): Promise<{ ok: boolean }> {
+  const id = z.uuid().safeParse(ref);
+  if (!id.success) return { ok: false };
+  try {
+    const [linha] = await db
+      .update(pagamentos)
+      .set({ status: "desistiu" })
+      .where(
+        and(
+          eq(pagamentos.id, id.data),
+          inArray(pagamentos.status, ["pix", "pix_informado"]),
+          gt(pagamentos.criadoEm, new Date(Date.now() - 60 * 60 * 1000)),
+        ),
+      )
+      .returning({ id: pagamentos.id });
+    if (linha) revalidatePath("/", "layout");
+    return { ok: !!linha };
+  } catch (e) {
+    console.error("desistir pix:", e);
+    return { ok: false };
   }
 }

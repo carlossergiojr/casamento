@@ -20,8 +20,9 @@ Dois botões no detalhe do presente: **Pagar com Pix** e **Pagar com cartão**.
 O site não tem como saber se o Pix caiu. Por isso o presente vira "Presenteado" assim que o
 código aparece na tela (30/11/2026: antes era só no **Já paguei**, e convidado que pagou sem
 tocar nele deixava o item livre; 02/12/2026: a lista pública também se atualiza nessa hora, pela
-rota `/api/presentes/atualizar`). O "Já paguei" só leva ao obrigado. O convidado não desfaz o Pix
-gerado (saiu o "Prefiro pagar com cartão"): só os noivos liberam. Decisão dos noivos: evita dois convidados darem o mesmo item. Os
+rota `/api/presentes/atualizar`). O "Já paguei" só leva ao obrigado. "Desisti, não vou pagar"
+(até 1 h depois, com confirmação) devolve o presente à lista, mas a linha vira "desistiu" e segue
+em `/noivos`, onde os noivos tocam "Recebi" se o Pix cair mesmo assim. Decisão dos noivos: evita dois convidados darem o mesmo item. Os
 noivos conferem no extrato e, em `/noivos`, tocam em **Recebi** ou **Não caiu, liberar** (o
 presente volta para a lista).
 
