@@ -28,8 +28,8 @@ export default async function PaginaPresentes() {
         <div className="flex flex-col gap-2.5 px-1">
           <h1 className={tituloInterno}>Lista de presentes</h1>
           <p className="text-[15px] text-primary-deep">
-            Escolha um presente e pague por Pix ou cartão: o valor chega até nós e a gente compra o
-            item. Dá para deixar um recadinho junto.
+            Escolha um presente da lista ou, se preferir, mande um Pix no valor que quiser para a nossa
+            lua de mel. Dá para deixar um recadinho junto.
           </p>
         </div>
         <CotaLivre />
