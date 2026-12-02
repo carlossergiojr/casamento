@@ -403,8 +403,10 @@ export async function conferirPix(pagamentoId: unknown, recebido: unknown): Prom
       )
       .returning({ id: schema.pagamentos.id });
     if (!linha) return { ok: false, erro: "Esse Pix não está mais na lista." };
-    // Liberado: a lista e a página do presente voltam a oferecer o item.
-    if (!v.data.recebido) revalidatePath("/", "layout");
+    // A lista é estática e só se refaz por revalidatePath. "Liberar" devolve o item; "Recebi"
+    // também refaz, porque o Pix gerado não revalida (ver iniciarPix) e o convidado pode ter
+    // pago no app do banco sem tocar "Já paguei": sem isto o item seguia como disponível.
+    revalidatePath("/", "layout");
     return { ok: true };
   });
 }
