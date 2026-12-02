@@ -19,8 +19,9 @@ Dois botões no detalhe do presente: **Pagar com Pix** e **Pagar com cartão**.
 
 O site não tem como saber se o Pix caiu. Por isso o presente vira "Presenteado" assim que o
 código aparece na tela (30/11/2026: antes era só no **Já paguei**, e convidado que pagou sem
-tocar nele deixava o item livre). O "Já paguei" só leva ao obrigado; "Prefiro pagar com cartão"
-desfaz o Pix gerado (até 1 h depois). Decisão dos noivos: evita dois convidados darem o mesmo item. Os
+tocar nele deixava o item livre; 02/12/2026: a lista pública também se atualiza nessa hora, pela
+rota `/api/presentes/atualizar`). O "Já paguei" só leva ao obrigado. O convidado não desfaz o Pix
+gerado (saiu o "Prefiro pagar com cartão"): só os noivos liberam. Decisão dos noivos: evita dois convidados darem o mesmo item. Os
 noivos conferem no extrato e, em `/noivos`, tocam em **Recebi** ou **Não caiu, liberar** (o
 presente volta para a lista).
 
@@ -30,7 +31,7 @@ presente volta para a lista).
   (mesma função `prepararPedido`: lista no servidor, cota livre, limite por IP, presente ainda
   livre), grava a linha com status `pix` (não conta como presente) e devolve o código.
 - **FR-002**: a tela do Pix mostra valor, para quem vai (titular), botão "Copiar código Pix",
-  o código em texto e o QR (para quem abriu no computador), "Já paguei" e "Prefiro pagar com cartão".
+  o código em texto e o QR (para quem abriu no computador), e "Já paguei".
 - **FR-003**: `informarPix(ref)` passa `pix` → `pix_informado` (com `pago_em`), revalida o site e
   leva à tela de obrigado de sempre. Toque duplo não quebra.
 - **FR-004**: contam como Presenteado: `approved`, `pix_informado` e `pix_recebido`

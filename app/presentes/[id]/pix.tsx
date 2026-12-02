@@ -3,9 +3,9 @@
 import { useMemo, useState, useTransition } from "react";
 import QRCode from "qrcode";
 import { formatarValor, pix } from "@/lib/conteudo";
-import { desistirPix, informarPix, type ResultadoPix } from "../acoes";
+import { informarPix, type ResultadoPix } from "../acoes";
 
-type Props = { pix: Extract<ResultadoPix, { ok: true }>; voltar: () => void };
+type Props = { pix: Extract<ResultadoPix, { ok: true }> };
 
 /** Desenha o QR como um único caminho SVG, na cor do texto (o fundo é o cartão claro). */
 function QrPix({ codigo }: { codigo: string }) {
@@ -31,9 +31,10 @@ function QrPix({ codigo }: { codigo: string }) {
 /**
  * Pix direto para os noivos (specs/009): "copia e cola" (o comum no celular) e o QR (para quem
  * abriu o site no computador). O site não vê o Pix: o presente já foi marcado ao gerar o código,
- * o "Já paguei" só leva ao obrigado, e os noivos conferem no extrato.
+ * o "Já paguei" só leva ao obrigado, e os noivos conferem no extrato. Só eles liberam o
+ * presente ("Não caiu", em /noivos); o convidado não desfaz.
  */
-export function PainelPix({ pix: gerado, voltar }: Props) {
+export function PainelPix({ pix: gerado }: Props) {
   const [copiado, setCopiado] = useState(false);
   const [erro, setErro] = useState("");
   const [indo, comecar] = useTransition();
@@ -55,14 +56,6 @@ export function PainelPix({ pix: gerado, voltar }: Props) {
       const r = await informarPix(gerado.ref).catch(() => ({ ok: false as const, erro: "Sem conexão. Tente de novo." }));
       if (r.ok) window.location.assign(r.url);
       else setErro(r.erro);
-    });
-  }
-
-  function cartao() {
-    setErro("");
-    comecar(async () => {
-      await desistirPix(gerado.ref).catch(() => undefined);
-      voltar();
     });
   }
 
@@ -107,14 +100,6 @@ export function PainelPix({ pix: gerado, voltar }: Props) {
           className="botao w-full bg-primary text-card hover:bg-primary-deep disabled:opacity-70"
         >
           {indo ? "Um instante…" : "Já paguei"}
-        </button>
-        <button
-          type="button"
-          onClick={cartao}
-          disabled={indo}
-          className="flex min-h-11 items-center justify-center text-sm text-primary-deep underline decoration-gold-line underline-offset-4"
-        >
-          Prefiro pagar com cartão
         </button>
       </div>
     </div>
