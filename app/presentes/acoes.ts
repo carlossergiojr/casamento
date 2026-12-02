@@ -131,7 +131,9 @@ export async function iniciarPix(entrada: unknown): Promise<ResultadoPix> {
       .insert(pagamentos)
       .values({ presenteId, nome, recado, valor: centavos, status: "pix_informado", pagoEm: new Date() })
       .returning({ id: pagamentos.id });
-    revalidatePath("/", "layout");
+    // Sem revalidatePath aqui: numa Server Action ele refaz na hora a página aberta, e esta já
+    // conta o presente como dado, então virava 404 no lugar do código. A lista se atualiza no
+    // "Já paguei" (ou no "Prefiro cartão"); até lá, `restante()` já barra um segundo presente.
     const txid = codigoPix(linha.id);
     return { ok: true, ref: linha.id, codigo: gerarPix(centavos, txid), txid, centavos };
   } catch (e) {

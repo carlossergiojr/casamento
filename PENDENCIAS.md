@@ -47,6 +47,8 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 02/12/2026 — Pix voltou a aparecer: ao gerar o código, a página do presente virava "não
+  encontrada" (o `revalidatePath` da ação refazia a tela, que já via o presente como dado).
 - 02/12/2026 — Pix mais visível nos presentes: a cota livre virou "Pix ou cota lua de mel" e o topo
   da lista cita o Pix para a lua de mel.
 - 30/11/2026 — Página inicial sempre com 6 presentes: o destaque que é dado (os copos foram)
