@@ -427,7 +427,7 @@ export const formatarValor = (centavos: number) =>
 export const presenteLivre = {
   id: "livre",
   nome: "Pix ou cota lua de mel",
-  texto: "Sua presença já é o nosso maior presente. Se quiser ir além, esse valor vai para a nossa lua de mel, e a gente promete brindar a você por lá.",
+  texto: "Prefere não escolher um objeto? Mande o valor que quiser para a nossa lua de mel.",
   /** Em reais: os botões de valor rápido. */
   sugestoes: [250, 500, 750, 1000],
   /** Em reais. */

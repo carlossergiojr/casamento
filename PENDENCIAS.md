@@ -47,8 +47,8 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
-- 02/12/2026 — Pix mais visível nos presentes: a cota livre virou "Pix ou cota lua de mel", com
-  texto carinhoso ("Sua presença já é o nosso maior presente…") e o topo da lista citando o Pix.
+- 02/12/2026 — Pix mais visível nos presentes: a cota livre virou "Pix ou cota lua de mel" e o topo
+  da lista cita o Pix para a lua de mel.
 - 30/11/2026 — Página inicial sempre com 6 presentes: o destaque que é dado (os copos foram)
   dá lugar ao presente livre mais em conta, sem cota (hoje, o kit de panos de prato).
 - 30/11/2026 — Pix conta como presente assim que o código aparece (antes só no "Já paguei", e
