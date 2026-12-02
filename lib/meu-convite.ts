@@ -84,6 +84,18 @@ export function LembrarConvite() {
     const codigo = url.searchParams.get("convite");
     const teste = url.searchParams.get("teste") === "1";
     if (!codigo) {
+      // Entrou pelo endereço comum (digitado, favorito, aba nova copiada da anterior): o convite de
+      // teste dos noivos não vale mais, senão o "Eu vou!" seguia levando ao convidado testado.
+      // Recarregar e voltar mantêm o teste; a navegação dentro do site não carrega a página de novo.
+      const carga = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      if (carga?.type === "navigate" && !new URL(carga.name).searchParams.has("convite")) {
+        try {
+          if (sessionStorage.getItem(CHAVE)) {
+            sessionStorage.removeItem(CHAVE);
+            window.dispatchEvent(new Event(EVENTO));
+          }
+        } catch {}
+      }
       const lembrado = ler();
       if (lembrado) marcarVisita(lembrado);
       return;
