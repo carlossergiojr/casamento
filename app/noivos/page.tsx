@@ -9,6 +9,9 @@ import { Entrar } from "./entrar";
 export const metadata: Metadata = {
   title: "Área dos noivos · V & C",
   robots: { index: false, follow: false },
+  // Instalável como app (Android: "Instalar app"; iPhone: Compartilhar → "Adicionar à Tela de Início").
+  manifest: "/noivos/app.webmanifest",
+  appleWebApp: { capable: true, title: "Noivos", statusBarStyle: "default" },
 };
 
 /** Sem sessão, só a senha: nenhum dado dos noivos sai do servidor (specs/006 SC-004). */

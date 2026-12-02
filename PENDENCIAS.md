@@ -47,6 +47,9 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 02/12/2026 — `/noivos` instalável como app: ícone "Noivos" na tela inicial abre direto na área
+  dos noivos, em tela cheia (Android: menu ⋮ → "Instalar app"; iPhone: Safari → Compartilhar →
+  "Adicionar à Tela de Início"). Só essa página tem o manifesto; o resto do site não oferece instalar.
 - 02/12/2026 — Pix voltou a aparecer: ao gerar o código, a página do presente virava "não
   encontrada" (o `revalidatePath` da ação refazia a tela, que já via o presente como dado).
 - 02/12/2026 — Pix mais visível nos presentes: a cota livre virou "Pix ou cota lua de mel" e o topo
