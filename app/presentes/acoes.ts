@@ -132,8 +132,8 @@ export async function iniciarPix(entrada: unknown): Promise<ResultadoPix> {
       .values({ presenteId, nome, recado, valor: centavos, status: "pix_informado", pagoEm: new Date() })
       .returning({ id: pagamentos.id });
     // Sem revalidatePath aqui: numa Server Action ele refaz na hora a página aberta, e esta já
-    // conta o presente como dado, então virava 404 no lugar do código. A lista se atualiza no
-    // "Já paguei" (ou no "Prefiro cartão"); até lá, `restante()` já barra um segundo presente.
+    // conta o presente como dado, então virava 404 no lugar do código. Quem atualiza a lista é
+    // a rota /api/presentes/atualizar, chamada pela tela logo depois.
     const txid = codigoPix(linha.id);
     return { ok: true, ref: linha.id, codigo: gerarPix(centavos, txid), txid, centavos };
   } catch (e) {
@@ -174,8 +174,9 @@ export async function informarPix(ref: unknown): Promise<ResultadoPagamento> {
 }
 
 /**
- * "Prefiro pagar com cartão" na tela do Pix: desfaz o Pix recém-gerado, para o presente voltar a
- * ficar livre. Só na primeira hora e só se os noivos ainda não conferiram.
+ * "Desisti, não vou pagar" na tela do Pix: o presente volta para a lista. Só na primeira hora e
+ * só se os noivos ainda não conferiram. A linha vira "desistiu" e não some: segue no painel dos
+ * noivos, que tocam "Recebi" se o Pix cair mesmo assim.
  */
 export async function desistirPix(ref: unknown): Promise<{ ok: boolean }> {
   const id = z.uuid().safeParse(ref);
@@ -183,7 +184,7 @@ export async function desistirPix(ref: unknown): Promise<{ ok: boolean }> {
   try {
     const [linha] = await db
       .update(pagamentos)
-      .set({ status: "cancelado" })
+      .set({ status: "desistiu" })
       .where(
         and(
           eq(pagamentos.id, id.data),

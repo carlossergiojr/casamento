@@ -398,7 +398,7 @@ export async function conferirPix(pagamentoId: unknown, recebido: unknown): Prom
       .where(
         and(
           eq(schema.pagamentos.id, v.data.pagamentoId),
-          inArray(schema.pagamentos.status, ["pix_informado", "pix_recebido"]),
+          inArray(schema.pagamentos.status, ["pix_informado", "pix_recebido", "desistiu"]),
         ),
       )
       .returning({ id: schema.pagamentos.id });

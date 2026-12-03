@@ -53,7 +53,7 @@ export async function lerRecebidos(): Promise<Recebido[]> {
   const linhas = await db
     .select()
     .from(pagamentos)
-    .where(inArray(pagamentos.status, STATUS_PAGOS))
+    .where(inArray(pagamentos.status, [...STATUS_PAGOS, "desistiu"]))
     .orderBy(desc(pagamentos.pagoEm));
   return linhas.map((l) => ({
     id: l.id,
@@ -63,7 +63,8 @@ export async function lerRecebidos(): Promise<Recebido[]> {
     valor: l.valor,
     pagoEm: (l.pagoEm ?? l.atualizadoEm).toISOString(),
     forma: l.status === "approved" ? "cartao" : "pix",
-    conferir: l.status === "pix_informado",
+    conferir: l.status === "pix_informado" || l.status === "desistiu",
+    desistiu: l.status === "desistiu",
     codigo: l.status === "approved" ? "" : codigoPix(l.id),
   }));
 }

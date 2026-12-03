@@ -31,7 +31,8 @@ function QrPix({ codigo }: { codigo: string }) {
 /**
  * Pix direto para os noivos (specs/009): "copia e cola" (o comum no celular) e o QR (para quem
  * abriu o site no computador). O site não vê o Pix: o presente já foi marcado ao gerar o código,
- * o "Já paguei" só leva ao obrigado, e os noivos conferem no extrato.
+ * o "Já paguei" só leva ao obrigado, e os noivos conferem no extrato. "Desisti" devolve o
+ * presente à lista (na primeira hora), mas o registro segue no painel dos noivos.
  */
 export function PainelPix({ pix: gerado, voltar }: Props) {
   const [copiado, setCopiado] = useState(false);
@@ -58,11 +59,13 @@ export function PainelPix({ pix: gerado, voltar }: Props) {
     });
   }
 
-  function cartao() {
+  function desistir() {
+    if (!window.confirm("Desistir deste Pix? O presente volta para a lista. Se você já pagou, toque em Cancelar e depois em \"Já paguei\".")) return;
     setErro("");
     comecar(async () => {
-      await desistirPix(gerado.ref).catch(() => undefined);
-      voltar();
+      const r = await desistirPix(gerado.ref).catch(() => ({ ok: false }));
+      if (r.ok) voltar();
+      else setErro("Não deu para desistir por aqui. Fale com os noivos.");
     });
   }
 
@@ -110,11 +113,11 @@ export function PainelPix({ pix: gerado, voltar }: Props) {
         </button>
         <button
           type="button"
-          onClick={cartao}
+          onClick={desistir}
           disabled={indo}
           className="flex min-h-11 items-center justify-center text-sm text-primary-deep underline decoration-gold-line underline-offset-4"
         >
-          Prefiro pagar com cartão
+          Desisti, não vou pagar
         </button>
       </div>
     </div>

@@ -284,11 +284,16 @@ function Resumo({ dados, irPara }: { dados: DadosNoivos; irPara: (a: Aba) => voi
  */
 function Presentes({ recebidos }: { recebidos: Recebido[] }) {
   const [conferindo, setConferindo] = useState<string | null>(null);
-  const total = recebidos.reduce((s, r) => s + r.valor, 0);
-  const aConferir = recebidos.filter((r) => r.conferir).length;
+  // "Desistiu" fica na lista (o Pix pode ter caído), mas não entra na conta.
+  const pagos = recebidos.filter((r) => !r.desistiu);
+  const total = pagos.reduce((s, r) => s + r.valor, 0);
+  const aConferir = pagos.filter((r) => r.conferir).length;
 
   async function conferir(r: Recebido, recebido: boolean) {
-    if (!recebido && !window.confirm(`Liberar "${r.presente}"? O Pix de ${r.nome} sai da lista e o presente volta a ficar disponível.`)) return;
+    const pergunta = r.desistiu
+      ? `Tirar o Pix desistido de ${r.nome} do painel?`
+      : `Liberar "${r.presente}"? O Pix de ${r.nome} sai da lista e o presente volta a ficar disponível.`;
+    if (!recebido && !window.confirm(pergunta)) return;
     setConferindo(r.id);
     if (await rodar(conferirPix(r.id, recebido))) toast.success(recebido ? "Pix conferido." : "Presente liberado.");
     setConferindo(null);
@@ -298,7 +303,7 @@ function Presentes({ recebidos }: { recebidos: Recebido[] }) {
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-2.5">
         <Numero valor={formatarValor(total)} rotulo="arrecadado" destaque />
-        <Numero valor={recebidos.length} rotulo={recebidos.length === 1 ? "presente" : "presentes"} />
+        <Numero valor={pagos.length} rotulo={pagos.length === 1 ? "presente" : "presentes"} />
       </div>
       {aConferir > 0 && (
         <p className="rounded-[3px] bg-surface px-3.5 py-3 text-[14px] text-primary-deep">
@@ -323,6 +328,11 @@ function Presentes({ recebidos }: { recebidos: Recebido[] }) {
               {r.forma === "cartao" ? "cartão" : `Pix ${r.codigo}`}
               {r.forma === "pix" && !r.conferir && <span className="text-gold-text-sm"> · conferido ✓</span>}
             </p>
+            {r.desistiu && (
+              <p className="text-[14px] text-primary-deep">
+                Desistiu do Pix e o presente voltou para a lista. Se o dinheiro caiu mesmo assim, toque em Recebi.
+              </p>
+            )}
             {r.recado && <p className="font-serif text-lg whitespace-pre-line text-primary-deep italic">“{r.recado}”</p>}
             {r.conferir && (
               <div className="mt-1 grid grid-cols-2 gap-2">
@@ -330,7 +340,7 @@ function Presentes({ recebidos }: { recebidos: Recebido[] }) {
                   Recebi
                 </button>
                 <button disabled={conferindo === r.id} onClick={() => conferir(r, false)} className={cn(botaoSecundario, "disabled:opacity-70")}>
-                  Não caiu
+                  {r.desistiu ? "Tirar" : "Não caiu"}
                 </button>
               </div>
             )}

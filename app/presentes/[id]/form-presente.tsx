@@ -52,6 +52,8 @@ export function FormPresente({ id, livre, cotas }: { id: string; livre?: Livre; 
       if (escolha === "pix") {
         const r = await iniciarPix(entrada).catch(semConexao);
         if (r.ok) {
+          // O presente já conta como dado: a lista se atualiza agora (ver a rota).
+          fetch("/api/presentes/atualizar/", { method: "POST", body: JSON.stringify({ ref: r.ref }), keepalive: true }).catch(() => undefined);
           setPixGerado(r);
           window.scrollTo({ top: 0 });
         } else setErro(r.erro);
