@@ -47,6 +47,12 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 03/12/2026 — Leitura e diagramação da home: recadinhos do Traje de 15 para 18px na cor do texto
+  (setas e posições refeitas), nomes das cores 14→16px, dicas 13→14px, frases da Programação
+  15→16px; margem lateral de 20px em todas as seções; fio dourado entre Como chegar e Presentes
+  (sobravam ~120px vazios); 4 presentes no celular (6 a partir do tablet); fio da História no meio
+  da margem.
+
 - 02/12/2026 — `/noivos` instalável como app: ícone "Noivos" na tela inicial abre direto na área
   dos noivos, em tela cheia (Android: menu ⋮ → "Instalar app"; iPhone: Safari → Compartilhar →
   "Adicionar à Tela de Início"). Só essa página tem o manifesto; o resto do site não oferece instalar.

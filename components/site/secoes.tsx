@@ -9,7 +9,7 @@ const TITULO = "font-serif text-[40px] leading-[1.1] text-primary italic";
 export async function ListaPresentes() {
   if (!presentesAbertos) {
     return (
-      <section id="presentes" className="flex flex-col gap-6 px-5 py-16">
+      <section id="presentes" className="flex flex-col gap-6 px-5 pt-10 pb-16">
         <Revelar className="flex flex-col items-center gap-2.5 px-2 text-center">
           <h2 className={TITULO}>Lista de presentes</h2>
           <p className="text-[15px] text-primary-deep">{avisoPresentesEmBreve}</p>
@@ -20,7 +20,7 @@ export async function ListaPresentes() {
   }
   const { presenteados } = await lerSituacao();
   return (
-    <section id="presentes" className="flex flex-col gap-6 px-5 py-16">
+    <section id="presentes" className="flex flex-col gap-6 px-5 pt-10 pb-16">
       <Revelar className="flex flex-col items-center gap-2.5 px-2 text-center">
         <h2 className={TITULO}>Lista de presentes</h2>
         <p className="text-[15px] text-primary-deep">

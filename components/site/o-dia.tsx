@@ -82,7 +82,7 @@ export function Programacao() {
                       <span className="font-serif text-[21px] leading-tight font-medium text-marinho">{m.titulo}</span>
                       <span className="font-serif text-[15px] whitespace-nowrap text-primary-deep lining-nums">{m.hora}</span>
                     </span>
-                    <span className="font-serif text-[15px] leading-snug text-primary-deep italic">{m.detalhe}</span>
+                    <span className="font-serif text-base leading-snug text-primary-deep italic">{m.detalhe}</span>
                   </span>
                 </li>
               );
@@ -102,7 +102,7 @@ export function Local() {
   const [rota, setRota] = useState(false);
 
   return (
-    <section id="local" className="flex flex-col gap-5 px-5 pt-14 pb-14">
+    <section id="local" className="flex flex-col gap-5 px-5 pt-14 pb-10">
       <Revelar>
         <h2 className="text-center font-serif text-[40px] leading-[1.1] text-primary italic">Como chegar</h2>
       </Revelar>

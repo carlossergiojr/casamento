@@ -16,7 +16,7 @@ const ICONES: Record<string, LucideIcon> = {
 /** "Guia do convidado", o mesmo do cartão impresso que vai no envelope. */
 export function Guia() {
   return (
-    <section id="guia" className="flex flex-col gap-7 bg-surface px-6 py-16">
+    <section id="guia" className="flex flex-col gap-7 bg-surface px-5 py-16">
       <Revelar>
         <h2 className="text-center font-serif text-[40px] leading-[1.1] text-primary italic">Guia do convidado</h2>
       </Revelar>

@@ -6,7 +6,7 @@ import { useReduzir } from "@/lib/use-reduzir";
 
 /**
  * Fio dourado que desce pela "Nossa história" acompanhando a rolagem e liga os trechos; uma
- * conta dourada marca a ponta. Fica na margem esquerda, atrás do texto. Sem movimento, o fio
+ * conta dourada marca a ponta. Fica no meio da margem esquerda (10px), sem encostar no texto. Sem movimento, o fio
  * já aparece inteiro.
  */
 export function FioHistoria() {
@@ -20,7 +20,7 @@ export function FioHistoria() {
     <div
       ref={trilho}
       aria-hidden="true"
-      className="pointer-events-none absolute top-[150px] bottom-[150px] left-3.5 w-px"
+      className="pointer-events-none absolute top-[150px] bottom-[150px] left-2.5 w-px"
     >
       <div className="absolute inset-0 bg-gold-line/25" />
       <motion.div

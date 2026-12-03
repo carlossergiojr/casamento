@@ -34,12 +34,12 @@ const GIROS = [-6, 4, -3, 7, -5, 3];
 /** Recadinhos: [x, y, alinhamento] da 1ª linha de cada nota, e a setinha (traço + ponta). */
 const NOTAS: { x: number; y: number; fim?: boolean; seta: [string, string] }[][] = [
   [
-    { x: 6, y: 16, seta: ["M44 34 C 30 48 34 70 56 86", "M50 78 L56 86 L46 87"] },
-    { x: 4, y: 232, seta: ["M34 214 C 30 196 38 186 60 182", "M52 178 L60 182 L53 188"] },
+    { x: 6, y: 16, seta: ["M40 44 C 30 56 34 72 56 86", "M50 78 L56 86 L46 87"] },
+    { x: 4, y: 212, seta: ["M30 194 C 30 186 40 182 60 182", "M52 178 L60 182 L53 188"] },
   ],
   [
-    { x: 318, y: 16, fim: true, seta: ["M296 40 C 306 56 296 72 266 78", "M274 72 L266 78 L274 83"] },
-    { x: 318, y: 216, fim: true, seta: ["M300 200 C 304 186 292 170 262 166", "M268 160 L262 166 L269 171"] },
+    { x: 318, y: 16, fim: true, seta: ["M298 46 C 306 60 296 72 266 78", "M274 72 L266 78 L274 83"] },
+    { x: 318, y: 208, fim: true, seta: ["M302 188 C 302 176 290 168 262 166", "M268 160 L262 166 L269 171"] },
   ],
 ];
 
@@ -91,14 +91,14 @@ export function DressCode() {
             <g fill="none" stroke="var(--primary-deep)" strokeWidth={1.1} strokeLinecap="round">
               {NOTAS.flat().map(({ seta }) => seta.map((d) => <path key={d} d={d} />))}
             </g>
-            <g fill="var(--primary-deep)" fontSize={15} fontStyle="italic" className="font-serif">
+            <g fill="var(--foreground)" fontSize={18} fontStyle="italic" className="font-serif">
               {dressCode.trajes.map(({ notas }, i) =>
                 notas.map((linhas, j) => {
                   const { x, y, fim } = NOTAS[i][j];
                   return (
                     <text key={`${i}-${j}`} x={x} y={y} textAnchor={fim ? "end" : "start"}>
                       {linhas.map((l, k) => (
-                        <tspan key={l} x={x} dy={k === 0 ? 0 : 15}>
+                        <tspan key={l} x={x} dy={k === 0 ? 0 : 18}>
                           {l}
                         </tspan>
                       ))}
@@ -112,7 +112,7 @@ export function DressCode() {
                 <text key={desenho} x={104 + i * 120} y={264}>
                   {legenda}
                   {detalhe && (
-                    <tspan fontSize={15} fill="var(--primary-deep)">
+                    <tspan fontSize={16} fill="var(--primary-deep)">
                       {" "}
                       {detalhe}
                     </tspan>
@@ -140,7 +140,7 @@ export function DressCode() {
                     const i = indice++;
                     const giro = GIROS[i % GIROS.length];
                     return (
-                      <li key={nome} className="flex w-[50px] flex-col items-center gap-0.5">
+                      <li key={nome} className="flex w-[58px] flex-col items-center gap-0.5">
                         <svg viewBox="-8 -12 56 54" aria-hidden="true" className="w-[52px] overflow-visible">
                           {/* O retalho balança pendurado no alfinete (perto do topo). */}
                           <motion.g
@@ -159,7 +159,7 @@ export function DressCode() {
                           <path d="M20 -6 L 22 6" stroke="var(--primary-deep)" strokeWidth={1} strokeLinecap="round" />
                           <circle cx="19.7" cy="-7" r="3" fill="var(--gold-line)" stroke="var(--gold-text-sm)" strokeWidth={0.7} />
                         </svg>
-                        <span className="text-center font-serif text-sm leading-tight text-foreground italic">{nome}</span>
+                        <span className="text-center font-serif text-base leading-tight text-foreground italic">{nome}</span>
                       </li>
                     );
                   })}
@@ -180,7 +180,7 @@ export function DressCode() {
           </p>
           <ul className="mt-1 grid w-full grid-cols-3 gap-2">
             {dressCode.dicas.map(({ icone, texto }) => (
-              <li key={icone} className="flex flex-col items-center gap-1.5 text-[13px] leading-tight text-foreground">
+              <li key={icone} className="flex flex-col items-center gap-1.5 text-sm leading-tight text-foreground">
                 <IconeDica nome={icone} className="size-[34px] text-marinho" />
                 {texto}
               </li>

@@ -41,8 +41,9 @@ export function DestaquesPresentes({ presenteados }: { presenteados: string[] })
   return (
     <Revelar>
       <ul className={GRADE}>
+        {/* Quatro no celular (a página já é longa; o botão abaixo leva à lista toda), seis a partir do tablet. */}
         {destaques.map((p, i) => (
-          <li key={p.id} className="flex">
+          <li key={p.id} className={i < 4 ? "flex" : "hidden md:flex"}>
             <EtiquetaPresente presente={p} indice={i} />
           </li>
         ))}

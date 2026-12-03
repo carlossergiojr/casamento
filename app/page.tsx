@@ -29,6 +29,8 @@ export default function Inicio() {
           <Programacao />
           <DressCode />
           <Local />
+          {/* Fio dourado: Como chegar e Presentes têm o mesmo fundo creme, sem ele as duas se emendam. */}
+          <div aria-hidden="true" className="mx-auto h-px w-24 bg-gold-line" />
           <ListaPresentes />
           <Historia />
           <Galeria />
