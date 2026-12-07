@@ -322,11 +322,11 @@ export const presentes: Presente[] = [
     ["assadeiras", "Jogo de assadeiras Marinex (3)", 150, "assadeiras.webp"],
     ["frigideira", "Jogo de frigideiras antiaderentes (3)", 150, "frigideira.webp"],
     ["escorredor", "Escorredor de louça inox", 220, "escorredor.webp"],
-    ["tabua-de-corte", "Kit de tábuas de corte (2)", 180, "tabua-de-corte.webp"],
+    ["tabua-de-corte", "Kit de tábuas de corte (2)", 200, "tabua-de-corte.webp"],
     ["lixeira-cozinha", "Kit de lixeiras inox com pedal (2)", 150, "lixeira-cozinha.webp"],
     ["potes-de-vidro", "Jogo de potes herméticos de vidro (7)", 150, "potes-de-vidro.webp"],
-    ["organizadores-salada", "Kit organizadores de geladeira e secador de salada (3)", 190, "organizadores-salada.webp"],
-    ["wok", "Wok antiaderente com tampa", 170, "wok.webp"],
+    ["organizadores-salada", "Kit organizadores de geladeira e secador de salada (3)", 200, "organizadores-salada.webp"],
+    ["wok", "Wok antiaderente com tampa", 200, "wok.webp"],
     // TODO preço e foto: modelo novo a definir pelos noivos; sem preço, fica fora da lista.
     ["jogo-de-panelas", "Jogo de panelas antiaderente", null],
   ]),
@@ -338,11 +338,11 @@ export const presentes: Presente[] = [
   ...categoria("Eletroportáteis", [
     ["chaleira", "Chaleira elétrica inox", 150, "chaleira.webp"],
     ["torradeira", "Torradeira", 140, "torradeira.webp"],
-    ["pipoqueira", "Pipoqueira elétrica", 170, "pipoqueira.webp"],
+    ["pipoqueira", "Pipoqueira elétrica", 200, "pipoqueira.webp"],
     ["sanduicheira", "Sanduicheira e grill", 150, "sanduicheira.webp"],
     ["espremedor", "Espremedor de laranja elétrico", 140, "espremedor.webp"],
     ["ferro-de-passar", "Ferro de passar a vapor", 140, "ferro-de-passar.webp"], // TODO foto nova (preço fica)
-    ["liquidificador", "Liquidificador", 180, "liquidificador.webp"], // TODO foto nova a definir (a atual é provisória)
+    ["liquidificador", "Liquidificador", 200, "liquidificador.webp"], // TODO foto nova a definir (a atual é provisória)
     ["processador", "Processador de alimentos", 260, "processador.webp"],
     ["cafeteira", "Cafeteira de cápsulas", 370, "cafeteira.webp"],
     ["air-fryer", "Air fryer oven Electrolux por Rita Lobo 12 L (grafite)", 500, "air-fryer.webp"],
@@ -353,7 +353,7 @@ export const presentes: Presente[] = [
     ["copos", "Jogo de copos de vidro (12)", 100, "copos.webp"],
     ["xicaras", "Jogo de xícaras de café (6)", 130, "xicaras.webp"],
     ["tacas-de-vinho", "Jogo de taças de vinho (6)", 150, "tacas-de-vinho.webp"],
-    ["faqueiro", "Faqueiro Tramontina Laguna com facas de churrasco (42 peças)", 170, "faqueiro.webp"],
+    ["faqueiro", "Faqueiro Tramontina Laguna com facas de churrasco (42 peças)", 200, "faqueiro.webp"],
     ["aparelho-de-jantar", "Aparelho de jantar Porto Brasil Orgânico Petroleum (30 peças)", 530, "aparelho-de-jantar.webp"],
     ["sobremesa-lyor", "Conjunto de sobremesa Lyor em vidro cristal (5 peças)", 100, "sobremesa-lyor.webp"],
     // Incluídos em 01/12/2026: preço do anúncio arredondado para cima até a dezena (mínimo R$ 100).
@@ -363,7 +363,7 @@ export const presentes: Presente[] = [
   ]),
   ...categoria("Quarto e banho", [
     ["jogo-de-cama-200", "Jogo de cama king 200 fios estampado", 430, "jogo-de-cama-200.webp"],
-    ["jogo-de-cama-malha", "Jogo de cama queen de malha", 180], // estimado: falta preço real e foto
+    ["jogo-de-cama-malha", "Jogo de cama queen de malha", 200], // estimado: falta preço real e foto
     ["toalhas-de-banho", "Jogo de toalhas de banho (5 peças)", 300, "toalhas-de-banho.webp"],
     ["jogo-de-cama-300", "Jogo de cama queen 300 fios", 290, "jogo-de-cama-300.webp"],
     ["edredom", "Edredom queen", 230, "edredom.webp"],
