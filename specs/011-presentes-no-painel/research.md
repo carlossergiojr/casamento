@@ -38,7 +38,7 @@
   - `pago = 0`: tudo liberado (valor, cota ligar/mudar/desligar, apagar).
   - Sem cota e `pago > 0`: valor e cota travados; apagar proibido (só tirar da lista).
   - Com cota e `pago > 0`: valor da cota travado, desligar cota proibido; novo total precisa ser múltiplo da cota e ≥ `pago`; apagar proibido.
-  - Apagar também é proibido se houver pagamento "criado" (checkout aberto) ou "desistiu" nas últimas 24 h? → **Não**: para apagar basta não haver nenhuma linha em `pagamentos` com esse id, de qualquer status. Mais simples e cobre o checkout em andamento.
+  - Apagar exige que não haja nenhuma linha em `pagamentos` com esse id, de qualquer status (cobre também o checkout em andamento e o "Desisti").
 - **Rationale**: uma função, chamada pela ação no servidor e pela tela (para mostrar o campo travado com o motivo).
 
 ## R7. Pagamento × presente fora da lista
