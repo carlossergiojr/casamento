@@ -61,7 +61,7 @@ export type Recebido = {
   recado: string;
   valor: number; // centavos
   pagoEm: string; // ISO
-  forma: "cartao" | "pix";
+  forma: "cartao" | "pix" | "fora"; // "fora": pago fora do site, registrado pelos noivos (specs/012)
   conferir: boolean; // Pix informado pelo convidado, ainda não conferido
   desistiu: boolean; // o convidado tocou "Desisti": o presente voltou à lista, mas o Pix pode ter caído
   codigo: string; // no Pix, o identificador que aparece no extrato (ex.: "VC3F9A2B1C")

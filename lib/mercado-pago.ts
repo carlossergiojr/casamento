@@ -15,10 +15,11 @@ const API = "https://api.mercadopago.com";
 /**
  * Status que contam como "Presenteado": cartão aprovado no MP e Pix direto, gerado pelo
  * convidado ("pix_informado", conta desde que o código aparece) ou já conferido pelos noivos
- * ("pix_recebido"). "pix" é de linha antiga; o que os noivos liberam vira "cancelado"; o
- * "Desisti" do convidado vira "desistiu" (não conta, mas segue no painel dos noivos).
+ * ("pix_recebido"), e o pago por fora do site que os noivos registram ("fora", specs/012). "pix"
+ * é de linha antiga; o que os noivos liberam ou desfazem vira "cancelado"; o "Desisti" do
+ * convidado vira "desistiu" (não conta, mas segue no painel dos noivos).
  */
-export const STATUS_PAGOS = ["approved", "pix_informado", "pix_recebido"];
+export const STATUS_PAGOS = ["approved", "pix_informado", "pix_recebido", "fora"];
 
 function token() {
   const t = process.env.MP_ACCESS_TOKEN;

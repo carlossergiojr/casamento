@@ -1,7 +1,7 @@
 /**
  * Regras da lista editável (specs/011), sem banco: usadas pela ação no servidor (que decide) e
  * pela tela de /noivos (que só mostra o campo travado e o motivo). `pago` = centavos dos
- * pagamentos que contam (cartão aprovado, Pix informado ou recebido, `STATUS_PAGOS`).
+ * pagamentos que contam (cartão aprovado, Pix informado ou recebido, pago por fora, `STATUS_PAGOS`).
  */
 import { formatarValor } from "./conteudo";
 

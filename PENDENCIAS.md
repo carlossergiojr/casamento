@@ -48,6 +48,9 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 09/12/2026 — Presente pago por fora do site: em `/noivos` → Presentes → Lista, "Pago por fora do
+  site" registra quem deu (e quantas cotas); o item fica "Presenteado" e volta para a lista se
+  estava fora. Aparece em "Recebidos" com "Desfazer". Vira pagamento com status `fora`.
 - 09/12/2026 — Lista de presentes editável pelo painel (specs/011): em `/noivos` → Presentes → Lista,
   os noivos criam, editam (nome, valor, categoria, foto tirada no celular, cotas), tiram da lista,
   apagam e escolhem os destaques da página inicial. O que já foi pago fica protegido: valor

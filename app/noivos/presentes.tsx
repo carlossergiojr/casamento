@@ -12,10 +12,12 @@ import { conferirPix } from "./acoes";
 import {
   apagarPresente,
   criarPresente,
+  desfazerPorFora,
   enviarFoto,
   moverDestaque,
   mudarDestaque,
   mudarNaLista,
+  registrarPorFora,
   salvarPresente,
   tirarFoto,
 } from "./acoes-presentes";
@@ -351,6 +353,8 @@ function FormPresente({
         {gravando ? "Salvando…" : p ? "Salvar" : "Criar presente"}
       </button>
 
+      {p && p.valor > 0 && !p.presenteado && <PorFora p={p} />}
+
       {p && (
         <div className="flex flex-col gap-2 border-t border-surface pt-4">
           {p.naLista &&
@@ -403,6 +407,75 @@ function FormPresente({
   );
 }
 
+/**
+ * Pago por fora do site (specs/012): alguém deu o presente sem passar pelo site. Os noivos dizem
+ * quem foi (e, nos de cota, quantas cotas) e o item fica "Presenteado".
+ */
+function PorFora({ p }: { p: PresenteNoivos }) {
+  const falta = p.cota ? totalCotas(p) - (p.cotasPagas ?? 0) : 1;
+  const [aberto, setAberto] = useState(false);
+  const [nome, setNome] = useState("");
+  const [cotas, setCotas] = useState(falta);
+  const [gravando, setGravando] = useState(false);
+
+  async function registrar() {
+    if (!nome.trim()) return toast.error("Dê o nome de quem deu o presente.");
+    setGravando(true);
+    if (await rodar(registrarPorFora(p.id, { nome: nome.trim(), cotas: p.cota ? cotas : undefined }))) {
+      toast.success(p.naLista ? "Marcado como presenteado." : "Marcado como presenteado e de volta à lista.");
+      setAberto(false);
+    }
+    setGravando(false);
+  }
+
+  if (!aberto) {
+    return (
+      <button type="button" className={botaoSecundario} onClick={() => setAberto(true)}>
+        Pago por fora do site
+      </button>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-3 rounded-[3px] bg-surface p-3.5">
+      <p className="text-[14px] text-primary-deep">
+        Alguém deu este presente sem passar pelo site? Diga quem foi: ele fica como presenteado e aparece em Recebidos.
+        {!p.naLista && " Ele também volta para a lista."}
+      </p>
+      <Campo id="por-fora-nome" rotulo="Quem deu">
+        <input
+          id="por-fora-nome"
+          className={campo}
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), registrar())}
+          maxLength={120}
+          placeholder="Ex.: Tio João"
+          autoFocus
+        />
+      </Campo>
+      {p.cota && (
+        <Campo id="por-fora-cotas" rotulo="Quantas cotas">
+          <select id="por-fora-cotas" className={campo} value={cotas} onChange={(e) => setCotas(Number(e.target.value))}>
+            {Array.from({ length: falta }, (_, i) => falta - i).map((n) => (
+              <option key={n} value={n}>
+                {nCotas(n)} ({formatarValor(n * p.cota!)}){n === falta ? " · todas as que faltam" : ""}
+              </option>
+            ))}
+          </select>
+        </Campo>
+      )}
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" className={botaoPrimario} disabled={gravando} onClick={registrar}>
+          {gravando ? "Salvando…" : "Marcar"}
+        </button>
+        <button type="button" className={botaoSecundario} disabled={gravando} onClick={() => setAberto(false)}>
+          Cancelar
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /* ───────────── Recebidos ───────────── */
 
 /**
@@ -426,6 +499,13 @@ function Recebidos({ recebidos }: { recebidos: Recebido[] }) {
     setConferindo(null);
   }
 
+  async function desfazer(r: Recebido) {
+    if (!window.confirm(`Desfazer "${r.presente}" pago por fora por ${r.nome}? O presente volta a ficar disponível.`)) return;
+    setConferindo(r.id);
+    if (await rodar(desfazerPorFora(r.id))) toast.success("Desfeito. O presente está disponível de novo.");
+    setConferindo(null);
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-2.5">
@@ -440,7 +520,8 @@ function Recebidos({ recebidos }: { recebidos: Recebido[] }) {
       )}
       {recebidos.length === 0 && (
         <p className="text-[15px] text-primary-deep">
-          Nenhum presente ainda. Quando um convidado pagar por Pix ou cartão, ele aparece aqui com o recadinho.
+          Nenhum presente ainda. Quando um convidado pagar por Pix ou cartão, ele aparece aqui com o recadinho. O que for
+          pago por fora do site, marque no próprio presente da Lista.
         </p>
       )}
       <ul className="flex flex-col gap-2.5">
@@ -452,7 +533,7 @@ function Recebidos({ recebidos }: { recebidos: Recebido[] }) {
             </div>
             <p className="text-[14px] text-primary-deep">
               {r.nome} · {new Date(r.pagoEm).toLocaleDateString("pt-BR")} ·{" "}
-              {r.forma === "cartao" ? "cartão" : `Pix ${r.codigo}`}
+              {r.forma === "cartao" ? "cartão" : r.forma === "fora" ? "por fora do site" : `Pix ${r.codigo}`}
               {r.forma === "pix" && !r.conferir && <span className="text-gold-text-sm"> · conferido ✓</span>}
             </p>
             {r.desistiu && (
@@ -461,6 +542,11 @@ function Recebidos({ recebidos }: { recebidos: Recebido[] }) {
               </p>
             )}
             {r.recado && <p className="font-serif text-lg whitespace-pre-line text-primary-deep italic">“{r.recado}”</p>}
+            {r.forma === "fora" && (
+              <button disabled={conferindo === r.id} onClick={() => desfazer(r)} className="min-h-11 self-start text-sm text-primary-deep disabled:opacity-70">
+                Desfazer
+              </button>
+            )}
             {r.conferir && (
               <div className="mt-1 grid grid-cols-2 gap-2">
                 <button disabled={conferindo === r.id} onClick={() => conferir(r, true)} className={cn(botaoPrimario, "disabled:opacity-70")}>

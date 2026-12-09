@@ -49,7 +49,7 @@ export async function lerDadosNoivos(): Promise<DadosNoivos> {
   };
 }
 
-/** Presentes já pagos (cartão ou Pix), do mais recente ao mais antigo. Só chamar depois de conferir a sessão. */
+/** Presentes já pagos (cartão, Pix ou por fora), do mais recente ao mais antigo. Só chamar depois de conferir a sessão. */
 export async function lerRecebidos(): Promise<Recebido[]> {
   const linhas = await db
     .select()
@@ -64,10 +64,10 @@ export async function lerRecebidos(): Promise<Recebido[]> {
     recado: l.recado,
     valor: l.valor,
     pagoEm: (l.pagoEm ?? l.atualizadoEm).toISOString(),
-    forma: l.status === "approved" ? "cartao" : "pix",
+    forma: l.status === "approved" ? "cartao" : l.status === "fora" ? "fora" : "pix",
     conferir: l.status === "pix_informado" || l.status === "desistiu",
     desistiu: l.status === "desistiu",
-    codigo: l.status === "approved" ? "" : codigoPix(l.id),
+    codigo: l.status === "approved" || l.status === "fora" ? "" : codigoPix(l.id),
   }));
 }
 

@@ -3,11 +3,11 @@
 import { and, eq, isNotNull, max, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { categoriasPresente } from "@/lib/conteudo";
+import { categoriasPresente, nCotas } from "@/lib/conteudo";
 import { db, schema } from "@/lib/db";
 import type { Resultado } from "@/lib/noivos";
-import { conferirValores, gerarId, MAX_DESTAQUES, VALOR_MAXIMO } from "@/lib/presentes-regras";
-import { lerSomas } from "@/lib/presentes-servidor";
+import { conferirValores, gerarId, MAX_COTAS, MAX_DESTAQUES, VALOR_MAXIMO } from "@/lib/presentes-regras";
+import { acharPresente, lerSomas, restante } from "@/lib/presentes-servidor";
 import { comSessao } from "@/lib/sessao-acao";
 
 /**
@@ -173,6 +173,60 @@ export async function apagarPresente(id: unknown): Promise<Resultado> {
     if (pagamento) return { ok: false, erro: "Já tem pagamento: só dá para tirar da lista." };
     const [apagado] = await db.delete(presentes).where(eq(presentes.id, i.data)).returning({ destaque: presentes.destaque });
     if (apagado?.destaque) await fecharBuraco(db, apagado.destaque);
+    refazerSite();
+    return { ok: true };
+  });
+}
+
+const PorFora = z.object({
+  nome: z.string().trim().min(1, "Dê o nome de quem deu o presente.").max(120),
+  cotas: z.number().int().min(1).max(MAX_COTAS).optional(),
+});
+
+/**
+ * Pago por fora do site (specs/012): os noivos dizem quem deu e, nos itens com cota, quantas. Vira
+ * uma linha de `pagamentos` com status "fora", que conta em `STATUS_PAGOS`: o item fica
+ * "Presenteado" como qualquer outro e aparece em "Recebidos". Se estava fora da lista, volta.
+ */
+export async function registrarPorFora(id: unknown, entrada: unknown): Promise<Resultado> {
+  return comSessao(async () => {
+    const i = Id.safeParse(id);
+    const d = PorFora.safeParse(entrada);
+    if (!i.success) return NAO_ACHOU;
+    if (!d.success) return { ok: false, erro: erroZod(d.error) };
+    const p = await acharPresente(i.data);
+    if (!p) return NAO_ACHOU;
+    if (p.valor <= 0) return { ok: false, erro: "Ponha um preço antes." };
+    const falta = await restante(p);
+    if (!falta) return { ok: false, erro: "Esse presente já está todo pago." };
+    const cotas = p.cota ? (d.data.cotas ?? falta) : 1;
+    if (cotas > falta) return { ok: false, erro: `Só faltam ${nCotas(falta)}.` };
+    await db.transaction(async (tx) => {
+      await tx.insert(pagamentos).values({
+        presenteId: p.id,
+        nome: d.data.nome,
+        valor: p.cota ? cotas * p.cota : p.valor,
+        status: "fora",
+        pagoEm: new Date(),
+      });
+      if (!p.naLista) await tx.update(presentes).set({ naLista: true }).where(eq(presentes.id, p.id));
+    });
+    refazerSite();
+    return { ok: true };
+  });
+}
+
+/** Desfaz um "pago por fora" registrado por engano: a linha vira "cancelado" e o item volta a ficar livre. */
+export async function desfazerPorFora(pagamentoId: unknown): Promise<Resultado> {
+  return comSessao(async () => {
+    const i = z.uuid().safeParse(pagamentoId);
+    if (!i.success) return { ok: false, erro: "Pagamento inválido." };
+    const [linha] = await db
+      .update(pagamentos)
+      .set({ status: "cancelado" })
+      .where(and(eq(pagamentos.id, i.data), eq(pagamentos.status, "fora")))
+      .returning({ id: pagamentos.id });
+    if (!linha) return { ok: false, erro: "Esse registro não está mais na lista." };
     refazerSite();
     return { ok: true };
   });
