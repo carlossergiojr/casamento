@@ -1,6 +1,5 @@
 import "server-only";
-import { and, eq, inArray, sql } from "drizzle-orm";
-import { presentes, totalCotas } from "./conteudo";
+import { eq } from "drizzle-orm";
 import { db, schema } from "./db";
 
 /**
@@ -116,49 +115,4 @@ export async function sincronizarPagamento(mpId: string) {
     .where(eq(pagamentos.id, ref))
     .returning();
   return { linha: nova, antes: linha.status };
-}
-
-/** Centavos já pagos (cartão ou Pix) por presente. Sem banco (build local sem DATABASE_URL), nada. */
-async function lerSomas(): Promise<Map<string, number>> {
-  try {
-    const linhas = await db
-      .select({ id: pagamentos.presenteId, soma: sql<number>`sum(${pagamentos.valor})::int` })
-      .from(pagamentos)
-      .where(inArray(pagamentos.status, STATUS_PAGOS))
-      .groupBy(pagamentos.presenteId);
-    return new Map(linhas.map((l) => [l.id, Number(l.soma)]));
-  } catch (e) {
-    console.error("presenteados:", e);
-    return new Map();
-  }
-}
-
-/**
- * Situação da lista: ids já presenteados e, nos itens com cota (specs/010), quantas cotas já foram
- * pagas. Item com cota só fica presenteado com todas as cotas pagas.
- */
-export async function lerSituacao(): Promise<{ presenteados: string[]; cotasPagas: Record<string, number> }> {
-  const somas = await lerSomas();
-  const presenteados: string[] = [];
-  const cotasPagas: Record<string, number> = {};
-  for (const [id, soma] of somas) {
-    const p = presentes.find((x) => x.id === id);
-    if (p?.cota) {
-      cotasPagas[id] = Math.floor(soma / p.cota);
-      if (cotasPagas[id] >= totalCotas(p)) presenteados.push(id);
-    } else presenteados.push(id);
-  }
-  return { presenteados, cotasPagas };
-}
-
-/** Quanto ainda dá para pagar deste presente: sem cota, 0 ou 1 (livre ou não); com cota, as cotas que faltam. */
-export async function restante(presenteId: string): Promise<number> {
-  const [linha] = await db
-    .select({ soma: sql<number>`coalesce(sum(${pagamentos.valor}), 0)::int` })
-    .from(pagamentos)
-    .where(and(eq(pagamentos.presenteId, presenteId), inArray(pagamentos.status, STATUS_PAGOS)));
-  const soma = Number(linha?.soma ?? 0);
-  const p = presentes.find((x) => x.id === presenteId);
-  if (p?.cota) return Math.max(0, totalCotas(p) - Math.floor(soma / p.cota));
-  return soma > 0 ? 0 : 1;
 }

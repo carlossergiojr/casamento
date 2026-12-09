@@ -1,17 +1,19 @@
 import { notFound, redirect } from "next/navigation";
 import { TelaInterna } from "@/components/interno";
 import { FotoPresente } from "@/components/site/foto-presente";
-import { formatarValor, idsPresentes, nCotas, presenteLivre, presentes, presentesAbertos, publico, totalCotas } from "@/lib/conteudo";
-import { lerSituacao } from "@/lib/mercado-pago";
+import { formatarValor, nCotas, presenteLivre, presentesAbertos, publico, totalCotas } from "@/lib/conteudo";
+import { acharPresente, comSituacao, lerLista, lerSomas } from "@/lib/presentes-servidor";
 import { FormPresente } from "./form-presente";
 
-export function generateStaticParams() {
-  return idsPresentes();
+/** Os que estão na lista e a cota livre; um presente criado depois é gerado na primeira visita. */
+export async function generateStaticParams() {
+  const lista = (await lerLista()) ?? [];
+  return [...lista.map((p) => ({ id: p.id })), { id: presenteLivre.id }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/presentes/[id]">) {
   const { id } = await params;
-  const nome = id === presenteLivre.id ? presenteLivre.nome : presentes.find((x) => x.id === id)?.nome;
+  const nome = id === presenteLivre.id ? presenteLivre.nome : (await acharPresente(id).catch(() => undefined))?.nome;
   return { title: nome ? `${nome} · Lista de presentes` : "Lista de presentes" };
 }
 
@@ -38,13 +40,14 @@ export default async function DetalhePresente({ params }: PageProps<"/presentes/
     );
   }
 
-  const presente = presentes.find((p) => p.id === id);
-  // Já pago: a página vira 404 (o webhook revalida, specs/008).
-  const { presenteados, cotasPagas } = await lerSituacao();
-  if (!presente || presente.presenteado || presenteados.includes(presente.id)) notFound();
+  const achado = await acharPresente(id);
+  // Fora da lista (specs/011) ou já pago: a página vira 404 (o webhook e os noivos revalidam).
+  if (!achado || !achado.naLista) notFound();
+  const presente = comSituacao(achado, (await lerSomas([id])).get(id) ?? 0);
+  if (presente.presenteado) notFound();
   // Com cota (specs/010): o convidado escolhe quantas, até as que faltam.
   const total = totalCotas(presente);
-  const faltam = total - (cotasPagas[presente.id] ?? 0);
+  const faltam = total - (presente.cotasPagas ?? 0);
 
   return (
     <TelaInterna voltar="/presentes/" rotuloVoltar="Presentes" semFaixa>

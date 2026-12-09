@@ -6,10 +6,8 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import {
   categoriasPresente,
-  destaquesPresente,
   formatarValor,
   nCotas,
-  presentes,
   type CategoriaPresente,
   presenteLivre,
   publico,
@@ -20,24 +18,25 @@ import { FormaEtiqueta } from "./etiqueta";
 import { IconePresente } from "./icones-presente";
 import { Revelar } from "./revelar";
 
-/** Marca como presenteado o que já foi pago e as cotas pagas (lidos do banco no servidor, specs/008 e 010). */
-const comPagos = (lista: Presente[], pagos: string[], cotasPagas: Record<string, number> = {}) =>
-  lista.map((p) => ({ ...p, presenteado: p.presenteado || pagos.includes(p.id), cotasPagas: cotasPagas[p.id] ?? 0 }));
+/** Os destaques escolhidos pelos noivos em /noivos (specs/011), na ordem deles. */
+const destacados = (lista: Presente[]) =>
+  lista.filter((p) => p.destaque != null).sort((a, b) => (a.destaque ?? 0) - (b.destaque ?? 0));
 
 /** Grade de etiquetas: duas colunas no celular, três a partir do tablet. Espaço vertical para o fio. */
 const GRADE = "grid grid-cols-2 gap-x-3.5 gap-y-7 pt-3 md:grid-cols-3";
 
 /**
  * Prévia da página inicial: os destaques ainda livres, como etiquetas. Sempre o mesmo tanto: o que
- * já foi dado dá lugar ao presente livre mais em conta da lista (sem cota, que é item caro).
+ * já foi dado (ou saiu da lista) dá lugar ao presente livre mais em conta (sem cota, que é item caro).
  */
-export function DestaquesPresentes({ presenteados }: { presenteados: string[] }) {
-  const livre = (p: Presente | undefined): p is Presente => !!p && !p.presenteado && !presenteados.includes(p.id);
-  const escolhidos = destaquesPresente.map((id) => presentes.find((p) => p.id === id)).filter(livre);
-  const reservas = presentes
-    .filter((p) => livre(p) && !p.cota && !destaquesPresente.includes(p.id))
+export function DestaquesPresentes({ lista }: { lista: Presente[] }) {
+  const marcados = destacados(lista);
+  const escolhidos = marcados.filter((p) => !p.presenteado);
+  const reservas = lista
+    .filter((p) => !p.presenteado && !p.cota && p.destaque == null)
     .sort((a, b) => a.valor - b.valor);
-  const destaques = [...escolhidos, ...reservas].slice(0, destaquesPresente.length);
+  // Sem destaque marcado, seis dos mais em conta.
+  const destaques = [...escolhidos, ...reservas].slice(0, marcados.length || 6);
   return (
     <Revelar>
       <ul className={GRADE}>
@@ -56,10 +55,9 @@ export function DestaquesPresentes({ presenteados }: { presenteados: string[] })
  * Lista ainda fechada (`presentesAbertos`): o mesmo varal, com etiquetas em branco — só o desenho
  * de traço e "em breve", sem nome, preço nem link. Quatro no celular, seis a partir do tablet.
  */
-export function EtiquetasEmBreve() {
-  const itens = destaquesPresente
-    .map((id) => presentes.find((p) => p.id === id))
-    .filter((p): p is Presente => !!p);
+export function EtiquetasEmBreve({ lista }: { lista: Presente[] }) {
+  const marcados = destacados(lista);
+  const itens = marcados.length ? marcados : lista.slice(0, 6);
   return (
     <Revelar>
       <ul className={GRADE} aria-hidden="true">
@@ -211,11 +209,10 @@ type Ordem = "sugerida" | "menor" | "maior";
 const filtros: Filtro[] = ["Todos", ...categoriasPresente];
 
 /** Página /presentes: filtro por categoria, ordem sugerida ou por preço e as etiquetas em grade. */
-export function ListaCompletaPresentes({ presenteados, cotasPagas }: { presenteados: string[]; cotasPagas: Record<string, number> }) {
+export function ListaCompletaPresentes({ lista: todos }: { lista: Presente[] }) {
   const [filtro, setFiltro] = useState<Filtro>("Todos");
   const [ordem, setOrdem] = useState<Ordem>("sugerida");
 
-  const todos = comPagos(presentes, presenteados, cotasPagas);
   const filtrados = filtro === "Todos" ? todos : todos.filter((p) => p.categoria === filtro);
   // Já presenteados sempre no fim; o resto na ordem escolhida.
   const livres = filtrados.filter((p) => !p.presenteado);

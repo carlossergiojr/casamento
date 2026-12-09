@@ -1,7 +1,8 @@
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { TelaSucesso } from "@/components/interno";
-import { acharPresente, formatarValor, nomeComCotas } from "@/lib/conteudo";
+import { formatarValor, presenteLivre } from "@/lib/conteudo";
+import { acharPresente, nomeComCotas } from "@/lib/presentes-servidor";
 import { db, schema } from "@/lib/db";
 import { STATUS_PAGOS, sincronizarPagamento } from "@/lib/mercado-pago";
 import { Obrigado, type Estado } from "./obrigado";
@@ -18,16 +19,17 @@ const PENDENTES = new Set(["criado", "pending", "in_process", "authorized", "in_
 export default async function PaginaObrigado({ params, searchParams }: PageProps<"/presentes/[id]/obrigado">) {
   const { id } = await params;
   const busca = await searchParams;
-  const presente = acharPresente(id);
+  // Vale também para presente que saiu da lista depois do pagamento.
+  const presente = id === presenteLivre.id ? undefined : await acharPresente(id);
   const ref = typeof busca.ref === "string" ? busca.ref : "";
-  if (!presente || !/^[0-9a-f-]{36}$/.test(ref)) notFound();
+  if ((!presente && id !== presenteLivre.id) || !/^[0-9a-f-]{36}$/.test(ref)) notFound();
 
   const pagamentoMp = typeof busca.payment_id === "string" && busca.payment_id !== "null" ? busca.payment_id : null;
   if (pagamentoMp) {
     await sincronizarPagamento(pagamentoMp).catch((e) => console.error("volta mp:", e));
   }
   const [linha] = await db.select().from(schema.pagamentos).where(eq(schema.pagamentos.id, ref));
-  if (!linha || linha.presenteId !== presente.id) notFound();
+  if (!linha || linha.presenteId !== id) notFound();
 
   // "criado" sem pagamento do MP: a pessoa saiu do checkout antes de pagar ("pix": da tela do Pix).
   const estado: Estado =
@@ -49,8 +51,8 @@ export default async function PaginaObrigado({ params, searchParams }: PageProps
     >
       <Obrigado
         estado={estado}
-        id={presente.id}
-        presente={nomeComCotas(presente.id, linha.valor)}
+        id={id}
+        presente={nomeComCotas(presente, id, linha.valor)}
         valor={formatarValor(linha.valor)}
         nome={linha.nome}
         recado={linha.recado}

@@ -1,9 +1,9 @@
 import "server-only";
 import { asc, desc, inArray } from "drizzle-orm";
-import { nomeComCotas } from "./conteudo";
 import { db, schema } from "./db";
 import { STATUS_PAGOS } from "./mercado-pago";
 import { codigoPix } from "./pix";
+import { mapaPresentes, nomeComCotas } from "./presentes-servidor";
 import type { DadosNoivos, Recebido } from "./noivos";
 
 const { convites, pessoas, gastos, tarefas, notas, pagamentos } = schema;
@@ -55,9 +55,10 @@ export async function lerRecebidos(): Promise<Recebido[]> {
     .from(pagamentos)
     .where(inArray(pagamentos.status, [...STATUS_PAGOS, "desistiu"]))
     .orderBy(desc(pagamentos.pagoEm));
+  const nomes = await mapaPresentes([...new Set(linhas.map((l) => l.presenteId))]);
   return linhas.map((l) => ({
     id: l.id,
-    presente: nomeComCotas(l.presenteId, l.valor),
+    presente: nomeComCotas(nomes.get(l.presenteId), l.presenteId, l.valor),
     nome: l.nome,
     recado: l.recado,
     valor: l.valor,

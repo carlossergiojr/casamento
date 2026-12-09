@@ -6,6 +6,7 @@ import { sql } from "drizzle-orm";
 import {
   bigserial,
   boolean,
+  customType,
   date,
   index,
   integer,
@@ -125,3 +126,47 @@ export const tentativas = pgTable(
   },
   (t) => [index("tentativas_idx").on(t.tipo, t.chave, t.criadaEm)],
 );
+
+/** Bytes crus (fotos enviadas pelos noivos, specs/011). */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
+
+/**
+ * A lista de presentes (specs/011), editada pelos noivos em /noivos. O id é o da URL
+ * (/presentes/<id>/) e o que `pagamentos.presente_id` guarda: nunca muda. Fora da lista
+ * (`na_lista` falso) o item some do site e não aceita pagamento novo.
+ */
+export const presentes = pgTable(
+  "presentes",
+  {
+    id: text().primaryKey(),
+    nome: text().notNull(),
+    /** Uma de `categoriasPresente` (lib/conteudo.ts), conferida pelo zod. */
+    categoria: text().notNull(),
+    /** Centavos. 0 só fora da lista (item ainda sem preço). */
+    valor: integer().notNull(),
+    /** Centavos de cada cota (specs/010); o valor é múltiplo dela. */
+    cota: integer(),
+    /** Caminho público: arquivo de public/presentes/ ou /presentes/foto/<id>/?v=<foto_id>. */
+    foto: text(),
+    fotoId: uuid("foto_id"),
+    naLista: boolean("na_lista").notNull().default(true),
+    /** Posição dentro da categoria (a ordem do painel). */
+    ordem: integer().notNull(),
+    /** Posição na página inicial (1 a 6); nulo = não é destaque. */
+    destaque: integer(),
+    criadoEm: criadoEm(),
+    atualizadoEm: atualizadoEm(),
+  },
+  (t) => [index("presentes_categoria_idx").on(t.categoria, t.ordem)],
+);
+
+/** Foto enviada pelos noivos, já reduzida no celular (WebP ou JPEG, até 1200px). */
+export const fotosPresentes = pgTable("fotos_presentes", {
+  id: uuid().primaryKey().defaultRandom(),
+  presenteId: text("presente_id")
+    .notNull()
+    .references(() => presentes.id, { onDelete: "cascade" }),
+  tipo: text().notNull(),
+  dados: bytea().notNull(),
+  criadoEm: criadoEm(),
+});

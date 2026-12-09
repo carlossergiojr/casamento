@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { avisoPresentesEmBreve, casamento, presentesAbertos } from "@/lib/conteudo";
-import { lerSituacao } from "@/lib/mercado-pago";
+import { lerLista } from "@/lib/presentes-servidor";
 import { CotaLivre, DestaquesPresentes, EtiquetasEmBreve } from "./presentes";
 import { Revelar } from "./revelar";
 
 const TITULO = "font-serif text-[40px] leading-[1.1] text-primary italic";
 
 export async function ListaPresentes() {
+  // Sem banco, sem etiquetas: fica o texto, o botão e a cota livre (specs/011).
+  const lista = (await lerLista()) ?? [];
   if (!presentesAbertos) {
     return (
       <section id="presentes" className="flex flex-col gap-6 px-5 pt-10 pb-16">
@@ -14,11 +16,10 @@ export async function ListaPresentes() {
           <h2 className={TITULO}>Lista de presentes</h2>
           <p className="text-[15px] text-primary-deep">{avisoPresentesEmBreve}</p>
         </Revelar>
-        <EtiquetasEmBreve />
+        <EtiquetasEmBreve lista={lista} />
       </section>
     );
   }
-  const { presenteados } = await lerSituacao();
   return (
     <section id="presentes" className="flex flex-col gap-6 px-5 pt-10 pb-16">
       <Revelar className="flex flex-col items-center gap-2.5 px-2 text-center">
@@ -28,7 +29,7 @@ export async function ListaPresentes() {
           para deixar um recadinho junto.
         </p>
       </Revelar>
-      <DestaquesPresentes presenteados={presenteados} />
+      {lista.length > 0 && <DestaquesPresentes lista={lista} />}
       <Link href="/presentes/" className="botao border border-primary text-primary hover:bg-primary hover:text-card">
         Ver a lista de presentes
       </Link>

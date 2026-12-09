@@ -4,10 +4,11 @@ import { and, eq, gt, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { formatarValor, nCotas, presenteLivre, presentes, presentesAbertos, totalCotas } from "@/lib/conteudo";
+import { formatarValor, nCotas, presenteLivre, type Presente, presentesAbertos, totalCotas } from "@/lib/conteudo";
 import { db, schema } from "@/lib/db";
 import { dentroDoLimite, ipDaRequisicao, registrarTentativa } from "@/lib/limite";
-import { criarPreferencia, restante } from "@/lib/mercado-pago";
+import { criarPreferencia } from "@/lib/mercado-pago";
+import { acharPresente, restante } from "@/lib/presentes-servidor";
 import { codigoPix, gerarPix } from "@/lib/pix";
 
 const { pagamentos } = schema;
@@ -48,6 +49,7 @@ async function prepararPedido(entrada: unknown): Promise<{ ok: true; pedido: Ped
 
   let titulo: string;
   let centavos: number;
+  let presente: Presente | undefined;
   if (presenteId === presenteLivre.id) {
     centavos = dados.data.valor ?? 0;
     if (centavos < presenteLivre.minimo * 100) {
@@ -58,8 +60,10 @@ async function prepararPedido(entrada: unknown): Promise<{ ok: true; pedido: Ped
     }
     titulo = presenteLivre.nome;
   } else {
-    const presente = presentes.find((p) => p.id === presenteId);
+    // Preço e cota do banco, nunca do navegador (specs/011).
+    presente = await acharPresente(presenteId);
     if (!presente) return { ok: false, erro: "Presente não encontrado." };
+    if (!presente.naLista) return { ok: false, erro: "Este presente saiu da lista. Que tal escolher outro?" };
     titulo = presente.nome;
     centavos = presente.valor;
     if (presente.cota) {
@@ -75,9 +79,8 @@ async function prepararPedido(entrada: unknown): Promise<{ ok: true; pedido: Ped
   }
   await registrarTentativa("pagamento", ip);
 
-  if (presenteId !== presenteLivre.id) {
-    const presente = presentes.find((p) => p.id === presenteId)!;
-    const falta = await restante(presenteId);
+  if (presente) {
+    const falta = await restante(presente);
     if (falta === 0) return { ok: false, erro: "Alguém acabou de dar este presente. Que tal escolher outro?" };
     if (presente.cota && centavos / presente.cota > falta) {
       return { ok: false, erro: `Alguém acabou de dar uma parte: ${falta === 1 ? "resta 1 cota" : `restam ${falta} cotas`}.` };
