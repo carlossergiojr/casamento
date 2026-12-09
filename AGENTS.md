@@ -19,8 +19,8 @@ vez). Ao concluir algo, marque o item e mova para "Feito" com a data, no mesmo c
 - Mobile-first: confira toda tela em 375–390px. Alvos de toque ≥ 44px, inputs com fonte 16px.
 - Animação com `motion/react`; toda animação respeita `useReduzir()` (`lib/use-reduzir.ts`; não use o `useReducedMotion()` do Motion, que quebra a hidratação — specs/007). Entrada de bloco
   por `<Revelar>` (`components/site/revelar.tsx`).
-- Conteúdo editável (textos, datas, fotos, presentes, convites de exemplo) só em
-  `lib/conteudo.ts`. Fotos em `public/fotos/`, reduzidas para ~1200px de largura antes de versionar.
+- Conteúdo editável (textos, datas, fotos, convites de exemplo) só em `lib/conteudo.ts`. A lista de
+  presentes não: mora no banco e os noivos editam em `/noivos` → Presentes (specs/011). Fotos em `public/fotos/`, reduzidas para ~1200px de largura antes de versionar.
 - Cabeçalhos utilitários do tema em `app/globals.css`: `sobretitulo`, `botao`, `toile`.
   (Não use `overline`: é classe do Tailwind para text-decoration.)
 - Primitivas de UI pelo `npx shadcn@latest add` (estilo base-nova, Base UI).
@@ -28,11 +28,15 @@ vez). Ao concluir algo, marque o item e mova para "Feito" com a data, no mesmo c
   de `drizzle/` (o build da Vercel aplica). Gravação só por Server Action com zod (`app/*/acoes.ts`).
   Convites e convidados reais só no banco, nunca no repositório (é público).
 - `/noivos`: senha única (`NOIVOS_SENHA`) e cookie assinado (`SESSAO_SEGREDO`), `lib/sessao.ts`;
-  toda ação dos noivos passa por `comSessao`.
+  toda ação dos noivos passa por `comSessao` (`lib/sessao-acao.ts`).
 - Presentes (specs/008): Mercado Pago Checkout Pro em `lib/mercado-pago.ts` (REST, `MP_ACCESS_TOKEN`),
   ação em `app/presentes/acoes.ts`, webhook em `app/api/mercado-pago/route.ts`. Preço só do
   servidor; "Presenteado" = status em `STATUS_PAGOS` na tabela `pagamentos`. Itens com cota (specs/010):
-  `cotas` em `lib/conteudo.ts`; presenteado só com todas pagas (`lerSituacao`). Pix (specs/009) é
+  coluna `cota`; presenteado só com todas pagas (`comSituacao`). Lista no banco (specs/011): tabela
+  `presentes` (id fixo = o da URL e o de `pagamentos.presente_id`), leitura em `lib/presentes-servidor.ts`,
+  regras do que já foi pago em `lib/presentes-regras.ts`, ações em `app/noivos/acoes-presentes.ts`;
+  fotos enviadas em `fotos_presentes`, servidas por `/presentes/foto/<id>/`. Toda mudança chama
+  `revalidatePath("/", "layout")` (as páginas públicas são estáticas). Pix (specs/009) é
   direto para a chave dos noivos (`lib/pix.ts`, `pix` em `lib/conteudo.ts`): o convidado toca
   "Já paguei" e os noivos conferem em `/noivos` ("Recebi" ou "Liberar").
 - Publicação: a Vercel publica cada push (prévia por branch, produção na `main`), com

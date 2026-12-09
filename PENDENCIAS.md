@@ -5,15 +5,16 @@ de cima para baixo. Ao terminar um item, marque `[x]` e mova para "Feito" com a 
 
 Casamento: 23/01/2027 · prazo do RSVP: 03/01/2027 · convites com QR saem antes disso.
 
-## 1. Conteúdo (só os noivos podem dar) — tudo em `lib/conteudo.ts`
+## 1. Conteúdo (só os noivos podem dar)
 
 - [ ] **Lista de presentes real**: no site (aberto em 29/11), objetos com preço real, os grandes
       (geladeira R$ 4.000 em 8 cotas de R$ 500, fogão R$ 2.000 em 5 de R$ 400; lava-louças
-      R$ 4.000 inteira) e 13 de "Mimos e vales". Falta (TODO em `lib/conteudo.ts`):
-      **preço e foto** do jogo de panelas (fora da lista até ter preço); **foto** do liquidificador e do ferro de passar;
+      R$ 4.000 inteira) e 13 de "Mimos e vales". **Agora vocês mesmos ajustam em `/noivos` →
+      Presentes → Lista** (specs/011, depois de subir para a `main`). Falta:
+      **preço e foto** do jogo de panelas (está em "Fora da lista" até ter preço); **foto** do liquidificador e do ferro de passar;
       **preço e foto** do jogo de cama de malha (estimado); trocar as fotos do cuscuz (é marroquino)
       e do "Só vim pela comida" (prato vazio), se quiserem; sofá e mesa com 6 cadeiras em cotas
-      também? (fotos já em `public/presentes/`).
+      também? ("Novo presente" → "Em cotas").
 - [ ] **Lista de convidados**: carregar em `/noivos` → "Adicionar convites" o arquivo gerado da
       planilha dos QR (47 convites; fica fora do repositório). Falta: o convite `8SS8U6` (livre),
       ver se Carine e Junior (`CUYYPM`, "talvez") vão mesmo, e preencher lado e telefone.
@@ -46,6 +47,11 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
   pessoal. O site não envia nada automático.
 
 ## Feito
+
+- 09/12/2026 — Lista de presentes editável pelo painel (specs/011): em `/noivos` → Presentes → Lista,
+  os noivos criam, editam (nome, valor, categoria, foto tirada no celular, cotas), tiram da lista,
+  apagam e escolhem os destaques da página inicial. O que já foi pago fica protegido: valor
+  travado, cota travada, e só dá para apagar presente que nunca teve pagamento.
 
 - 03/12/2026 — Leitura e diagramação da home: recadinhos do Traje de 15 para 18px na cor do texto
   (setas e posições refeitas), nomes das cores 14→16px, dicas 13→14px, frases da Programação

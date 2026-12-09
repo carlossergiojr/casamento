@@ -1,3 +1,6 @@
+import type { Presente } from "./conteudo";
+import type { Travas } from "./presentes-regras";
+
 /**
  * Tipos e utilidades da área dos noivos, usados no servidor e na tela. Os dados moram no banco
  * (specs/006); a leitura fica em `lib/noivos-servidor.ts` e a gravação em `app/noivos/acoes.ts`.
@@ -69,6 +72,16 @@ export type DadosNoivos = {
   gastos: Gasto[];
   tarefas: Tarefa[];
   notas: Nota[];
+};
+
+/**
+ * Um presente como os noivos veem no painel (specs/011): também os fora da lista, com o que já
+ * foi pago e o que não pode mais mudar (`travas`, de lib/presentes-regras.ts).
+ */
+export type PresenteNoivos = Presente & {
+  pago: number;
+  temPagamento: boolean;
+  travas: Travas;
 };
 
 /** Resultado das ações dos noivos. "sessao" = precisa da senha de novo. */

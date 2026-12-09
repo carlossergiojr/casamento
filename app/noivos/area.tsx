@@ -12,9 +12,9 @@ import {
   type Lado,
   type Nota,
   type Pessoa,
+  type PresenteNoivos,
   type Recebido,
   type Resposta,
-  type Resultado,
   type Tarefa,
   CHAVE_ANTIGA,
   estadoConvite,
@@ -29,7 +29,6 @@ import { cn } from "@/lib/utils";
 import {
   apagar,
   apagarConvite,
-  conferirPix,
   adicionarConvites,
   exportarCopia,
   importarCopia,
@@ -41,20 +40,8 @@ import {
   salvarNota,
   salvarTarefa,
 } from "./acoes";
-
-/**
- * Roda uma ação dos noivos: erro vira aviso; sessão vencida recarrega a página, que pede a senha
- * de novo (specs/006, edge case "sessão vencida"). Devolve true se gravou.
- */
-async function rodar<T>(acao: Promise<Resultado<T>>): Promise<T | true | false> {
-  const r = await acao.catch(() => ({ ok: false as const, erro: "Sem conexão. Tente de novo." }));
-  if (r.ok) return r.valor ?? true;
-  if (r.erro === "sessao") {
-    toast.error("A sessão terminou. Entre com a senha de novo.");
-    window.location.reload();
-  } else toast.error(r.erro);
-  return false;
-}
+import { botaoPrimario, botaoSecundario, Campo, chip, Numero, rodar } from "./comum";
+import { AbaPresentes } from "./presentes";
 
 /** Marcar tarefa responde na hora (otimista) e grava em seguida. */
 const MarcarTarefa = createContext<(id: string, feita: boolean) => void>(() => {});
@@ -69,15 +56,15 @@ const rotuloResposta: Record<Resposta, string> = {
 };
 const lados: Lado[] = ["Victória", "Carlos", "Os dois"];
 
-const botaoPrimario = "botao bg-primary text-card hover:bg-primary-deep";
-const botaoSecundario = "botao border border-primary text-primary hover:bg-surface";
-const chip = (ativo: boolean) =>
-  cn(
-    "flex min-h-11 shrink-0 items-center rounded-[3px] border px-3.5 text-sm whitespace-nowrap",
-    ativo ? "border-primary bg-primary text-card" : "border-line bg-card text-primary-deep",
-  );
-
-export function AreaNoivos({ dados: doServidor, recebidos }: { dados: DadosNoivos; recebidos: Recebido[] }) {
+export function AreaNoivos({
+  dados: doServidor,
+  recebidos,
+  presentes,
+}: {
+  dados: DadosNoivos;
+  recebidos: Recebido[];
+  presentes: PresenteNoivos[];
+}) {
   const [aba, setAba] = useState<Aba>("Resumo");
   const [tarefas, marcarOtimista] = useOptimistic(doServidor.tarefas, (ts, m: { id: string; feita: boolean }) =>
     ts.map((t) => (t.id === m.id ? { ...t, feita: m.feita } : t)),
@@ -121,7 +108,7 @@ export function AreaNoivos({ dados: doServidor, recebidos }: { dados: DadosNoivo
       {aba === "Resumo" && <Resumo dados={dados} irPara={setAba} />}
       {aba === "Checklist" && <Checklist dados={dados} />}
       {aba === "Convidados" && <Convidados dados={dados} />}
-      {aba === "Presentes" && <Presentes recebidos={recebidos} />}
+      {aba === "Presentes" && <AbaPresentes recebidos={recebidos} presentes={presentes} />}
       {aba === "Orçamento" && <Orcamento dados={dados} />}
       {aba === "Notas" && <Notas dados={dados} />}
 
@@ -169,15 +156,6 @@ function useDiasFaltando() {
 
 const hoje = () => new Date().toISOString().slice(0, 10);
 const dataBr = (iso: string) => iso.split("-").reverse().join("/");
-
-function Numero({ valor, rotulo, destaque = false }: { valor: string | number; rotulo: string; destaque?: boolean }) {
-  return (
-    <div className="flex flex-col gap-0.5 rounded-[3px] border border-surface bg-card px-3.5 py-3">
-      <span className={cn("font-serif text-[28px] leading-none", destaque ? "text-gold" : "text-primary")}>{valor}</span>
-      <span className="text-[13px] text-primary-deep">{rotulo}</span>
-    </div>
-  );
-}
 
 function Resumo({ dados, irPara }: { dados: DadosNoivos; irPara: (a: Aba) => void }) {
   const p = contarPessoas(dados.convidados);
@@ -272,81 +250,6 @@ function Resumo({ dados, irPara }: { dados: DadosNoivos; irPara: (a: Aba) => voi
           Ver orçamento
         </button>
       </section>
-    </div>
-  );
-}
-
-/* ───────────────────────── Presentes ───────────────────────── */
-
-/**
- * Presentes pagos (specs/008 e 009): quem deu, quanto e o recadinho. Pix direto chega "a
- * conferir": os noivos olham o extrato e tocam em "Recebi" ou "Não caiu, liberar".
- */
-function Presentes({ recebidos }: { recebidos: Recebido[] }) {
-  const [conferindo, setConferindo] = useState<string | null>(null);
-  // "Desistiu" fica na lista (o Pix pode ter caído), mas não entra na conta.
-  const pagos = recebidos.filter((r) => !r.desistiu);
-  const total = pagos.reduce((s, r) => s + r.valor, 0);
-  const aConferir = pagos.filter((r) => r.conferir).length;
-
-  async function conferir(r: Recebido, recebido: boolean) {
-    const pergunta = r.desistiu
-      ? `Tirar o Pix desistido de ${r.nome} do painel?`
-      : `Liberar "${r.presente}"? O Pix de ${r.nome} sai da lista e o presente volta a ficar disponível.`;
-    if (!recebido && !window.confirm(pergunta)) return;
-    setConferindo(r.id);
-    if (await rodar(conferirPix(r.id, recebido))) toast.success(recebido ? "Pix conferido." : "Presente liberado.");
-    setConferindo(null);
-  }
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-2.5">
-        <Numero valor={formatarValor(total)} rotulo="arrecadado" destaque />
-        <Numero valor={pagos.length} rotulo={pagos.length === 1 ? "presente" : "presentes"} />
-      </div>
-      {aConferir > 0 && (
-        <p className="rounded-[3px] bg-surface px-3.5 py-3 text-[14px] text-primary-deep">
-          {aConferir === 1 ? "1 Pix para conferir" : `${aConferir} Pix para conferir`} no extrato. Procure pelo nome e pelo
-          valor (alguns bancos mostram também o código).
-        </p>
-      )}
-      {recebidos.length === 0 && (
-        <p className="text-[15px] text-primary-deep">
-          Nenhum presente ainda. Quando um convidado pagar por Pix ou cartão, ele aparece aqui com o recadinho.
-        </p>
-      )}
-      <ul className="flex flex-col gap-2.5">
-        {recebidos.map((r) => (
-          <li key={r.id} className="flex flex-col gap-1.5 rounded-[3px] border border-surface bg-card px-3.5 py-3">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-serif text-xl text-primary">{r.presente}</span>
-              <span className="whitespace-nowrap text-gold">{formatarValor(r.valor)}</span>
-            </div>
-            <p className="text-[14px] text-primary-deep">
-              {r.nome} · {new Date(r.pagoEm).toLocaleDateString("pt-BR")} ·{" "}
-              {r.forma === "cartao" ? "cartão" : `Pix ${r.codigo}`}
-              {r.forma === "pix" && !r.conferir && <span className="text-gold-text-sm"> · conferido ✓</span>}
-            </p>
-            {r.desistiu && (
-              <p className="text-[14px] text-primary-deep">
-                Desistiu do Pix e o presente voltou para a lista. Se o dinheiro caiu mesmo assim, toque em Recebi.
-              </p>
-            )}
-            {r.recado && <p className="font-serif text-lg whitespace-pre-line text-primary-deep italic">“{r.recado}”</p>}
-            {r.conferir && (
-              <div className="mt-1 grid grid-cols-2 gap-2">
-                <button disabled={conferindo === r.id} onClick={() => conferir(r, true)} className={cn(botaoPrimario, "disabled:opacity-70")}>
-                  Recebi
-                </button>
-                <button disabled={conferindo === r.id} onClick={() => conferir(r, false)} className={cn(botaoSecundario, "disabled:opacity-70")}>
-                  {r.desistiu ? "Tirar" : "Não caiu"}
-                </button>
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
@@ -542,17 +445,6 @@ function Convidados({ dados }: { dados: DadosNoivos }) {
           )}
         </DialogContent>
       </Dialog>
-    </div>
-  );
-}
-
-function Campo({ id, rotulo, children }: { id: string; rotulo: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className={rotuloCampo}>
-        {rotulo}
-      </label>
-      {children}
     </div>
   );
 }

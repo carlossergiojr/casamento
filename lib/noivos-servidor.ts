@@ -3,8 +3,9 @@ import { asc, desc, inArray } from "drizzle-orm";
 import { db, schema } from "./db";
 import { STATUS_PAGOS } from "./mercado-pago";
 import { codigoPix } from "./pix";
-import { mapaPresentes, nomeComCotas } from "./presentes-servidor";
-import type { DadosNoivos, Recebido } from "./noivos";
+import { travas } from "./presentes-regras";
+import { comSituacao, lerSomas, lerTodos, mapaPresentes, nomeComCotas } from "./presentes-servidor";
+import type { DadosNoivos, PresenteNoivos, Recebido } from "./noivos";
 
 const { convites, pessoas, gastos, tarefas, notas, pagamentos } = schema;
 
@@ -68,4 +69,18 @@ export async function lerRecebidos(): Promise<Recebido[]> {
     desistiu: l.status === "desistiu",
     codigo: l.status === "approved" ? "" : codigoPix(l.id),
   }));
+}
+
+/** A lista inteira para o painel (specs/011), com o que já foi pago e as travas. Só depois de conferir a sessão. */
+export async function lerPresentesNoivos(): Promise<PresenteNoivos[]> {
+  const [todos, somas, comLinha] = await Promise.all([
+    lerTodos(),
+    lerSomas(),
+    db.selectDistinct({ id: pagamentos.presenteId }).from(pagamentos),
+  ]);
+  const temLinha = new Set(comLinha.map((l) => l.id));
+  return todos.map((p) => {
+    const pago = somas.get(p.id) ?? 0;
+    return { ...comSituacao(p, pago), pago, temPagamento: temLinha.has(p.id), travas: travas(p, pago, temLinha.has(p.id)) };
+  });
 }

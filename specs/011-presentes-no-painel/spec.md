@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-09
 
-**Status**: Draft
+**Status**: Implementada (2026-12-09)
 
 **Input**: User description: "Gerenciar a lista de presentes pelo painel dos noivos (/noivos). Hoje os presentes (nome, categoria, valor, foto, cotas, destaques da home) ficam fixos no código e só mudam com commit. Os noivos querem, pelo celular, numa seção de /noivos: adicionar um presente novo, alterar nome, valor, categoria, foto e divisão em cotas de um existente, e remover (ou tirar da lista) um presente. Também escolher os destaques da página inicial se for simples. Presentes já pagos não podem ser apagados nem ter valor/cota mudados de forma que quebre o que já foi pago; o preço continua decidido só no servidor; a lista atual precisa ir para o banco sem perder os ids. Foto: subir do celular."
 
@@ -149,7 +149,7 @@ ordem escolhida.
 - **FR-013**: O valor cobrado de um convidado MUST continuar vindo só do servidor, lido da lista no momento do pedido.
 - **FR-014**: Depois de qualquer mudança dos noivos, o site público MUST refletir a lista nova em no máximo alguns segundos, sem nova publicação do site.
 - **FR-015**: Os noivos MUST poder marcar e desmarcar presentes como destaque da home e definir a ordem deles; a regra de reposição atual (destaque dado ou fora da lista é trocado pelo presente livre mais em conta, sem cota) MUST continuar.
-- **FR-016**: Os noivos MUST poder reordenar os presentes dentro de uma categoria (mover para cima/para baixo), que é a ordem do site público.
+- **FR-016**: ~~Reordenar os presentes dentro de uma categoria.~~ Retirado na implementação: o site público já ordena sozinho ("ordem sugerida", alternando caro, barato e vale, ou por preço), então a ordem manual não aparecia para o convidado.
 - **FR-017**: Toda a seção MUST funcionar bem num celular de 375–390px: alvos de toque ≥ 44px, campos com fonte de 16px, valor digitado em reais.
 - **FR-018**: A "Pix ou cota lua de mel" (valor livre) continua como hoje, fora desta lista editável.
 
