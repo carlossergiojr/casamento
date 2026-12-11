@@ -53,6 +53,17 @@ export const conviteDigital = {
     `Pedimos, por gentileza, que confirme sua presença até o dia ${casamento.prazoRsvp} e veja todos os detalhes aqui:\n${link}`,
 };
 
+/**
+ * Lembrete para quem ainda não confirmou, mandado de /noivos → Convidados (botão do WhatsApp
+ * de cada convite "Sem resposta"): abre a conversa do convidado com este texto já escrito.
+ */
+export const lembreteRsvp = {
+  mensagem: (link: string) =>
+    `Oi! Tudo bem? Passando para lembrar que a confirmação de presença no nosso casamento vai até ${casamento.prazoRsvp}.\n\n` +
+    `A entrada é feita pela lista de presença, então sua resposta é muito importante pra nós. É rapidinho, por aqui:\n${link}\n\n` +
+    `Contamos com você!`,
+};
+
 /** Música que começa ao abrir a cortina (components/cortina.tsx); toca em loop. */
 export const musica = publico("/musica/iris.mp3");
 

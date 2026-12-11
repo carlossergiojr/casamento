@@ -48,6 +48,12 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 11/12/2026 — Lembrete de confirmação pelo WhatsApp: em `/noivos` → Convidados, o botão do
+  WhatsApp de quem está "Sem resposta" (com telefone) vira "lembrar" e abre a conversa da pessoa
+  com a mensagem pronta (prazo 03/01 e o link pessoal). Dentro do convite, "Lembrar de confirmar"
+  faz o mesmo (sem telefone, o WhatsApp pede o contato). Depois do prazo, volta a só abrir a
+  conversa. Texto em `lembreteRsvp` (`lib/conteudo.ts`).
+
 - 09/12/2026 — Presente pago por fora do site: em `/noivos` → Presentes → Lista, "Pago por fora do
   site" registra quem deu (e quantas cotas); o item fica "Presenteado" e volta para a lista se
   estava fora. Aparece em "Recebidos" com "Desfazer". Vira pagamento com status `fora`.

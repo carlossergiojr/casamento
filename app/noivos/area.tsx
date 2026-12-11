@@ -4,7 +4,7 @@ import { createContext, startTransition, use, useEffect, useOptimistic, useRef, 
 import { toast } from "sonner";
 import { campo, rotuloCampo, tituloInterno } from "@/components/interno";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { casamento, conviteDigital, formatarValor } from "@/lib/conteudo";
+import { casamento, conviteDigital, formatarValor, lembreteRsvp, prazoEncerrado } from "@/lib/conteudo";
 import {
   type Convidado,
   type DadosNoivos,
@@ -273,6 +273,11 @@ function rotuloVisita(c: Convidado) {
 const rotuloEnvio = (enviadoEm: string | null | undefined) =>
   enviadoEm ? `Enviado em ${diaHora(enviadoEm)}` : "Ainda não enviado";
 
+/** Link pessoal de confirmação (o mesmo do "Enviar convite"). Só no navegador. */
+const linkConfirmar = (codigo: string) => `${window.location.origin}/confirmar/${codigo}/`;
+/** Ainda vale cobrar a confirmação: tem código, ninguém respondeu e o prazo não passou. */
+const lembrar = (c: Convidado) => !!c.codigo && estadoConvite(c) === "pendente" && !prazoEncerrado();
+
 type Filtro = Resposta | "todos" | "viu" | "nao-viu" | "nao-enviado";
 const rotuloFiltro = (f: Filtro) =>
   f === "todos"
@@ -418,12 +423,21 @@ function Convidados({ dados }: { dados: DadosNoivos }) {
                   href={zap}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`WhatsApp de ${c.titular}`}
-                  className="flex w-14 items-center justify-center border-l border-surface text-primary"
+                  // Sem resposta e dentro do prazo: a conversa abre com o lembrete já escrito.
+                  onClick={(e) => {
+                    if (lembrar(c)) e.currentTarget.href = `${zap}?text=${encodeURIComponent(lembreteRsvp.mensagem(linkConfirmar(c.codigo)))}`;
+                  }}
+                  aria-label={lembrar(c) ? `Lembrar ${c.titular} de confirmar, pelo WhatsApp` : `WhatsApp de ${c.titular}`}
+                  className="flex w-14 shrink-0 flex-col items-center justify-center gap-1 border-l border-surface text-primary"
                 >
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" />
                   </svg>
+                  {lembrar(c) && (
+                    <span aria-hidden="true" className="text-[11px] text-primary-deep">
+                      lembrar
+                    </span>
+                  )}
                 </a>
               )}
             </li>
@@ -559,6 +573,16 @@ function FormConvidado({
           >
             Copiar link de confirmação
           </button>
+          {!novo && lembrar(inicial) && (
+            <a
+              className={botaoSecundario}
+              href={`${linkWhatsApp(c.telefone) ?? "https://wa.me/"}?text=${encodeURIComponent(lembreteRsvp.mensagem(link))}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Lembrar de confirmar
+            </a>
+          )}
           {!novo && (
             <p className={cn("-mt-2 text-center text-[13px]", enviadoEm ? "text-gold-text-sm" : "text-primary-deep")}>
               {rotuloEnvio(enviadoEm)}
