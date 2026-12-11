@@ -33,7 +33,8 @@ export function RespostaConvite({
   );
   const [erro, setErro] = useState("");
   const completo = respostas.every((r) => r !== null);
-  const primeiroNome = (convite.pessoas[0]?.nome ?? convite.titular).split(" ")[0];
+  // O título do convite, como os noivos escreveram ("Vinícius e Laiane", "Fernanda, Ney e Samuel").
+  const saudacao = convite.titular.trim() || convite.pessoas[0]?.nome || "";
 
   // Achou o convite pela busca: o aparelho passa a lembrar dele, como se tivesse vindo pelo QR.
   useEffect(() => {
@@ -77,7 +78,7 @@ export function RespostaConvite({
   if (prazoEncerrado) {
     return (
       <main className="flex flex-1 flex-col gap-[22px] px-6 py-9">
-        <h1 className={tituloInterno}>Olá, {primeiroNome}!</h1>
+        <h1 className={tituloInterno}>Olá, {saudacao}!</h1>
         <p className="text-[15px] text-primary-deep">
           O prazo para confirmar terminou em {casamento.prazoRsvp}. Precisa mudar alguma coisa?{" "}
           <LinkWhatsapp>
@@ -107,7 +108,7 @@ export function RespostaConvite({
       <form onSubmit={enviar} className="flex flex-1 flex-col gap-[22px] px-6 py-9">
         <div className="flex flex-col gap-2.5">
           {daBusca && <p className={passo}>Passo 2 de 2</p>}
-          <h1 className={tituloInterno}>Olá, {primeiroNome}!</h1>
+          <h1 className={tituloInterno}>Olá, {saudacao}!</h1>
           <p className="text-[15px] text-primary-deep">
             {convite.respondido
               ? "Você já respondeu. Se algo mudou, é só alterar e enviar de novo."
