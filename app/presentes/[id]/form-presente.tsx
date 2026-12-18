@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { campo, rotuloCampo } from "@/components/interno";
 import { formatarValor, nCotas } from "@/lib/conteudo";
+import { MAX_NOME, MAX_RECADO } from "@/lib/presentes-regras";
 import { iniciarPagamento, iniciarPix, type ResultadoPix } from "../acoes";
 import { PainelPix } from "./pix";
 
@@ -156,7 +157,7 @@ export function FormPresente({ id, livre, cotas }: { id: string; livre?: Livre; 
         <label htmlFor="g-nome" className={rotuloCampo}>
           Seu nome
         </label>
-        <input id="g-nome" required autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} className={campo} />
+        <input id="g-nome" required autoComplete="name" maxLength={MAX_NOME} value={nome} onChange={(e) => setNome(e.target.value)} className={campo} />
       </div>
       <div className="flex flex-col gap-2">
         <label htmlFor="g-msg" className={rotuloCampo}>
@@ -165,6 +166,7 @@ export function FormPresente({ id, livre, cotas }: { id: string; livre?: Livre; 
         <textarea
           id="g-msg"
           rows={3}
+          maxLength={MAX_RECADO}
           value={recado}
           onChange={(e) => setRecado(e.target.value)}
           className={`${campo} h-auto py-3 leading-normal`}

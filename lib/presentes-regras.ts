@@ -12,6 +12,9 @@ export const VALOR_MINIMO = 100;
 export const VALOR_MAXIMO = 5_000_000;
 export const MAX_DESTAQUES = 6;
 export const MAX_COTAS = 50;
+/** Nome e recadinho de quem dá o presente: o formulário trava aqui e a ação confere. */
+export const MAX_NOME = 120;
+export const MAX_RECADO = 2000;
 
 /** "Jogo de Panelas Inox" → "jogo-de-panelas-inox"; repetido ganha "-2", "-3"… */
 export function gerarId(nome: string, existentes: Iterable<string>) {

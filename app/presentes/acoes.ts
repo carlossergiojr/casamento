@@ -8,6 +8,7 @@ import { formatarValor, nCotas, presenteLivre, type Presente, presentesAbertos, 
 import { db, schema } from "@/lib/db";
 import { dentroDoLimite, ipDaRequisicao, registrarTentativa } from "@/lib/limite";
 import { criarPreferencia } from "@/lib/mercado-pago";
+import { MAX_NOME, MAX_RECADO } from "@/lib/presentes-regras";
 import { acharPresente, restante } from "@/lib/presentes-servidor";
 import { codigoPix, gerarPix } from "@/lib/pix";
 
@@ -15,8 +16,8 @@ const { pagamentos } = schema;
 
 const Entrada = z.object({
   presenteId: z.string().min(1).max(60),
-  nome: z.string().trim().min(1).max(120),
-  recado: z.string().trim().max(500).optional().default(""),
+  nome: z.string().trim().min(1).max(MAX_NOME),
+  recado: z.string().trim().max(MAX_RECADO).optional().default(""),
   /** Centavos; só conta na cota livre. */
   valor: z.number().int().optional(),
   /** Quantas cotas; só conta nos presentes com cota (specs/010). */
@@ -44,7 +45,13 @@ type Pedido = { presenteId: string; nome: string; recado: string; titulo: string
 async function prepararPedido(entrada: unknown): Promise<{ ok: true; pedido: Pedido } | { ok: false; erro: string }> {
   if (!presentesAbertos) return { ok: false, erro: "A lista de presentes ainda não abriu." };
   const dados = Entrada.safeParse(entrada);
-  if (!dados.success) return { ok: false, erro: "Confira seu nome." };
+  if (!dados.success) {
+    // Diz qual campo não passou: antes tudo virava "Confira seu nome.", até um recado longo demais.
+    const campo = dados.error.issues[0]?.path[0];
+    if (campo === "nome") return { ok: false, erro: "Confira seu nome." };
+    if (campo === "recado") return { ok: false, erro: `O recadinho passou de ${MAX_RECADO} caracteres. Encurte um pouco.` };
+    return { ok: false, erro: "Algo não bateu. Atualize a página e tente de novo." };
+  }
   const { presenteId, nome, recado } = dados.data;
 
   let titulo: string;

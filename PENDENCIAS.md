@@ -48,6 +48,8 @@ presente vira "Presenteado" e aparece na aba "Presentes" de `/noivos`.
 
 ## Feito
 
+- 17/12/2026 — Recadinho do presente aceita até 2000 caracteres (era 500, e o excesso aparecia
+  como "Confira seu nome."). O formulário trava no limite e o erro diz qual campo falhou.
 - 09/12/2026 — Presente pago por fora do site: em `/noivos` → Presentes → Lista, "Pago por fora do
   site" registra quem deu (e quantas cotas); o item fica "Presenteado" e volta para a lista se
   estava fora. Aparece em "Recebidos" com "Desfazer". Vira pagamento com status `fora`.
